@@ -1,0 +1,914 @@
+HitCount,RVA,VA,Handled,Mnemonic,Length,Bytes,Module,PatchType,Status,Reason
+0,0x225216,0x140225216,PATCHED,vpand,4,C5 FD DB FB,MAIN,inline,patched,from_address_log
+0,0x225222,0x140225222,PATCHED,vpand,4,C5 FD DB CB,MAIN,inline,patched,from_address_log
+0,0x225226,0x140225226,PATCHED,vpaddd,8,C5 F5 FE 25 72 FB F4 01,MAIN,detour,patched,from_address_log
+0,0x2252AE,0x1402252AE,PATCHED,vpand,4,C5 FD DB FB,MAIN,inline,patched,from_address_log
+0,0x2252BA,0x1402252BA,PATCHED,vpand,4,C5 FD DB CB,MAIN,inline,patched,from_address_log
+0,0x2252BE,0x1402252BE,PATCHED,vpaddd,8,C5 F5 FE 25 DA FA F4 01,MAIN,detour,patched,from_address_log
+0,0x225314,0x140225314,PATCHED,vpand,4,C5 FD DB CE,MAIN,inline,patched,from_address_log
+0,0x225318,0x140225318,PATCHED,vpaddd,8,C5 F5 FE 25 80 FA F4 01,MAIN,detour,patched,from_address_log
+0,0x225340,0x140225340,PATCHED,vpslld,5,C5 ED 72 F6 01,MAIN,detour,patched,from_address_log
+0,0x225355,0x140225355,PATCHED,vpsrld,5,C5 F5 72 D2 18,MAIN,detour,patched,from_address_log
+0,0x225366,0x140225366,PATCHED,vfmadd231ps,9,C4 E2 6D B8 05 B1 F7 F4 01,MAIN,detour,patched,from_address_log
+0,0x22DFFD,0x14022DFFD,PATCHED,vfmaddsub231ps,5,C4 62 55 B6 C2,MAIN,detour,patched,from_address_log
+0,0x22E015,0x14022E015,PATCHED,vfmaddsub231ps,5,C4 E2 45 B6 E2,MAIN,detour,patched,from_address_log
+0,0x22E037,0x14022E037,PATCHED,vfmaddsub231ps,5,C4 E2 35 B6 DA,MAIN,detour,patched,from_address_log
+0,0x22E1DA,0x14022E1DA,PATCHED,vfmsubadd231ps,5,C4 62 55 B7 C2,MAIN,detour,patched,from_address_log
+0,0x22E1F2,0x14022E1F2,PATCHED,vfmsubadd231ps,5,C4 E2 45 B7 E2,MAIN,detour,patched,from_address_log
+0,0x22E214,0x14022E214,PATCHED,vfmsubadd231ps,5,C4 E2 35 B7 DA,MAIN,detour,patched,from_address_log
+0,0x22E37E,0x14022E37E,PATCHED,vfmadd231ps,5,C4 E2 6D B8 EF,MAIN,detour,patched,from_address_log
+0,0x22E387,0x14022E387,PATCHED,vfmadd231ps,5,C4 E2 65 B8 CE,MAIN,detour,patched,from_address_log
+0,0x22E392,0x14022E392,PATCHED,vfmadd231ps,5,C4 C2 65 B8 E8,MAIN,detour,patched,from_address_log
+0,0x22E48E,0x14022E48E,PATCHED,vfmaddsub231ps,5,C4 E2 75 B6 DE,MAIN,detour,patched,from_address_log
+0,0x22E49D,0x14022E49D,PATCHED,vfmaddsub231ps,5,C4 E2 6D B6 CF,MAIN,detour,patched,from_address_log
+0,0x22E4B8,0x14022E4B8,PATCHED,vfmadd231ps,5,C4 C2 6D B8 E3,MAIN,detour,patched,from_address_log
+0,0x22E4C1,0x14022E4C1,PATCHED,vfmadd231ps,5,C4 C2 65 B8 CA,MAIN,detour,patched,from_address_log
+0,0x22E4CD,0x14022E4CD,PATCHED,vfmadd231ps,5,C4 C2 65 B8 E4,MAIN,detour,patched,from_address_log
+0,0x22E5FE,0x14022E5FE,PATCHED,vfmadd231ps,5,C4 E2 6D B8 EF,MAIN,detour,patched,from_address_log
+0,0x22E607,0x14022E607,PATCHED,vfmadd231ps,5,C4 E2 65 B8 CE,MAIN,detour,patched,from_address_log
+0,0x22E612,0x14022E612,PATCHED,vfmadd231ps,5,C4 C2 65 B8 E8,MAIN,detour,patched,from_address_log
+0,0x22E70E,0x14022E70E,PATCHED,vfmsubadd231ps,5,C4 E2 75 B7 DE,MAIN,detour,patched,from_address_log
+0,0x22E71D,0x14022E71D,PATCHED,vfmsubadd231ps,5,C4 E2 6D B7 CF,MAIN,detour,patched,from_address_log
+0,0x22E738,0x14022E738,PATCHED,vfmadd231ps,5,C4 C2 6D B8 E3,MAIN,detour,patched,from_address_log
+0,0x22E741,0x14022E741,PATCHED,vfmadd231ps,5,C4 C2 65 B8 CA,MAIN,detour,patched,from_address_log
+0,0x22E74D,0x14022E74D,PATCHED,vfmadd231ps,5,C4 C2 65 B8 E4,MAIN,detour,patched,from_address_log
+0,0x22E9C3,0x14022E9C3,PATCHED,vfmaddsub231ps,5,C4 C2 75 B6 F8,MAIN,detour,patched,from_address_log
+0,0x22E9D2,0x14022E9D2,PATCHED,vfmaddsub231ps,5,C4 C2 65 B6 D1,MAIN,detour,patched,from_address_log
+0,0x22E9E5,0x14022E9E5,PATCHED,vfmaddsub231ps,5,C4 C2 5D B6 CA,MAIN,detour,patched,from_address_log
+0,0x22ECB3,0x14022ECB3,PATCHED,vfmsubadd231ps,5,C4 E2 75 B7 F7,MAIN,detour,patched,from_address_log
+0,0x22ECC2,0x14022ECC2,PATCHED,vfmsubadd231ps,5,C4 C2 65 B7 D0,MAIN,detour,patched,from_address_log
+0,0x22ECD1,0x14022ECD1,PATCHED,vfmsubadd231ps,5,C4 C2 5D B7 C9,MAIN,detour,patched,from_address_log
+0,0x22EEEA,0x14022EEEA,PATCHED,vfmadd231ps,5,C4 E2 0D B8 C5,MAIN,detour,patched,from_address_log
+0,0x22EF03,0x14022EF03,PATCHED,vfmadd231ps,5,C4 E2 05 B8 CD,MAIN,detour,patched,from_address_log
+0,0x22EF17,0x14022EF17,PATCHED,vfmadd231ps,5,C4 62 15 B8 CF,MAIN,detour,patched,from_address_log
+0,0x22EF1C,0x14022EF1C,PATCHED,vfmadd231ps,5,C4 42 1D B8 C8,MAIN,detour,patched,from_address_log
+0,0x22EF35,0x14022EF35,PATCHED,vfmadd231ps,5,C4 E2 1D B8 F7,MAIN,detour,patched,from_address_log
+0,0x22EF3A,0x14022EF3A,PATCHED,vfmadd231ps,5,C4 C2 15 B8 F0,MAIN,detour,patched,from_address_log
+0,0x22F0A0,0x14022F0A0,PATCHED,vfmaddsub231ps,5,C4 C2 75 B6 F1,MAIN,detour,patched,from_address_log
+0,0x22F0AF,0x14022F0AF,PATCHED,vfmaddsub231ps,5,C4 C2 6D B6 E2,MAIN,detour,patched,from_address_log
+0,0x22F0BE,0x14022F0BE,PATCHED,vfmaddsub231ps,5,C4 C2 65 B6 D3,MAIN,detour,patched,from_address_log
+0,0x22F0CC,0x14022F0CC,PATCHED,vfmaddsub231ps,5,C4 C2 55 B6 CC,MAIN,detour,patched,from_address_log
+0,0x22F0EA,0x14022F0EA,PATCHED,vfmadd231ps,9,C4 E2 65 B8 05 2D 62 F4 01,MAIN,detour,patched,from_address_log
+0,0x22F0F3,0x14022F0F3,PATCHED,vfmadd231ps,9,C4 E2 65 B8 0D C4 62 F4 01,MAIN,detour,patched,from_address_log
+0,0x22F11D,0x14022F11D,PATCHED,vfmadd231ps,9,C4 E2 55 B8 35 5A 62 F4 01,MAIN,detour,patched,from_address_log
+0,0x22F126,0x14022F126,PATCHED,vfmadd231ps,9,C4 E2 45 B8 35 11 5A F4 01,MAIN,detour,patched,from_address_log
+0,0x22F147,0x14022F147,PATCHED,vfmadd231ps,9,C4 E2 55 B8 25 F0 59 F4 01,MAIN,detour,patched,from_address_log
+0,0x22F150,0x14022F150,PATCHED,vfmadd231ps,9,C4 E2 45 B8 25 27 62 F4 01,MAIN,detour,patched,from_address_log
+0,0x22F35A,0x14022F35A,PATCHED,vfmadd231ps,5,C4 E2 0D B8 C5,MAIN,detour,patched,from_address_log
+0,0x22F373,0x14022F373,PATCHED,vfmadd231ps,5,C4 E2 05 B8 CD,MAIN,detour,patched,from_address_log
+0,0x22F387,0x14022F387,PATCHED,vfmadd231ps,5,C4 62 15 B8 CF,MAIN,detour,patched,from_address_log
+0,0x22F38C,0x14022F38C,PATCHED,vfmadd231ps,5,C4 42 1D B8 C8,MAIN,detour,patched,from_address_log
+0,0x22F3A5,0x14022F3A5,PATCHED,vfmadd231ps,5,C4 E2 1D B8 F7,MAIN,detour,patched,from_address_log
+0,0x22F3AA,0x14022F3AA,PATCHED,vfmadd231ps,5,C4 C2 15 B8 F0,MAIN,detour,patched,from_address_log
+0,0x22F510,0x14022F510,PATCHED,vfmsubadd231ps,5,C4 C2 75 B7 F1,MAIN,detour,patched,from_address_log
+0,0x22F51F,0x14022F51F,PATCHED,vfmsubadd231ps,5,C4 C2 6D B7 E2,MAIN,detour,patched,from_address_log
+0,0x22F52E,0x14022F52E,PATCHED,vfmsubadd231ps,5,C4 C2 65 B7 D3,MAIN,detour,patched,from_address_log
+0,0x22F53C,0x14022F53C,PATCHED,vfmsubadd231ps,5,C4 C2 55 B7 CC,MAIN,detour,patched,from_address_log
+0,0x22F55A,0x14022F55A,PATCHED,vfmadd231ps,9,C4 E2 65 B8 05 BD 56 F4 01,MAIN,detour,patched,from_address_log
+0,0x22F563,0x14022F563,PATCHED,vfmadd231ps,9,C4 E2 65 B8 0D B4 57 F4 01,MAIN,detour,patched,from_address_log
+0,0x22F58D,0x14022F58D,PATCHED,vfmadd231ps,9,C4 E2 55 B8 35 EA 5D F4 01,MAIN,detour,patched,from_address_log
+0,0x22F596,0x14022F596,PATCHED,vfmadd231ps,9,C4 E2 45 B8 35 A1 55 F4 01,MAIN,detour,patched,from_address_log
+0,0x22F5B7,0x14022F5B7,PATCHED,vfmadd231ps,9,C4 E2 55 B8 25 80 55 F4 01,MAIN,detour,patched,from_address_log
+0,0x22F5C0,0x14022F5C0,PATCHED,vfmadd231ps,9,C4 E2 45 B8 25 B7 5D F4 01,MAIN,detour,patched,from_address_log
+0,0x22FBAC,0x14022FBAC,PATCHED,vpermpd,8,C4 C3 FD 01 74 C1 20 1B,MAIN,detour,patched,from_address_log
+0,0x22FBB4,0x14022FBB4,PATCHED,vpermpd,7,C4 43 FD 01 0C C1 1B,MAIN,detour,patched,from_address_log
+0,0x22FBDC,0x14022FBDC,PATCHED,vfmsubadd231ps,5,C4 E2 55 B7 D0,MAIN,detour,patched,from_address_log
+0,0x22FBEE,0x14022FBEE,PATCHED,vfmsubadd231ps,5,C4 E2 3D B7 F8,MAIN,detour,patched,from_address_log
+0,0x22FBF3,0x14022FBF3,PATCHED,vfmadd231ps,5,C4 C2 75 B8 D5,MAIN,detour,patched,from_address_log
+0,0x22FC07,0x14022FC07,PATCHED,vfmadd231ps,5,C4 C2 75 B8 FD,MAIN,detour,patched,from_address_log
+0,0x23019A,0x14023019A,PATCHED,vpermpd,8,C4 C3 FD 01 74 C1 20 1B,MAIN,detour,patched,from_address_log
+0,0x2301A9,0x1402301A9,PATCHED,vpermpd,7,C4 43 FD 01 0C C1 1B,MAIN,detour,patched,from_address_log
+0,0x2301E1,0x1402301E1,PATCHED,vfmaddsub231ps,5,C4 E2 55 B6 D0,MAIN,detour,patched,from_address_log
+0,0x2301F3,0x1402301F3,PATCHED,vfmaddsub231ps,5,C4 E2 3D B6 F8,MAIN,detour,patched,from_address_log
+0,0x2301F8,0x1402301F8,PATCHED,vfmadd231ps,5,C4 C2 75 B8 D5,MAIN,detour,patched,from_address_log
+0,0x230206,0x140230206,PATCHED,vfmadd231ps,5,C4 C2 75 B8 FD,MAIN,detour,patched,from_address_log
+0,0x230858,0x140230858,PATCHED,vfmaddsub231ps,5,C4 E2 75 B6 1A,MAIN,detour,patched,from_address_log
+0,0x230868,0x140230868,PATCHED,vfmaddsub231ps,6,C4 E2 6D B6 4A 20,MAIN,detour,patched,from_address_log
+0,0x23088A,0x14023088A,PATCHED,vfmadd231ps,9,C4 E2 6D B8 35 6D 4A F4 01,MAIN,detour,patched,from_address_log
+0,0x2308AC,0x1402308AC,PATCHED,vfmadd231ps,5,C4 E2 65 B8 F1,MAIN,detour,patched,from_address_log
+0,0x2308B1,0x1402308B1,PATCHED,vfmadd231ps,5,C4 E2 65 B8 C2,MAIN,detour,patched,from_address_log
+0,0x230958,0x140230958,PATCHED,vfmsubadd231ps,5,C4 E2 75 B7 1A,MAIN,detour,patched,from_address_log
+0,0x230968,0x140230968,PATCHED,vfmsubadd231ps,6,C4 E2 6D B7 4A 20,MAIN,detour,patched,from_address_log
+0,0x23098A,0x14023098A,PATCHED,vfmadd231ps,9,C4 E2 6D B8 35 6D 49 F4 01,MAIN,detour,patched,from_address_log
+0,0x2309AC,0x1402309AC,PATCHED,vfmadd231ps,5,C4 E2 65 B8 F1,MAIN,detour,patched,from_address_log
+0,0x2309B1,0x1402309B1,PATCHED,vfmadd231ps,5,C4 E2 65 B8 C2,MAIN,detour,patched,from_address_log
+0,0x230AFC,0x140230AFC,PATCHED,vfmadd231ps,9,C4 E2 35 B8 0D 1B 48 F4 01,MAIN,detour,patched,from_address_log
+0,0x230B09,0x140230B09,PATCHED,vfmadd231ps,9,C4 E2 25 B8 35 2E 40 F4 01,MAIN,detour,patched,from_address_log
+0,0x230B16,0x140230B16,PATCHED,vfmadd231ps,9,C4 62 25 B8 15 61 48 F4 01,MAIN,detour,patched,from_address_log
+0,0x230B28,0x140230B28,PATCHED,vfmadd231ps,9,C4 E2 1D B8 35 4F 48 F4 01,MAIN,detour,patched,from_address_log
+0,0x230B31,0x140230B31,PATCHED,vfmadd231ps,9,C4 62 1D B8 15 06 40 F4 01,MAIN,detour,patched,from_address_log
+0,0x230B42,0x140230B42,PATCHED,vfmadd231ps,9,C4 E2 35 B8 15 75 48 F4 01,MAIN,detour,patched,from_address_log
+0,0x230BEC,0x140230BEC,PATCHED,vfmaddsub231ps,5,C4 E2 75 B6 32,MAIN,detour,patched,from_address_log
+0,0x230BFC,0x140230BFC,PATCHED,vfmaddsub231ps,6,C4 E2 6D B6 62 20,MAIN,detour,patched,from_address_log
+0,0x230C1B,0x140230C1B,PATCHED,vfmaddsub231ps,6,C4 E2 65 B6 52 40,MAIN,detour,patched,from_address_log
+0,0x230C30,0x140230C30,PATCHED,vfmaddsub231ps,6,C4 E2 55 B6 4A 60,MAIN,detour,patched,from_address_log
+0,0x230C6D,0x140230C6D,PATCHED,vfmadd231ps,9,C4 E2 3D B8 15 4A 47 F4 01,MAIN,detour,patched,from_address_log
+0,0x230C7A,0x140230C7A,PATCHED,vfmadd231ps,9,C4 E2 3D B8 0D 9D 46 F4 01,MAIN,detour,patched,from_address_log
+0,0x230CA5,0x140230CA5,PATCHED,vfmadd231ps,9,C4 E2 2D B8 35 92 3E F4 01,MAIN,detour,patched,from_address_log
+0,0x230CAE,0x140230CAE,PATCHED,vfmadd231ps,9,C4 E2 25 B8 35 C9 46 F4 01,MAIN,detour,patched,from_address_log
+0,0x230CC0,0x140230CC0,PATCHED,vfmadd231ps,9,C4 62 2D B8 0D B7 46 F4 01,MAIN,detour,patched,from_address_log
+0,0x230CC9,0x140230CC9,PATCHED,vfmadd231ps,9,C4 62 25 B8 0D 6E 3E F4 01,MAIN,detour,patched,from_address_log
+0,0x230D8C,0x140230D8C,PATCHED,vfmadd231ps,9,C4 E2 35 B8 0D 8B 3E F4 01,MAIN,detour,patched,from_address_log
+0,0x230D99,0x140230D99,PATCHED,vfmadd231ps,9,C4 E2 25 B8 35 9E 3D F4 01,MAIN,detour,patched,from_address_log
+0,0x230DA6,0x140230DA6,PATCHED,vfmadd231ps,9,C4 62 25 B8 15 D1 45 F4 01,MAIN,detour,patched,from_address_log
+0,0x230DB8,0x140230DB8,PATCHED,vfmadd231ps,9,C4 E2 1D B8 35 BF 45 F4 01,MAIN,detour,patched,from_address_log
+0,0x230DC1,0x140230DC1,PATCHED,vfmadd231ps,9,C4 62 1D B8 15 76 3D F4 01,MAIN,detour,patched,from_address_log
+0,0x230DD2,0x140230DD2,PATCHED,vfmadd231ps,9,C4 E2 35 B8 15 45 3F F4 01,MAIN,detour,patched,from_address_log
+0,0x230E7C,0x140230E7C,PATCHED,vfmsubadd231ps,5,C4 E2 75 B7 32,MAIN,detour,patched,from_address_log
+0,0x230E8C,0x140230E8C,PATCHED,vfmsubadd231ps,6,C4 E2 6D B7 62 20,MAIN,detour,patched,from_address_log
+0,0x230EAB,0x140230EAB,PATCHED,vfmsubadd231ps,6,C4 E2 65 B7 52 40,MAIN,detour,patched,from_address_log
+0,0x230EC0,0x140230EC0,PATCHED,vfmsubadd231ps,6,C4 E2 55 B7 4A 60,MAIN,detour,patched,from_address_log
+0,0x230EFD,0x140230EFD,PATCHED,vfmadd231ps,9,C4 E2 3D B8 15 1A 3E F4 01,MAIN,detour,patched,from_address_log
+0,0x230F0A,0x140230F0A,PATCHED,vfmadd231ps,9,C4 E2 3D B8 0D 0D 3D F4 01,MAIN,detour,patched,from_address_log
+0,0x230F35,0x140230F35,PATCHED,vfmadd231ps,9,C4 E2 2D B8 35 02 3C F4 01,MAIN,detour,patched,from_address_log
+0,0x230F3E,0x140230F3E,PATCHED,vfmadd231ps,9,C4 E2 25 B8 35 39 44 F4 01,MAIN,detour,patched,from_address_log
+0,0x230F50,0x140230F50,PATCHED,vfmadd231ps,9,C4 62 2D B8 0D 27 44 F4 01,MAIN,detour,patched,from_address_log
+0,0x230F59,0x140230F59,PATCHED,vfmadd231ps,9,C4 62 25 B8 0D DE 3B F4 01,MAIN,detour,patched,from_address_log
+0,0x23141C,0x14023141C,PATCHED,vfmadd231ps,5,C4 C2 41 B8 F2,MAIN,detour,patched,from_address_log
+0,0x231455,0x140231455,PATCHED,vfmadd231ps,5,C4 C2 69 B8 CA,MAIN,detour,patched,from_address_log
+0,0x2315C8,0x1402315C8,PATCHED,vfmadd231ps,9,C4 62 41 B8 05 4F 2F F4 01,MAIN,detour,patched,from_address_log
+0,0x23161B,0x14023161B,PATCHED,vfmadd231ps,9,C4 E2 71 B8 15 FC 2E F4 01,MAIN,detour,patched,from_address_log
+0,0x2317AC,0x1402317AC,PATCHED,vfmadd231ps,5,C4 C2 41 B8 F2,MAIN,detour,patched,from_address_log
+0,0x2317E5,0x1402317E5,PATCHED,vfmadd231ps,5,C4 C2 69 B8 CA,MAIN,detour,patched,from_address_log
+0,0x231968,0x140231968,PATCHED,vfmadd231ps,9,C4 62 41 B8 05 AF 2B F4 01,MAIN,detour,patched,from_address_log
+0,0x2319BB,0x1402319BB,PATCHED,vfmadd231ps,9,C4 E2 71 B8 15 5C 2B F4 01,MAIN,detour,patched,from_address_log
+0,0x2324D1,0x1402324D1,PATCHED,vfmadd231ps,5,C4 42 11 B8 C1,MAIN,detour,patched,from_address_log
+0,0x2324D9,0x1402324D9,PATCHED,vfmadd231ps,5,C4 62 19 B8 C4,MAIN,detour,patched,from_address_log
+0,0x2324E5,0x1402324E5,PATCHED,vfmadd231ps,5,C4 C2 19 B8 F1,MAIN,detour,patched,from_address_log
+0,0x2324EA,0x1402324EA,PATCHED,vfmadd231ps,5,C4 E2 11 B8 F4,MAIN,detour,patched,from_address_log
+0,0x2324EF,0x1402324EF,PATCHED,vfmadd231ps,5,C4 E2 09 B8 C3,MAIN,detour,patched,from_address_log
+0,0x2324FC,0x1402324FC,PATCHED,vfmadd231ps,9,C4 E2 61 B8 2D 8B 20 F4 01,MAIN,detour,patched,from_address_log
+0,0x23258A,0x14023258A,PATCHED,vfmadd231ps,5,C4 C2 11 B8 F0,MAIN,detour,patched,from_address_log
+0,0x232592,0x140232592,PATCHED,vfmadd231ps,5,C4 C2 19 B8 C0,MAIN,detour,patched,from_address_log
+0,0x23259F,0x14023259F,PATCHED,vfmadd231ps,5,C4 E2 11 B8 C3,MAIN,detour,patched,from_address_log
+0,0x2325A4,0x1402325A4,PATCHED,vfmadd231ps,5,C4 E2 19 B8 F3,MAIN,detour,patched,from_address_log
+0,0x2325A9,0x1402325A9,PATCHED,vfmadd231ps,9,C4 E2 69 B8 25 DE 1F F4 01,MAIN,detour,patched,from_address_log
+0,0x2325BA,0x1402325BA,PATCHED,vfmadd231ps,5,C4 E2 09 B8 FA,MAIN,detour,patched,from_address_log
+0,0x2327CF,0x1402327CF,PATCHED,vfmadd231ps,9,C4 E2 39 B8 35 98 1D F4 01,MAIN,detour,patched,from_address_log
+0,0x2327D8,0x1402327D8,PATCHED,vfmadd231ps,9,C4 E2 69 B8 35 AF 17 F4 01,MAIN,detour,patched,from_address_log
+0,0x2327E1,0x1402327E1,PATCHED,vfmadd231ps,9,C4 E2 39 B8 2D A6 17 F4 01,MAIN,detour,patched,from_address_log
+0,0x2327EA,0x1402327EA,PATCHED,vfmadd231ps,9,C4 E2 69 B8 2D 7D 1D F4 01,MAIN,detour,patched,from_address_log
+0,0x2327FD,0x1402327FD,PATCHED,vfmadd231ps,9,C4 E2 31 B8 05 3A 1D F4 01,MAIN,detour,patched,from_address_log
+0,0x23280E,0x14023280E,PATCHED,vfmadd231ps,9,C4 E2 31 B8 25 79 1D F4 01,MAIN,detour,patched,from_address_log
+0,0x232918,0x140232918,PATCHED,vfmadd231ps,9,C4 E2 39 B8 35 4F 1C F4 01,MAIN,detour,patched,from_address_log
+0,0x232921,0x140232921,PATCHED,vfmadd231ps,9,C4 E2 69 B8 35 66 16 F4 01,MAIN,detour,patched,from_address_log
+0,0x23292A,0x14023292A,PATCHED,vfmadd231ps,9,C4 E2 39 B8 2D 5D 16 F4 01,MAIN,detour,patched,from_address_log
+0,0x232933,0x140232933,PATCHED,vfmadd231ps,9,C4 E2 69 B8 2D 34 1C F4 01,MAIN,detour,patched,from_address_log
+0,0x232946,0x140232946,PATCHED,vfmadd231ps,9,C4 E2 31 B8 05 F1 1B F4 01,MAIN,detour,patched,from_address_log
+0,0x232957,0x140232957,PATCHED,vfmadd231ps,9,C4 E2 31 B8 25 30 1C F4 01,MAIN,detour,patched,from_address_log
+0,0x232B71,0x140232B71,PATCHED,vfmadd231ps,5,C4 42 11 B8 C1,MAIN,detour,patched,from_address_log
+0,0x232B79,0x140232B79,PATCHED,vfmadd231ps,5,C4 62 19 B8 C4,MAIN,detour,patched,from_address_log
+0,0x232B85,0x140232B85,PATCHED,vfmadd231ps,5,C4 C2 19 B8 F1,MAIN,detour,patched,from_address_log
+0,0x232B8A,0x140232B8A,PATCHED,vfmadd231ps,5,C4 E2 11 B8 F4,MAIN,detour,patched,from_address_log
+0,0x232B8F,0x140232B8F,PATCHED,vfmadd231ps,5,C4 E2 09 B8 C3,MAIN,detour,patched,from_address_log
+0,0x232B9C,0x140232B9C,PATCHED,vfmadd231ps,9,C4 E2 61 B8 2D 1B 15 F4 01,MAIN,detour,patched,from_address_log
+0,0x232C2A,0x140232C2A,PATCHED,vfmadd231ps,5,C4 C2 11 B8 F0,MAIN,detour,patched,from_address_log
+0,0x232C32,0x140232C32,PATCHED,vfmadd231ps,5,C4 C2 19 B8 C0,MAIN,detour,patched,from_address_log
+0,0x232C3F,0x140232C3F,PATCHED,vfmadd231ps,5,C4 E2 11 B8 C3,MAIN,detour,patched,from_address_log
+0,0x232C44,0x140232C44,PATCHED,vfmadd231ps,5,C4 E2 19 B8 F3,MAIN,detour,patched,from_address_log
+0,0x232C49,0x140232C49,PATCHED,vfmadd231ps,9,C4 E2 69 B8 25 6E 14 F4 01,MAIN,detour,patched,from_address_log
+0,0x232C5A,0x140232C5A,PATCHED,vfmadd231ps,5,C4 E2 09 B8 FA,MAIN,detour,patched,from_address_log
+0,0x232E80,0x140232E80,PATCHED,vfmadd231ps,9,C4 E2 39 B8 35 E7 16 F4 01,MAIN,detour,patched,from_address_log
+0,0x232E89,0x140232E89,PATCHED,vfmadd231ps,9,C4 E2 69 B8 35 FE 10 F4 01,MAIN,detour,patched,from_address_log
+0,0x232E92,0x140232E92,PATCHED,vfmadd231ps,9,C4 E2 39 B8 2D F5 10 F4 01,MAIN,detour,patched,from_address_log
+0,0x232E9B,0x140232E9B,PATCHED,vfmadd231ps,9,C4 E2 69 B8 2D CC 16 F4 01,MAIN,detour,patched,from_address_log
+0,0x232EB5,0x140232EB5,PATCHED,vfmadd231ps,9,C4 E2 31 B8 05 62 11 F4 01,MAIN,detour,patched,from_address_log
+0,0x232EC6,0x140232EC6,PATCHED,vfmadd231ps,9,C4 E2 31 B8 25 F1 11 F4 01,MAIN,detour,patched,from_address_log
+0,0x232FBF,0x140232FBF,PATCHED,vfmadd231ps,9,C4 E2 39 B8 35 A8 15 F4 01,MAIN,detour,patched,from_address_log
+0,0x232FC8,0x140232FC8,PATCHED,vfmadd231ps,9,C4 E2 69 B8 35 BF 0F F4 01,MAIN,detour,patched,from_address_log
+0,0x232FD1,0x140232FD1,PATCHED,vfmadd231ps,9,C4 E2 39 B8 2D B6 0F F4 01,MAIN,detour,patched,from_address_log
+0,0x232FDA,0x140232FDA,PATCHED,vfmadd231ps,9,C4 E2 69 B8 2D 8D 15 F4 01,MAIN,detour,patched,from_address_log
+0,0x232FF4,0x140232FF4,PATCHED,vfmadd231ps,9,C4 E2 31 B8 05 23 10 F4 01,MAIN,detour,patched,from_address_log
+0,0x233005,0x140233005,PATCHED,vfmadd231ps,9,C4 E2 31 B8 25 B2 10 F4 01,MAIN,detour,patched,from_address_log
+0,0x23376E,0x14023376E,PATCHED,vfmadd231ps,5,C4 62 79 B8 FC,MAIN,detour,patched,from_address_log
+0,0x233785,0x140233785,PATCHED,vfmadd231ps,5,C4 62 79 B8 E4,MAIN,detour,patched,from_address_log
+0,0x2337B7,0x1402337B7,PATCHED,vfmadd231ps,5,C4 62 79 B8 CC,MAIN,detour,patched,from_address_log
+0,0x2337D9,0x1402337D9,PATCHED,vfmadd231ps,5,C4 E2 79 B8 FC,MAIN,detour,patched,from_address_log
+0,0x233E7A,0x140233E7A,PATCHED,vfmadd231ps,5,C4 62 79 B8 E5,MAIN,detour,patched,from_address_log
+0,0x233E9C,0x140233E9C,PATCHED,vfmadd231ps,5,C4 62 79 B8 ED,MAIN,detour,patched,from_address_log
+0,0x233EAE,0x140233EAE,PATCHED,vfmadd231ps,5,C4 62 79 B8 F5,MAIN,detour,patched,from_address_log
+0,0x233EE1,0x140233EE1,PATCHED,vfmadd231ps,5,C4 62 79 B8 FD,MAIN,detour,patched,from_address_log
+0,0x2346E1,0x1402346E1,PATCHED,vfmadd231ps,9,C4 E2 79 B8 35 36 FE F3 01,MAIN,detour,patched,from_address_log
+0,0x234811,0x140234811,PATCHED,vfmadd231ps,9,C4 E2 79 B8 35 06 FD F3 01,MAIN,detour,patched,from_address_log
+0,0x234979,0x140234979,PATCHED,vfmadd231ps,9,C4 62 29 B8 0D 0E F6 F3 01,MAIN,detour,patched,from_address_log
+0,0x23499C,0x14023499C,PATCHED,vfmadd231ps,9,C4 62 29 B8 2D CB FB F3 01,MAIN,detour,patched,from_address_log
+0,0x2349A5,0x1402349A5,PATCHED,vfmadd231ps,9,C4 62 21 B8 2D E2 F5 F3 01,MAIN,detour,patched,from_address_log
+0,0x2349AE,0x1402349AE,PATCHED,vfmadd231ps,9,C4 62 39 B8 25 D9 FB F3 01,MAIN,detour,patched,from_address_log
+0,0x2349B7,0x1402349B7,PATCHED,vfmadd231ps,9,C4 62 21 B8 0D B0 FB F3 01,MAIN,detour,patched,from_address_log
+0,0x2349D9,0x1402349D9,PATCHED,vfmadd231ps,9,C4 E2 39 B8 35 5E FB F3 01,MAIN,detour,patched,from_address_log
+0,0x234B93,0x140234B93,PATCHED,vfmadd231ps,9,C4 62 39 B8 15 D4 F9 F3 01,MAIN,detour,patched,from_address_log
+0,0x234B9C,0x140234B9C,PATCHED,vfmadd231ps,9,C4 E2 39 B8 35 EB F3 F3 01,MAIN,detour,patched,from_address_log
+0,0x234BBD,0x140234BBD,PATCHED,vfmadd231ps,9,C4 E2 41 B8 35 AA F9 F3 01,MAIN,detour,patched,from_address_log
+0,0x234BC6,0x140234BC6,PATCHED,vfmadd231ps,9,C4 62 41 B8 15 C1 F3 F3 01,MAIN,detour,patched,from_address_log
+0,0x234BCF,0x140234BCF,PATCHED,vfmadd231ps,9,C4 E2 19 B8 25 68 F9 F3 01,MAIN,detour,patched,from_address_log
+0,0x234BD8,0x140234BD8,PATCHED,vfmadd231ps,9,C4 62 19 B8 0D AF F9 F3 01,MAIN,detour,patched,from_address_log
+0,0x234CD9,0x140234CD9,PATCHED,vfmadd231ps,9,C4 62 29 B8 0D AE F2 F3 01,MAIN,detour,patched,from_address_log
+0,0x234CFC,0x140234CFC,PATCHED,vfmadd231ps,9,C4 62 29 B8 2D 6B F8 F3 01,MAIN,detour,patched,from_address_log
+0,0x234D05,0x140234D05,PATCHED,vfmadd231ps,9,C4 62 21 B8 2D 82 F2 F3 01,MAIN,detour,patched,from_address_log
+0,0x234D0E,0x140234D0E,PATCHED,vfmadd231ps,9,C4 62 39 B8 25 A9 F3 F3 01,MAIN,detour,patched,from_address_log
+0,0x234D17,0x140234D17,PATCHED,vfmadd231ps,9,C4 62 21 B8 0D 50 F8 F3 01,MAIN,detour,patched,from_address_log
+0,0x234D39,0x140234D39,PATCHED,vfmadd231ps,9,C4 E2 39 B8 35 DE F2 F3 01,MAIN,detour,patched,from_address_log
+0,0x234F13,0x140234F13,PATCHED,vfmadd231ps,9,C4 62 39 B8 15 54 F6 F3 01,MAIN,detour,patched,from_address_log
+0,0x234F1C,0x140234F1C,PATCHED,vfmadd231ps,9,C4 E2 39 B8 35 6B F0 F3 01,MAIN,detour,patched,from_address_log
+0,0x234F3D,0x140234F3D,PATCHED,vfmadd231ps,9,C4 E2 41 B8 35 2A F6 F3 01,MAIN,detour,patched,from_address_log
+0,0x234F46,0x140234F46,PATCHED,vfmadd231ps,9,C4 62 41 B8 15 41 F0 F3 01,MAIN,detour,patched,from_address_log
+0,0x234F4F,0x140234F4F,PATCHED,vfmadd231ps,9,C4 E2 19 B8 25 C8 F0 F3 01,MAIN,detour,patched,from_address_log
+0,0x234F58,0x140234F58,PATCHED,vfmadd231ps,9,C4 62 19 B8 0D 5F F1 F3 01,MAIN,detour,patched,from_address_log
+0,0x25B580,0x14025B580,PATCHED,vfmsub231ps,5,C4 42 19 BA CB,MAIN,detour,patched,from_address_log
+0,0x25B593,0x14025B593,PATCHED,vfmsub231ps,5,C4 42 19 BA C2,MAIN,detour,patched,from_address_log
+0,0x25B5B8,0x14025B5B8,PATCHED,vfmadd231ps,5,C4 E2 61 B8 C7,MAIN,detour,patched,from_address_log
+0,0x25B5D6,0x14025B5D6,PATCHED,vfmsub231ps,5,C4 E2 51 BA DF,MAIN,detour,patched,from_address_log
+0,0x25B5F1,0x14025B5F1,PATCHED,vfmadd231ps,5,C4 E2 59 B8 C7,MAIN,detour,patched,from_address_log
+0,0x25B5FE,0x14025B5FE,PATCHED,vfmsub231ps,5,C4 E2 71 BA E7,MAIN,detour,patched,from_address_log
+0,0x25BA0C,0x14025BA0C,PATCHED,vfmsub231ps,5,C4 C2 29 BA C5,MAIN,detour,patched,from_address_log
+0,0x25BA18,0x14025BA18,PATCHED,vfmsub231ps,5,C4 42 31 BA F4,MAIN,detour,patched,from_address_log
+0,0x25BA41,0x14025BA41,PATCHED,vfmadd231ps,5,C4 C2 21 B8 C4,MAIN,detour,patched,from_address_log
+0,0x25BA52,0x14025BA52,PATCHED,vfmadd231ps,5,C4 C2 39 B8 C5,MAIN,detour,patched,from_address_log
+0,0x25BBC4,0x14025BBC4,PATCHED,vfmsub231ps,5,C4 E2 29 BA C1,MAIN,detour,patched,from_address_log
+0,0x25BBD0,0x14025BBD0,PATCHED,vfmadd231ps,5,C4 62 39 B8 F9,MAIN,detour,patched,from_address_log
+0,0x25BBD9,0x14025BBD9,PATCHED,vfmadd231ps,5,C4 42 21 B8 E5,MAIN,detour,patched,from_address_log
+0,0x25BBEE,0x14025BBEE,PATCHED,vfmsub231ps,5,C4 C2 31 BA CD,MAIN,detour,patched,from_address_log
+0,0x25C360,0x14025C360,PATCHED,vfmsub231ps,5,C4 42 19 BA CB,MAIN,detour,patched,from_address_log
+0,0x25C373,0x14025C373,PATCHED,vfmsub231ps,5,C4 42 19 BA C2,MAIN,detour,patched,from_address_log
+0,0x25C39B,0x14025C39B,PATCHED,vfmadd231ps,5,C4 E2 61 B8 C7,MAIN,detour,patched,from_address_log
+0,0x25C3B8,0x14025C3B8,PATCHED,vfmsub231ps,5,C4 E2 51 BA DF,MAIN,detour,patched,from_address_log
+0,0x25C3D4,0x14025C3D4,PATCHED,vfmadd231ps,5,C4 E2 59 B8 C7,MAIN,detour,patched,from_address_log
+0,0x25C3E0,0x14025C3E0,PATCHED,vfmsub231ps,5,C4 E2 71 BA E7,MAIN,detour,patched,from_address_log
+0,0x25C55A,0x14025C55A,PATCHED,vfmadd231ps,5,C4 42 71 B8 F8,MAIN,detour,patched,from_address_log
+0,0x25C572,0x14025C572,PATCHED,vfmsub231ps,5,C4 42 69 BA F0,MAIN,detour,patched,from_address_log
+0,0x25C57E,0x14025C57E,PATCHED,vfmadd231ps,5,C4 C2 21 B8 E9,MAIN,detour,patched,from_address_log
+0,0x25C5A3,0x14025C5A3,PATCHED,vfmsub231ps,5,C4 42 79 BA D9,MAIN,detour,patched,from_address_log
+0,0x25C722,0x14025C722,PATCHED,vfmsub231ps,5,C4 62 41 BA C3,MAIN,detour,patched,from_address_log
+0,0x25C731,0x14025C731,PATCHED,vfmadd231ps,5,C4 E2 71 B8 FB,MAIN,detour,patched,from_address_log
+0,0x25C73D,0x14025C73D,PATCHED,vfmadd231ps,5,C4 C2 69 B8 E4,MAIN,detour,patched,from_address_log
+0,0x25C757,0x14025C757,PATCHED,vfmsub231ps,5,C4 C2 79 BA DC,MAIN,detour,patched,from_address_log
+0,0x25D366,0x14025D366,PATCHED,vfmadd231ps,5,C4 E2 51 B8 C6,MAIN,detour,patched,from_address_log
+0,0x25D372,0x14025D372,PATCHED,vfmadd231ps,5,C4 C2 51 B8 CA,MAIN,detour,patched,from_address_log
+0,0x25D382,0x14025D382,PATCHED,vfmadd231ps,5,C4 C2 51 B8 C0,MAIN,detour,patched,from_address_log
+0,0x25D387,0x14025D387,PATCHED,vfmadd231ps,5,C4 C2 61 B8 C6,MAIN,detour,patched,from_address_log
+0,0x25D38C,0x14025D38C,PATCHED,vfmadd231ps,5,C4 C2 61 B8 CD,MAIN,detour,patched,from_address_log
+0,0x25D5F6,0x14025D5F6,PATCHED,vfmadd231ps,5,C4 E2 51 B8 C6,MAIN,detour,patched,from_address_log
+0,0x25D5FF,0x14025D5FF,PATCHED,vfmadd231ps,5,C4 C2 51 B8 CA,MAIN,detour,patched,from_address_log
+0,0x25D60F,0x14025D60F,PATCHED,vfmadd231ps,5,C4 C2 51 B8 C0,MAIN,detour,patched,from_address_log
+0,0x25D614,0x14025D614,PATCHED,vfmadd231ps,5,C4 C2 61 B8 C5,MAIN,detour,patched,from_address_log
+0,0x25D619,0x14025D619,PATCHED,vfmadd231ps,5,C4 C2 61 B8 CC,MAIN,detour,patched,from_address_log
+0,0x26108B,0x14026108B,PATCHED,vfmadd231ps,5,C4 E2 5D B8 C5,MAIN,detour,patched,from_address_log
+0,0x26109B,0x14026109B,PATCHED,vfmadd231ps,5,C4 C2 5D B8 C9,MAIN,detour,patched,from_address_log
+0,0x2610A0,0x1402610A0,PATCHED,vfmadd231ps,5,C4 C2 65 B8 CC,MAIN,detour,patched,from_address_log
+0,0x2610AE,0x1402610AE,PATCHED,vfmadd231ps,5,C4 E2 5D B8 C7,MAIN,detour,patched,from_address_log
+0,0x2610B3,0x1402610B3,PATCHED,vfmadd231ps,5,C4 C2 65 B8 C5,MAIN,detour,patched,from_address_log
+0,0x261334,0x140261334,PATCHED,vfmadd231ps,5,C4 E2 5D B8 C5,MAIN,detour,patched,from_address_log
+0,0x261344,0x140261344,PATCHED,vfmadd231ps,5,C4 C2 5D B8 C9,MAIN,detour,patched,from_address_log
+0,0x261349,0x140261349,PATCHED,vfmadd231ps,5,C4 C2 65 B8 CC,MAIN,detour,patched,from_address_log
+0,0x261357,0x140261357,PATCHED,vfmadd231ps,5,C4 E2 5D B8 C7,MAIN,detour,patched,from_address_log
+0,0x26135C,0x14026135C,PATCHED,vfmadd231ps,5,C4 C2 65 B8 C5,MAIN,detour,patched,from_address_log
+0,0x17CB5AB,0x1417CB5AB,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x17D1F71,0x1417D1F71,PATCHED,vfmadd231ps,9,C4 E2 69 B8 05 56 62 77 00,MAIN,detour,patched,from_address_log
+0,0x17D1F7A,0x1417D1F7A,PATCHED,vfmadd231ps,5,C4 E2 79 B8 CA,MAIN,detour,patched,from_address_log
+0,0x17D1F91,0x1417D1F91,PATCHED,vfmadd231ps,5,C4 E2 39 B8 D1,MAIN,detour,patched,from_address_log
+0,0x17D1F9C,0x1417D1F9C,PATCHED,vfmadd231ps,9,C4 E2 71 B8 05 0B 62 77 00,MAIN,detour,patched,from_address_log
+0,0x17D1FA5,0x1417D1FA5,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D9,MAIN,detour,patched,from_address_log
+0,0x17D1FB8,0x1417D1FB8,PATCHED,vfmadd231ps,5,C4 E2 61 B8 D0,MAIN,detour,patched,from_address_log
+0,0x17D2725,0x1417D2725,PATCHED,vfmadd231ps,5,C4 42 59 B8 C4,MAIN,detour,patched,from_address_log
+0,0x17D272A,0x1417D272A,PATCHED,vfmadd231ps,5,C4 42 51 B8 C7,MAIN,detour,patched,from_address_log
+0,0x17D272F,0x1417D272F,PATCHED,vfmadd231ps,5,C4 C2 59 B8 F6,MAIN,detour,patched,from_address_log
+0,0x17D2734,0x1417D2734,PATCHED,vfmadd231ps,7,C4 E2 51 B8 74 24 10,MAIN,detour,patched,from_address_log
+0,0x17D2740,0x1417D2740,PATCHED,vfmadd231ps,5,C4 C2 59 B8 FD,MAIN,detour,patched,from_address_log
+0,0x17D2745,0x1417D2745,PATCHED,vfmadd231ps,6,C4 E2 51 B8 3C 24,MAIN,detour,patched,from_address_log
+0,0x17D27A3,0x1417D27A3,PATCHED,vfmadd231ps,9,C4 E2 69 B8 05 24 5A 77 00,MAIN,detour,patched,from_address_log
+0,0x17D27AC,0x1417D27AC,PATCHED,vfmadd231ps,5,C4 E2 79 B8 CA,MAIN,detour,patched,from_address_log
+0,0x17D27C3,0x1417D27C3,PATCHED,vfmadd231ps,7,C4 E2 71 B8 54 24 40,MAIN,detour,patched,from_address_log
+0,0x17D27D0,0x1417D27D0,PATCHED,vfmadd231ps,9,C4 E2 71 B8 05 D7 59 77 00,MAIN,detour,patched,from_address_log
+0,0x17D27D9,0x1417D27D9,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D9,MAIN,detour,patched,from_address_log
+0,0x17D27EE,0x1417D27EE,PATCHED,vfmadd231ps,5,C4 E2 61 B8 C8,MAIN,detour,patched,from_address_log
+0,0x17D2823,0x1417D2823,PATCHED,vfmadd231ps,7,C4 E2 69 B8 64 24 60,MAIN,detour,patched,from_address_log
+0,0x17D282A,0x1417D282A,PATCHED,vfmadd231ps,7,C4 E2 61 B8 64 24 70,MAIN,detour,patched,from_address_log
+0,0x17D2831,0x1417D2831,PATCHED,vfmadd231ps,10,C4 E2 69 B8 84 24 90 00 00 00,MAIN,detour,patched,from_address_log
+0,0x17D283B,0x1417D283B,PATCHED,vfmadd231ps,10,C4 E2 61 B8 84 24 A0 00 00 00,MAIN,detour,patched,from_address_log
+0,0x17D2851,0x1417D2851,PATCHED,vfmadd231ps,10,C4 E2 69 B8 AC 24 C0 00 00 00,MAIN,detour,patched,from_address_log
+0,0x17D285B,0x1417D285B,PATCHED,vfmadd231ps,10,C4 E2 61 B8 AC 24 D0 00 00 00,MAIN,detour,patched,from_address_log
+0,0x17D2B26,0x1417D2B26,PATCHED,vfmadd231ps,5,C4 C2 51 B8 E5,MAIN,detour,patched,from_address_log
+0,0x17D2B2B,0x1417D2B2B,PATCHED,vfmadd231ps,6,C4 E2 41 B8 24 24,MAIN,detour,patched,from_address_log
+0,0x17D2B31,0x1417D2B31,PATCHED,vfmadd231ps,5,C4 42 51 B8 C6,MAIN,detour,patched,from_address_log
+0,0x17D2B36,0x1417D2B36,PATCHED,vfmadd231ps,7,C4 62 41 B8 44 24 10,MAIN,detour,patched,from_address_log
+0,0x17D2B45,0x1417D2B45,PATCHED,vfmadd231ps,5,C4 C2 51 B8 F4,MAIN,detour,patched,from_address_log
+0,0x17D2B4A,0x1417D2B4A,PATCHED,vfmadd231ps,5,C4 C2 41 B8 F7,MAIN,detour,patched,from_address_log
+0,0x17D2B9A,0x1417D2B9A,PATCHED,vfmadd231ps,7,C4 E2 71 B8 44 24 70,MAIN,detour,patched,from_address_log
+0,0x17D2BA1,0x1417D2BA1,PATCHED,vfmadd231ps,10,C4 E2 61 B8 84 24 80 00 00 00,MAIN,detour,patched,from_address_log
+0,0x17D2BAB,0x1417D2BAB,PATCHED,vfmadd231ps,7,C4 E2 71 B8 64 24 40,MAIN,detour,patched,from_address_log
+0,0x17D2BB2,0x1417D2BB2,PATCHED,vfmadd231ps,7,C4 E2 61 B8 64 24 50,MAIN,detour,patched,from_address_log
+0,0x17D2BB9,0x1417D2BB9,PATCHED,vfmadd231ps,10,C4 E2 71 B8 AC 24 A0 00 00 00,MAIN,detour,patched,from_address_log
+0,0x17D2BC3,0x1417D2BC3,PATCHED,vfmadd231ps,10,C4 E2 61 B8 AC 24 B0 00 00 00,MAIN,detour,patched,from_address_log
+0,0x17D5089,0x1417D5089,PATCHED,vfmadd231ps,5,C4 C2 59 B8 C7,MAIN,detour,patched,from_address_log
+0,0x17D508E,0x1417D508E,PATCHED,vfmadd231ps,5,C4 C2 51 B8 C3,MAIN,detour,patched,from_address_log
+0,0x17D5097,0x1417D5097,PATCHED,vfmadd231ps,5,C4 C2 59 B8 DE,MAIN,detour,patched,from_address_log
+0,0x17D509C,0x1417D509C,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DA,MAIN,detour,patched,from_address_log
+0,0x17D50AC,0x1417D50AC,PATCHED,vfmadd231ps,5,C4 C2 59 B8 F6,MAIN,detour,patched,from_address_log
+0,0x17D50B1,0x1417D50B1,PATCHED,vfmadd231ps,5,C4 C2 51 B8 F4,MAIN,detour,patched,from_address_log
+0,0x17D6021,0x1417D6021,PATCHED,vfmadd231ps,5,C4 C2 59 B8 DD,MAIN,detour,patched,from_address_log
+0,0x17D6026,0x1417D6026,PATCHED,vfmadd231ps,6,C4 E2 51 B8 1C 24,MAIN,detour,patched,from_address_log
+0,0x17D602C,0x1417D602C,PATCHED,vfmadd231ps,5,C4 C2 59 B8 FC,MAIN,detour,patched,from_address_log
+0,0x17D6031,0x1417D6031,PATCHED,vfmadd231ps,5,C4 C2 51 B8 FF,MAIN,detour,patched,from_address_log
+0,0x17D603C,0x1417D603C,PATCHED,vfmadd231ps,5,C4 C2 59 B8 F6,MAIN,detour,patched,from_address_log
+0,0x17D6041,0x1417D6041,PATCHED,vfmadd231ps,7,C4 E2 51 B8 74 24 10,MAIN,detour,patched,from_address_log
+0,0x17D604D,0x1417D604D,PATCHED,vfmadd231ps,5,C4 E2 61 B8 C3,MAIN,detour,patched,from_address_log
+0,0x17D6052,0x1417D6052,PATCHED,vfmadd231ps,5,C4 E2 49 B8 C6,MAIN,detour,patched,from_address_log
+0,0x17D6063,0x1417D6063,PATCHED,vfmadd231ps,5,C4 C2 79 B8 C8,MAIN,detour,patched,from_address_log
+0,0x17D6089,0x1417D6089,PATCHED,vfmadd231ps,7,C4 E2 69 B8 5C 24 40,MAIN,detour,patched,from_address_log
+0,0x17D6090,0x1417D6090,PATCHED,vfmadd231ps,7,C4 E2 59 B8 5C 24 50,MAIN,detour,patched,from_address_log
+0,0x17D6097,0x1417D6097,PATCHED,vfmadd231ps,7,C4 E2 69 B8 44 24 70,MAIN,detour,patched,from_address_log
+0,0x17D609E,0x1417D609E,PATCHED,vfmadd231ps,10,C4 E2 59 B8 84 24 80 00 00 00,MAIN,detour,patched,from_address_log
+0,0x17D60A8,0x1417D60A8,PATCHED,vfmadd231ps,10,C4 E2 69 B8 BC 24 A0 00 00 00,MAIN,detour,patched,from_address_log
+0,0x17D60B2,0x1417D60B2,PATCHED,vfmadd231ps,10,C4 E2 59 B8 BC 24 B0 00 00 00,MAIN,detour,patched,from_address_log
+0,0x17DF359,0x1417DF359,PATCHED,vfmadd231ps,5,C4 C2 59 B8 D3,MAIN,detour,patched,from_address_log
+0,0x17DF35E,0x1417DF35E,PATCHED,vfmadd231ps,5,C4 C2 61 B8 D4,MAIN,detour,patched,from_address_log
+0,0x17DF36D,0x1417DF36D,PATCHED,vfmadd231ps,5,C4 C2 61 B8 D0,MAIN,detour,patched,from_address_log
+0,0x17DF372,0x1417DF372,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x17DF37F,0x1417DF37F,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x17DF384,0x1417DF384,PATCHED,vfmadd231ps,5,C4 C2 51 B8 D5,MAIN,detour,patched,from_address_log
+0,0x17DF389,0x1417DF389,PATCHED,vfmadd231ps,5,C4 C2 49 B8 D6,MAIN,detour,patched,from_address_log
+0,0x17E01E5,0x1417E01E5,PATCHED,vfmadd231ps,5,C4 E2 79 B8 EC,MAIN,detour,patched,from_address_log
+0,0x17E01F1,0x1417E01F1,PATCHED,vfmadd231ps,5,C4 E2 71 B8 EB,MAIN,detour,patched,from_address_log
+0,0x17E01FD,0x1417E01FD,PATCHED,vfmadd231ps,9,C4 E2 79 B8 2D 2A 85 76 00,MAIN,detour,patched,from_address_log
+0,0x17E0206,0x1417E0206,PATCHED,vfmadd231ps,5,C4 E2 71 B8 F4,MAIN,detour,patched,from_address_log
+0,0x17E0212,0x1417E0212,PATCHED,vfmadd231ps,9,C4 E2 79 B8 25 F5 84 76 00,MAIN,detour,patched,from_address_log
+0,0x17E021B,0x1417E021B,PATCHED,vfmadd231ps,5,C4 E2 79 B8 F3,MAIN,detour,patched,from_address_log
+0,0x17E0227,0x1417E0227,PATCHED,vfmadd231ps,9,C4 E2 69 B8 25 F0 84 76 00,MAIN,detour,patched,from_address_log
+0,0x17E0230,0x1417E0230,PATCHED,vfmadd231ps,9,C4 E2 69 B8 35 F7 84 76 00,MAIN,detour,patched,from_address_log
+0,0x17E0239,0x1417E0239,PATCHED,vfmadd231ps,9,C4 E2 69 B8 2D FE 84 76 00,MAIN,detour,patched,from_address_log
+0,0x17E0249,0x1417E0249,PATCHED,vfmadd231ps,9,C4 E2 79 B8 25 DE 84 76 00,MAIN,detour,patched,from_address_log
+0,0x17E0252,0x1417E0252,PATCHED,vfmadd231ps,9,C4 E2 69 B8 1D B5 84 76 00,MAIN,detour,patched,from_address_log
+0,0x17E025B,0x1417E025B,PATCHED,vfmadd231ps,9,C4 E2 79 B8 1D BC 84 76 00,MAIN,detour,patched,from_address_log
+0,0x17E026B,0x1417E026B,PATCHED,vfmadd231ps,5,C4 E2 79 B8 F2,MAIN,detour,patched,from_address_log
+0,0x17E0270,0x1417E0270,PATCHED,vfmadd231ps,5,C4 C2 79 B8 EF,MAIN,detour,patched,from_address_log
+0,0x17E027C,0x1417E027C,PATCHED,vfmadd231ps,9,C4 E2 79 B8 1D AB 84 76 00,MAIN,detour,patched,from_address_log
+0,0x17E0285,0x1417E0285,PATCHED,vfmadd231ps,5,C4 E2 79 B8 E2,MAIN,detour,patched,from_address_log
+0,0x17E028A,0x1417E028A,PATCHED,vfmadd231ps,5,C4 C2 79 B8 F7,MAIN,detour,patched,from_address_log
+0,0x17E028F,0x1417E028F,PATCHED,vfmadd231ps,5,C4 C2 79 B8 EE,MAIN,detour,patched,from_address_log
+0,0x17E029B,0x1417E029B,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E7,MAIN,detour,patched,from_address_log
+0,0x17E02A0,0x1417E02A0,PATCHED,vfmadd231ps,5,C4 E2 79 B8 DA,MAIN,detour,patched,from_address_log
+0,0x17E02A5,0x1417E02A5,PATCHED,vfmadd231ps,5,C4 C2 79 B8 F6,MAIN,detour,patched,from_address_log
+0,0x17E02AA,0x1417E02AA,PATCHED,vfmadd231ps,5,C4 C2 79 B8 ED,MAIN,detour,patched,from_address_log
+0,0x17E02B3,0x1417E02B3,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E6,MAIN,detour,patched,from_address_log
+0,0x17E02B8,0x1417E02B8,PATCHED,vfmadd231ps,5,C4 C2 71 B8 DF,MAIN,detour,patched,from_address_log
+0,0x17E02BD,0x1417E02BD,PATCHED,vfmadd231ps,5,C4 C2 71 B8 F5,MAIN,detour,patched,from_address_log
+0,0x17E02C2,0x1417E02C2,PATCHED,vfmadd231ps,5,C4 C2 71 B8 EC,MAIN,detour,patched,from_address_log
+0,0x17E02D2,0x1417E02D2,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E5,MAIN,detour,patched,from_address_log
+0,0x17E02D7,0x1417E02D7,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DE,MAIN,detour,patched,from_address_log
+0,0x17E02DC,0x1417E02DC,PATCHED,vfmadd231ps,5,C4 C2 79 B8 F4,MAIN,detour,patched,from_address_log
+0,0x17E02E1,0x1417E02E1,PATCHED,vfmadd231ps,5,C4 C2 79 B8 EB,MAIN,detour,patched,from_address_log
+0,0x17E02ED,0x1417E02ED,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E4,MAIN,detour,patched,from_address_log
+0,0x17E02F2,0x1417E02F2,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DD,MAIN,detour,patched,from_address_log
+0,0x17E02F7,0x1417E02F7,PATCHED,vfmadd231ps,5,C4 C2 79 B8 F3,MAIN,detour,patched,from_address_log
+0,0x17E02FC,0x1417E02FC,PATCHED,vfmadd231ps,5,C4 C2 79 B8 EA,MAIN,detour,patched,from_address_log
+0,0x17E0308,0x1417E0308,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E3,MAIN,detour,patched,from_address_log
+0,0x17E030D,0x1417E030D,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DC,MAIN,detour,patched,from_address_log
+0,0x17E0312,0x1417E0312,PATCHED,vfmadd231ps,5,C4 C2 79 B8 F2,MAIN,detour,patched,from_address_log
+0,0x17E0317,0x1417E0317,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E9,MAIN,detour,patched,from_address_log
+0,0x17E0320,0x1417E0320,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E2,MAIN,detour,patched,from_address_log
+0,0x17E0325,0x1417E0325,PATCHED,vfmadd231ps,5,C4 C2 71 B8 DB,MAIN,detour,patched,from_address_log
+0,0x17E032A,0x1417E032A,PATCHED,vfmadd231ps,5,C4 C2 71 B8 F1,MAIN,detour,patched,from_address_log
+0,0x17E032F,0x1417E032F,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E8,MAIN,detour,patched,from_address_log
+0,0x17E033E,0x1417E033E,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E1,MAIN,detour,patched,from_address_log
+0,0x17E0343,0x1417E0343,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DA,MAIN,detour,patched,from_address_log
+0,0x17E0348,0x1417E0348,PATCHED,vfmadd231ps,5,C4 C2 79 B8 F0,MAIN,detour,patched,from_address_log
+0,0x17E0354,0x1417E0354,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E0,MAIN,detour,patched,from_address_log
+0,0x17E0359,0x1417E0359,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D9,MAIN,detour,patched,from_address_log
+0,0x17E036A,0x1417E036A,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D8,MAIN,detour,patched,from_address_log
+0,0x184E193,0x14184E193,PATCHED,vfmadd231ps,5,C4 C2 69 B8 00,MAIN,detour,patched,from_address_log
+0,0x18547BE,0x1418547BE,PATCHED,vfmadd231ps,5,C4 E2 71 B8 E7,MAIN,detour,patched,from_address_log
+0,0x18547C3,0x1418547C3,PATCHED,vfmadd231ps,5,C4 E2 61 B8 E6,MAIN,detour,patched,from_address_log
+0,0x18547C8,0x1418547C8,PATCHED,vfmadd231ps,5,C4 C2 21 B8 E2,MAIN,detour,patched,from_address_log
+0,0x18547CD,0x1418547CD,PATCHED,vfmadd231ps,5,C4 E2 11 B8 D7,MAIN,detour,patched,from_address_log
+0,0x18547D2,0x1418547D2,PATCHED,vfmadd231ps,5,C4 E2 71 B8 D6,MAIN,detour,patched,from_address_log
+0,0x18547D7,0x1418547D7,PATCHED,vfmadd231ps,5,C4 C2 19 B8 D2,MAIN,detour,patched,from_address_log
+0,0x18547DC,0x1418547DC,PATCHED,vfmadd231ps,5,C4 C2 21 B8 D1,MAIN,detour,patched,from_address_log
+0,0x18547E1,0x1418547E1,PATCHED,vfmadd231ps,5,C4 C2 69 B8 E1,MAIN,detour,patched,from_address_log
+0,0x18547FA,0x1418547FA,PATCHED,vfmadd231ps,5,C4 62 61 B8 E7,MAIN,detour,patched,from_address_log
+0,0x18547FF,0x1418547FF,PATCHED,vfmadd231ps,5,C4 62 79 B8 E6,MAIN,detour,patched,from_address_log
+0,0x1854804,0x141854804,PATCHED,vfmadd231ps,5,C4 62 79 B8 DF,MAIN,detour,patched,from_address_log
+0,0x185480F,0x14185480F,PATCHED,vfmadd231ps,5,C4 42 69 B8 E2,MAIN,detour,patched,from_address_log
+0,0x1854814,0x141854814,PATCHED,vfmadd231ps,5,C4 42 59 B8 E1,MAIN,detour,patched,from_address_log
+0,0x1854820,0x141854820,PATCHED,vfmadd231ps,5,C4 62 51 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1854825,0x141854825,PATCHED,vfmadd231ps,5,C4 42 59 B8 DA,MAIN,detour,patched,from_address_log
+0,0x185482D,0x14185482D,PATCHED,vfmadd231ps,5,C4 42 19 B8 D9,MAIN,detour,patched,from_address_log
+0,0x1854993,0x141854993,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DC,MAIN,detour,patched,from_address_log
+0,0x1854998,0x141854998,PATCHED,vfmadd231ps,5,C4 C2 59 B8 D9,MAIN,detour,patched,from_address_log
+0,0x18549A8,0x1418549A8,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DA,MAIN,detour,patched,from_address_log
+0,0x18549AD,0x1418549AD,PATCHED,vfmadd231ps,5,C4 C2 41 B8 DD,MAIN,detour,patched,from_address_log
+0,0x18549B2,0x1418549B2,PATCHED,vfmadd231ps,5,C4 C2 39 B8 DE,MAIN,detour,patched,from_address_log
+0,0x18549BE,0x1418549BE,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E4,MAIN,detour,patched,from_address_log
+0,0x18549C3,0x1418549C3,PATCHED,vfmadd231ps,5,C4 C2 69 B8 E1,MAIN,detour,patched,from_address_log
+0,0x18549C8,0x1418549C8,PATCHED,vfmadd231ps,5,C4 C2 51 B8 E2,MAIN,detour,patched,from_address_log
+0,0x18549D8,0x1418549D8,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E5,MAIN,detour,patched,from_address_log
+0,0x18549DD,0x1418549DD,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E6,MAIN,detour,patched,from_address_log
+0,0x1854B6D,0x141854B6D,PATCHED,vfmadd231ps,5,C4 C2 59 B8 D3,MAIN,detour,patched,from_address_log
+0,0x1854B72,0x141854B72,PATCHED,vfmadd231ps,5,C4 C2 61 B8 D4,MAIN,detour,patched,from_address_log
+0,0x1854B81,0x141854B81,PATCHED,vfmadd231ps,5,C4 C2 61 B8 D0,MAIN,detour,patched,from_address_log
+0,0x1854B86,0x141854B86,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1854B93,0x141854B93,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1854B98,0x141854B98,PATCHED,vfmadd231ps,5,C4 C2 51 B8 D5,MAIN,detour,patched,from_address_log
+0,0x1854B9D,0x141854B9D,PATCHED,vfmadd231ps,5,C4 C2 49 B8 D6,MAIN,detour,patched,from_address_log
+0,0x1854E9D,0x141854E9D,PATCHED,vfmadd231ps,5,C4 C2 59 B8 D3,MAIN,detour,patched,from_address_log
+0,0x1854EA9,0x141854EA9,PATCHED,vfmadd231ps,5,C4 C2 61 B8 D4,MAIN,detour,patched,from_address_log
+0,0x1854EB9,0x141854EB9,PATCHED,vfmadd231ps,5,C4 C2 61 B8 D0,MAIN,detour,patched,from_address_log
+0,0x1854EBE,0x141854EBE,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1854EC3,0x141854EC3,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1854EC8,0x141854EC8,PATCHED,vfmadd231ps,5,C4 C2 51 B8 D5,MAIN,detour,patched,from_address_log
+0,0x1854ECD,0x141854ECD,PATCHED,vfmadd231ps,5,C4 C2 49 B8 D6,MAIN,detour,patched,from_address_log
+0,0x1866545,0x141866545,PATCHED,vfmadd231ps,5,C4 E2 3D B8 09,MAIN,detour,patched,from_address_log
+0,0x186654E,0x14186654E,PATCHED,vfmadd231ps,5,C4 E2 3D B8 D5,MAIN,detour,patched,from_address_log
+0,0x1866559,0x141866559,PATCHED,vfmadd231ps,5,C4 E2 3D B8 DE,MAIN,detour,patched,from_address_log
+0,0x1866564,0x141866564,PATCHED,vfmadd231ps,5,C4 E2 3D B8 E7,MAIN,detour,patched,from_address_log
+0,0x1866597,0x141866597,PATCHED,vfmadd231ps,5,C4 E2 6D B8 09,MAIN,detour,patched,from_address_log
+0,0x18665CE,0x1418665CE,PATCHED,vfmadd231ps,9,C4 62 75 B8 05 49 AC 6E 00,MAIN,detour,patched,from_address_log
+0,0x186661F,0x14186661F,PATCHED,vfmadd231ps,5,C4 E2 3D B8 09,MAIN,detour,patched,from_address_log
+0,0x186663E,0x14186663E,PATCHED,vfmadd231ps,5,C4 E2 35 B8 D5,MAIN,detour,patched,from_address_log
+0,0x1866649,0x141866649,PATCHED,vfmadd231ps,5,C4 E2 2D B8 DE,MAIN,detour,patched,from_address_log
+0,0x186664E,0x14186664E,PATCHED,vfmadd231ps,5,C4 E2 1D B8 E7,MAIN,detour,patched,from_address_log
+0,0x18666A4,0x1418666A4,PATCHED,vfmadd231ps,5,C4 E2 6D B8 09,MAIN,detour,patched,from_address_log
+0,0x186712B,0x14186712B,PATCHED,vfmadd231ps,5,C4 E2 79 B8 CA,MAIN,detour,patched,from_address_log
+0,0x1867508,0x141867508,PATCHED,vfmadd231ps,5,C4 E2 79 B8 CB,MAIN,detour,patched,from_address_log
+0,0x186751B,0x14186751B,PATCHED,vfmadd231ps,5,C4 E2 79 B8 CB,MAIN,detour,patched,from_address_log
+0,0x1867BB4,0x141867BB4,PATCHED,vfmadd231ps,5,C4 E2 79 B8 CE,MAIN,detour,patched,from_address_log
+0,0x1867BCE,0x141867BCE,PATCHED,vfmadd231ps,5,C4 E2 79 B8 CE,MAIN,detour,patched,from_address_log
+0,0x1868184,0x141868184,PATCHED,vfmadd231ps,5,C4 E2 59 B8 D9,MAIN,detour,patched,from_address_log
+0,0x186859E,0x14186859E,PATCHED,vfmadd231ps,5,C4 E2 41 B8 E9,MAIN,detour,patched,from_address_log
+0,0x18685AB,0x1418685AB,PATCHED,vfmadd231ps,5,C4 E2 49 B8 E1,MAIN,detour,patched,from_address_log
+0,0x1868BE5,0x141868BE5,PATCHED,vfmadd231ps,5,C4 E2 69 B8 C3,MAIN,detour,patched,from_address_log
+0,0x1868C20,0x141868C20,PATCHED,vfmadd231ps,5,C4 E2 69 B8 C3,MAIN,detour,patched,from_address_log
+0,0x1868C5D,0x141868C5D,PATCHED,vfmadd231ps,5,C4 E2 69 B8 C3,MAIN,detour,patched,from_address_log
+0,0x1868C9E,0x141868C9E,PATCHED,vfmadd231ps,5,C4 E2 69 B8 C3,MAIN,detour,patched,from_address_log
+0,0x1868D2E,0x141868D2E,PATCHED,vfmadd231ps,5,C4 E2 69 B8 C3,MAIN,detour,patched,from_address_log
+0,0x1869C85,0x141869C85,PATCHED,vpmovsxwd,5,C4 E2 7D 23 02,MAIN,detour,patched,from_address_log
+0,0x1869E05,0x141869E05,PATCHED,vpslld,5,C5 FD 72 F4 10,MAIN,detour,patched,from_address_log
+0,0x1869E0A,0x141869E0A,PATCHED,vpsrad,5,C5 F5 72 E0 10,MAIN,detour,patched,from_address_log
+0,0x1869E1C,0x141869E1C,PATCHED,vpsrad,5,C5 FD 72 E4 10,MAIN,detour,patched,from_address_log
+0,0x1869E65,0x141869E65,PATCHED,vpslld,5,C5 FD 72 F4 10,MAIN,detour,patched,from_address_log
+0,0x1869E6A,0x141869E6A,PATCHED,vpsrad,5,C5 F5 72 E0 10,MAIN,detour,patched,from_address_log
+0,0x1869E7C,0x141869E7C,PATCHED,vpsrad,5,C5 FD 72 E4 10,MAIN,detour,patched,from_address_log
+0,0x186A111,0x14186A111,PATCHED,vpslld,5,C5 F5 72 F4 10,MAIN,detour,patched,from_address_log
+0,0x186A116,0x14186A116,PATCHED,vpsrad,5,C5 FD 72 E1 10,MAIN,detour,patched,from_address_log
+0,0x186A12F,0x14186A12F,PATCHED,vpsrad,5,C5 FD 72 E4 10,MAIN,detour,patched,from_address_log
+0,0x186A568,0x14186A568,PATCHED,vpmulld,9,C4 E2 75 40 0D 0F 6D 6E 00,MAIN,detour,patched,from_address_log
+0,0x186A582,0x14186A582,PATCHED,vpaddd,4,C5 75 FE C2,MAIN,detour,patched,from_address_log
+0,0x186A67D,0x14186A67D,PATCHED,vpand,5,C4 C1 2D DB C0,MAIN,inline,patched,from_address_log
+0,0x186A682,0x14186A682,PATCHED,vpslld,5,C5 F5 72 F5 10,MAIN,detour,patched,from_address_log
+0,0x186A687,0x14186A687,PATCHED,vpsrad,5,C5 ED 72 E1 10,MAIN,detour,patched,from_address_log
+0,0x186A690,0x14186A690,PATCHED,vpsrad,5,C5 FD 72 E5 10,MAIN,detour,patched,from_address_log
+0,0x186A69A,0x14186A69A,PATCHED,vpsubd,4,C5 FD FA CA,MAIN,detour,patched,from_address_log
+0,0x186A6A6,0x14186A6A6,PATCHED,vfmadd231ps,5,C4 E2 6D B8 E3,MAIN,detour,patched,from_address_log
+0,0x186A6B9,0x14186A6B9,PATCHED,vpaddd,4,C5 3D FE C7,MAIN,detour,patched,from_address_log
+0,0x186A9CA,0x14186A9CA,PATCHED,vpmulld,9,C4 E2 75 40 0D AD 68 6E 00,MAIN,detour,patched,from_address_log
+0,0x186A9E9,0x14186A9E9,PATCHED,vpaddd,4,C5 75 FE E2,MAIN,detour,patched,from_address_log
+0,0x186AB44,0x14186AB44,PATCHED,vpshufb,5,C4 C2 65 00 CD,MAIN,detour,patched,from_address_log
+0,0x186AB49,0x14186AB49,PATCHED,vpshufb,5,C4 C2 5D 00 C5,MAIN,detour,patched,from_address_log
+0,0x186AB4E,0x14186AB4E,PATCHED,vpblendw,6,C4 E3 7D 0E D1 F0,MAIN,inline,patched,from_address_log
+0,0x186AB54,0x14186AB54,PATCHED,vpslld,5,C5 F5 72 F2 10,MAIN,detour,patched,from_address_log
+0,0x186AB59,0x14186AB59,PATCHED,vpsrad,5,C5 D5 72 E1 10,MAIN,detour,patched,from_address_log
+0,0x186AB5E,0x14186AB5E,PATCHED,vpshufb,5,C4 C2 65 00 CE,MAIN,detour,patched,from_address_log
+0,0x186AB63,0x14186AB63,PATCHED,vpshufb,5,C4 C2 5D 00 C6,MAIN,detour,patched,from_address_log
+0,0x186AB68,0x14186AB68,PATCHED,vpblendw,6,C4 E3 7D 0E F1 F0,MAIN,inline,patched,from_address_log
+0,0x186AB6E,0x14186AB6E,PATCHED,vpand,5,C4 C1 45 DB CC,MAIN,inline,patched,from_address_log
+0,0x186AB7F,0x14186AB7F,PATCHED,vpsrad,5,C5 BD 72 E2 10,MAIN,detour,patched,from_address_log
+0,0x186AB84,0x14186AB84,PATCHED,vpslld,5,C5 FD 72 F6 10,MAIN,detour,patched,from_address_log
+0,0x186AB89,0x14186AB89,PATCHED,vpsrad,5,C5 F5 72 E0 10,MAIN,detour,patched,from_address_log
+0,0x186AB8E,0x14186AB8E,PATCHED,vpsubd,4,C5 F5 FA D5,MAIN,detour,patched,from_address_log
+0,0x186AB9A,0x14186AB9A,PATCHED,vfmadd231ps,5,C4 E2 65 B8 E7,MAIN,detour,patched,from_address_log
+0,0x186ABA9,0x14186ABA9,PATCHED,vpsrad,5,C5 FD 72 E6 10,MAIN,detour,patched,from_address_log
+0,0x186ABAE,0x14186ABAE,PATCHED,vpsubd,5,C4 C1 7D FA C8,MAIN,detour,patched,from_address_log
+0,0x186ABBC,0x14186ABBC,PATCHED,vfmadd231ps,5,C4 E2 6D B8 DF,MAIN,detour,patched,from_address_log
+0,0x186ABD8,0x14186ABD8,PATCHED,vpaddd,5,C4 41 1D FE E2,MAIN,detour,patched,from_address_log
+0,0x186B10A,0x14186B10A,PATCHED,vpmulld,9,C4 E2 75 40 0D 6D 61 6E 00,MAIN,detour,patched,from_address_log
+0,0x186B129,0x14186B129,PATCHED,vpaddd,4,C5 F5 FE C2,MAIN,detour,patched,from_address_log
+0,0x186B188,0x14186B188,PATCHED,vpand,4,C5 ED DB C0,MAIN,inline,patched,from_address_log
+0,0x186B2B1,0x14186B2B1,PATCHED,vpsrad,5,C5 D5 72 E3 10,MAIN,detour,patched,from_address_log
+0,0x186B31C,0x14186B31C,PATCHED,vpslld,5,C5 F5 72 F3 10,MAIN,detour,patched,from_address_log
+0,0x186B321,0x14186B321,PATCHED,vpsrad,5,C5 ED 72 E1 10,MAIN,detour,patched,from_address_log
+0,0x186B32A,0x14186B32A,PATCHED,vpslld,5,C5 FD 72 F6 10,MAIN,detour,patched,from_address_log
+0,0x186B32F,0x14186B32F,PATCHED,vpsrad,5,C5 F5 72 E0 10,MAIN,detour,patched,from_address_log
+0,0x186B334,0x14186B334,PATCHED,vpsubd,4,C5 F5 FA D2,MAIN,detour,patched,from_address_log
+0,0x186B33C,0x14186B33C,PATCHED,vfmadd231ps,5,C4 C2 65 B8 E1,MAIN,detour,patched,from_address_log
+0,0x186B34A,0x14186B34A,PATCHED,vpsrad,5,C5 FD 72 E6 10,MAIN,detour,patched,from_address_log
+0,0x186B34F,0x14186B34F,PATCHED,vpsubd,4,C5 FD FA CD,MAIN,detour,patched,from_address_log
+0,0x186B364,0x14186B364,PATCHED,vfmadd231ps,5,C4 C2 6D B8 D9,MAIN,detour,patched,from_address_log
+0,0x186B465,0x14186B465,PATCHED,vpaddd,8,C5 FD FE 85 A0 00 00 00,MAIN,detour,patched,from_address_log
+0,0x186B8B0,0x14186B8B0,PATCHED,vpmulld,9,C4 E2 75 40 0D C7 59 6E 00,MAIN,detour,patched,from_address_log
+0,0x186B8D2,0x14186B8D2,PATCHED,vpaddd,4,C5 F5 FE DA,MAIN,detour,patched,from_address_log
+0,0x186B975,0x14186B975,PATCHED,vpsrad,5,C5 F5 72 E3 10,MAIN,detour,patched,from_address_log
+0,0x186B97F,0x14186B97F,PATCHED,vpsubd,4,C5 F5 FA D0,MAIN,detour,patched,from_address_log
+0,0x186B9A3,0x14186B9A3,PATCHED,vpand,4,C5 B5 DB C3,MAIN,inline,patched,from_address_log
+0,0x186B9C1,0x14186B9C1,PATCHED,vpaddd,4,C5 E5 FE DF,MAIN,detour,patched,from_address_log
+0,0x186B9D3,0x14186B9D3,PATCHED,vfmadd231ps,5,C4 E2 65 B8 EC,MAIN,detour,patched,from_address_log
+0,0x186BAE5,0x14186BAE5,PATCHED,vpand,4,C5 BD DB C2,MAIN,inline,patched,from_address_log
+0,0x186BAE9,0x14186BAE9,PATCHED,vpaddd,5,C5 ED FE 55 60,MAIN,detour,patched,from_address_log
+0,0x186BB0D,0x14186BB0D,PATCHED,vfmadd231ps,5,C4 E2 75 B8 E2,MAIN,detour,patched,from_address_log
+0,0x186BDEE,0x14186BDEE,PATCHED,vpmulld,9,C4 E2 75 40 0D 89 54 6E 00,MAIN,detour,patched,from_address_log
+0,0x186BE10,0x14186BE10,PATCHED,vpaddd,4,C5 F5 FE DA,MAIN,detour,patched,from_address_log
+0,0x186BECD,0x14186BECD,PATCHED,vpsrad,5,C5 F5 72 E3 10,MAIN,detour,patched,from_address_log
+0,0x186BED7,0x14186BED7,PATCHED,vpsubd,4,C5 F5 FA F8,MAIN,detour,patched,from_address_log
+0,0x186BEE4,0x14186BEE4,PATCHED,vpand,4,C5 8D DB C3,MAIN,inline,patched,from_address_log
+0,0x186BEE8,0x14186BEE8,PATCHED,vpaddd,5,C4 C1 65 FE DC,MAIN,detour,patched,from_address_log
+0,0x186BF43,0x14186BF43,PATCHED,vfmadd231ps,5,C4 E2 7D B8 EC,MAIN,detour,patched,from_address_log
+0,0x186BF68,0x14186BF68,PATCHED,vfmadd231ps,5,C4 E2 65 B8 F4,MAIN,detour,patched,from_address_log
+0,0x186C0D5,0x14186C0D5,PATCHED,vpand,5,C4 C1 1D DB C1,MAIN,inline,patched,from_address_log
+0,0x186C0DA,0x14186C0DA,PATCHED,vpaddd,8,C5 35 FE 8D 80 00 00 00,MAIN,detour,patched,from_address_log
+0,0x186C0FC,0x14186C0FC,PATCHED,vfmadd231ps,5,C4 E2 75 B8 DA,MAIN,detour,patched,from_address_log
+0,0x186C11B,0x14186C11B,PATCHED,vfmadd231ps,5,C4 E2 75 B8 EA,MAIN,detour,patched,from_address_log
+0,0x186C61A,0x14186C61A,PATCHED,vpmulld,9,C4 E2 75 40 0D 5D 4C 6E 00,MAIN,detour,patched,from_address_log
+0,0x186C644,0x14186C644,PATCHED,vpaddd,4,C5 F5 FE DA,MAIN,detour,patched,from_address_log
+0,0x186C6D2,0x14186C6D2,PATCHED,vpsrad,5,C5 F5 72 E2 10,MAIN,detour,patched,from_address_log
+0,0x186C6DC,0x14186C6DC,PATCHED,vpsubd,4,C5 F5 FA F0,MAIN,detour,patched,from_address_log
+0,0x186C6E0,0x14186C6E0,PATCHED,vpand,4,C5 E5 DB C2,MAIN,detour,patched,from_address_log
+0,0x186C6E4,0x14186C6E4,PATCHED,vpaddd,8,C5 ED FE 95 A0 00 00 00,MAIN,detour,patched,from_address_log
+0,0x186C766,0x14186C766,PATCHED,vfmadd231ps,5,C4 E2 7D B8 E7,MAIN,detour,patched,from_address_log
+0,0x186C860,0x14186C860,PATCHED,vpand,4,C5 FD DB C2,MAIN,inline,patched,from_address_log
+0,0x186C864,0x14186C864,PATCHED,vpaddd,8,C5 ED FE 95 A0 00 00 00,MAIN,detour,patched,from_address_log
+0,0x186C96E,0x14186C96E,PATCHED,vfmadd231ps,5,C4 E2 75 B8 D5,MAIN,detour,patched,from_address_log
+0,0x187A0B0,0x14187A0B0,PATCHED,vpslld,5,C5 E5 72 F0 10,MAIN,detour,patched,from_address_log
+0,0x187A0B5,0x14187A0B5,PATCHED,vpslld,5,C5 D5 72 F1 10,MAIN,detour,patched,from_address_log
+0,0x187A0BA,0x14187A0BA,PATCHED,vpand,5,C4 C1 7D DB D2,MAIN,inline,patched,from_address_log
+0,0x187A0BF,0x14187A0BF,PATCHED,vpand,5,C4 C1 75 DB E2,MAIN,inline,patched,from_address_log
+0,0x187A0C9,0x14187A0C9,PATCHED,vfmsub213ps,9,C4 E2 6D AA 88 40 FF FF FF,MAIN,detour,patched,from_address_log
+0,0x187A0D2,0x14187A0D2,PATCHED,vfmadd213ps,6,C4 62 65 A8 48 80,MAIN,detour,patched,from_address_log
+0,0x187A0DD,0x14187A0DD,PATCHED,vfmsub213ps,9,C4 E2 5D AA 80 60 FF FF FF,MAIN,detour,patched,from_address_log
+0,0x187A0E6,0x14187A0E6,PATCHED,vfmadd213ps,6,C4 62 55 A8 40 A0,MAIN,detour,patched,from_address_log
+0,0x187A0EC,0x14187A0EC,PATCHED,vfmsub231ps,5,C4 E2 4D BA CB,MAIN,detour,patched,from_address_log
+0,0x187A0F1,0x14187A0F1,PATCHED,vfmsub231ps,5,C4 E2 45 BA C5,MAIN,detour,patched,from_address_log
+0,0x187A0F6,0x14187A0F6,PATCHED,vfmadd231ps,5,C4 62 4D B8 CA,MAIN,detour,patched,from_address_log
+0,0x187A0FB,0x14187A0FB,PATCHED,vfmadd231ps,5,C4 62 45 B8 C4,MAIN,detour,patched,from_address_log
+0,0x1B30A5E,0x141B30A5E,PATCHED,tzcnt,5,F3 48 0F BC C9,MAIN,detour,patched,from_address_log
+0,0x1B30A68,0x141B30A68,PATCHED,tzcnt,5,F3 48 0F BC C9,MAIN,detour,patched,from_address_log
+0,0x1B30E9E,0x141B30E9E,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B30EA8,0x141B30EA8,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B31331,0x141B31331,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3133F,0x141B3133F,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B31821,0x141B31821,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3182F,0x141B3182F,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B327E1,0x141B327E1,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B327EF,0x141B327EF,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B32D02,0x141B32D02,PATCHED,tzcnt,5,F3 4C 0F BC C1,MAIN,detour,patched,from_address_log
+0,0x1B32D10,0x141B32D10,PATCHED,tzcnt,5,F3 48 0F BC C9,MAIN,detour,patched,from_address_log
+0,0x1B33366,0x141B33366,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B33374,0x141B33374,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B33388,0x141B33388,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3339A,0x141B3339A,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B33450,0x141B33450,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B33470,0x141B33470,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B33AC5,0x141B33AC5,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B33AD3,0x141B33AD3,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B33AE7,0x141B33AE7,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B33AF9,0x141B33AF9,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B33BB4,0x141B33BB4,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B33BD4,0x141B33BD4,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B34299,0x141B34299,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B342A7,0x141B342A7,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B342BB,0x141B342BB,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B342CD,0x141B342CD,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B34382,0x141B34382,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B343A2,0x141B343A2,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B34A26,0x141B34A26,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B34A34,0x141B34A34,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B34A48,0x141B34A48,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B34A5A,0x141B34A5A,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B34B10,0x141B34B10,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B34B30,0x141B34B30,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B35CFE,0x141B35CFE,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B35D08,0x141B35D08,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3612E,0x141B3612E,PATCHED,tzcnt,5,F3 48 0F BC C9,MAIN,detour,patched,from_address_log
+0,0x1B36138,0x141B36138,PATCHED,tzcnt,5,F3 48 0F BC C9,MAIN,detour,patched,from_address_log
+0,0x1B365CE,0x141B365CE,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B365D8,0x141B365D8,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B36B11,0x141B36B11,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B36B1F,0x141B36B1F,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B36FE2,0x141B36FE2,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B36FF0,0x141B36FF0,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B374E2,0x141B374E2,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B374F0,0x141B374F0,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B38B56,0x141B38B56,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B38B64,0x141B38B64,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B38B78,0x141B38B78,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B38B8A,0x141B38B8A,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B38C42,0x141B38C42,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B38C62,0x141B38C62,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B39256,0x141B39256,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B39264,0x141B39264,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B39278,0x141B39278,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3928A,0x141B3928A,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B39342,0x141B39342,PATCHED,tzcnt,5,F3 4C 0F BC C1,MAIN,detour,patched,from_address_log
+0,0x1B39362,0x141B39362,PATCHED,tzcnt,5,F3 4C 0F BC C1,MAIN,detour,patched,from_address_log
+0,0x1B3AB13,0x141B3AB13,PATCHED,tzcnt,5,F3 4C 0F BC C1,MAIN,detour,patched,from_address_log
+0,0x1B3AB21,0x141B3AB21,PATCHED,tzcnt,5,F3 4C 0F BC C1,MAIN,detour,patched,from_address_log
+0,0x1B3B062,0x141B3B062,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3B070,0x141B3B070,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3DB24,0x141B3DB24,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3DB2E,0x141B3DB2E,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3DCCF,0x141B3DCCF,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3DCDC,0x141B3DCDC,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3DCEE,0x141B3DCEE,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3DCF8,0x141B3DCF8,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3DDDA,0x141B3DDDA,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B3DF03,0x141B3DF03,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B3E09E,0x141B3E09E,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B3E2FA,0x141B3E2FA,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3E307,0x141B3E307,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3E71E,0x141B3E71E,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3E72B,0x141B3E72B,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3E8E4,0x141B3E8E4,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3E8F1,0x141B3E8F1,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3E903,0x141B3E903,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3E90D,0x141B3E90D,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3E99E,0x141B3E99E,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B3EC44,0x141B3EC44,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B3EDF5,0x141B3EDF5,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B3EEA5,0x141B3EEA5,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3EEB2,0x141B3EEB2,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3F39A,0x141B3F39A,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3F3A4,0x141B3F3A4,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3F567,0x141B3F567,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3F574,0x141B3F574,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3F586,0x141B3F586,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B3F590,0x141B3F590,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B3FA56,0x141B3FA56,PATCHED,tzcnt,5,F3 48 0F BC C1,MAIN,detour,patched,from_address_log
+0,0x1B3FA63,0x141B3FA63,PATCHED,tzcnt,5,F3 48 0F BC C9,MAIN,detour,patched,from_address_log
+0,0x1B40E74,0x141B40E74,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B40E81,0x141B40E81,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B41035,0x141B41035,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B41042,0x141B41042,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B41054,0x141B41054,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B4105E,0x141B4105E,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B41072,0x141B41072,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B411D3,0x141B411D3,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B4136B,0x141B4136B,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B416B7,0x141B416B7,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B416C1,0x141B416C1,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B41874,0x141B41874,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B41881,0x141B41881,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B41893,0x141B41893,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B4189D,0x141B4189D,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B419E4,0x141B419E4,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B41BBA,0x141B41BBA,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B41D4C,0x141B41D4C,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B42134,0x141B42134,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B4213E,0x141B4213E,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B422F7,0x141B422F7,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B42304,0x141B42304,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B42316,0x141B42316,PATCHED,tzcnt,5,F3 48 0F BC C1,MAIN,detour,patched,from_address_log
+0,0x1B42320,0x141B42320,PATCHED,tzcnt,5,F3 48 0F BC C9,MAIN,detour,patched,from_address_log
+0,0x1B43946,0x141B43946,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B43951,0x141B43951,PATCHED,tzcnt,5,F3 4C 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B43B03,0x141B43B03,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B43B10,0x141B43B10,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B43B22,0x141B43B22,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B43B2C,0x141B43B2C,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B43D3D,0x141B43D3D,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B43FE2,0x141B43FE2,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B4404F,0x141B4404F,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B4420B,0x141B4420B,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B44218,0x141B44218,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B44AFE,0x141B44AFE,PATCHED,tzcnt,5,F3 4C 0F BC D8,MAIN,detour,patched,from_address_log
+0,0x1B44B09,0x141B44B09,PATCHED,tzcnt,5,F3 4C 0F BC D8,MAIN,detour,patched,from_address_log
+0,0x1B44CAC,0x141B44CAC,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B44CB9,0x141B44CB9,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B44CCB,0x141B44CCB,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B44CD5,0x141B44CD5,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B44F05,0x141B44F05,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B451C9,0x141B451C9,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B45239,0x141B45239,PATCHED,tzcnt,5,F3 48 0F BC C2,MAIN,detour,patched,from_address_log
+0,0x1B45408,0x141B45408,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B45415,0x141B45415,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B458E9,0x141B458E9,PATCHED,tzcnt,5,F3 4C 0F BC D0,MAIN,detour,patched,from_address_log
+0,0x1B458F4,0x141B458F4,PATCHED,tzcnt,5,F3 4C 0F BC D0,MAIN,detour,patched,from_address_log
+0,0x1B45A89,0x141B45A89,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B45A96,0x141B45A96,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B45AA8,0x141B45AA8,PATCHED,tzcnt,5,F3 48 0F BC C8,MAIN,detour,patched,from_address_log
+0,0x1B45AB5,0x141B45AB5,PATCHED,tzcnt,5,F3 48 0F BC C0,MAIN,detour,patched,from_address_log
+0,0x1B460B5,0x141B460B5,PATCHED,tzcnt,5,F3 48 0F BC C1,MAIN,detour,patched,from_address_log
+0,0x1B460BF,0x141B460BF,PATCHED,tzcnt,5,F3 48 0F BC C9,MAIN,detour,patched,from_address_log
+0,0x1B4D222,0x141B4D222,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D8,MAIN,detour,patched,from_address_log
+0,0x1B4D227,0x141B4D227,PATCHED,vfmadd231ps,5,C4 C2 71 B8 DF,MAIN,detour,patched,from_address_log
+0,0x1B4D22C,0x141B4D22C,PATCHED,vfmadd231ps,5,C4 C2 69 B8 DC,MAIN,detour,patched,from_address_log
+0,0x1B4D231,0x141B4D231,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B4D265,0x141B4D265,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E0,MAIN,detour,patched,from_address_log
+0,0x1B4D26A,0x141B4D26A,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E7,MAIN,detour,patched,from_address_log
+0,0x1B4D26F,0x141B4D26F,PATCHED,vfmadd231ps,5,C4 C2 69 B8 E4,MAIN,detour,patched,from_address_log
+0,0x1B4D274,0x141B4D274,PATCHED,vfmadd231ps,5,C4 C2 61 B8 E6,MAIN,detour,patched,from_address_log
+0,0x1B4D2A9,0x141B4D2A9,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E8,MAIN,detour,patched,from_address_log
+0,0x1B4D2AE,0x141B4D2AE,PATCHED,vfmadd231ps,5,C4 C2 71 B8 EF,MAIN,detour,patched,from_address_log
+0,0x1B4D2B3,0x141B4D2B3,PATCHED,vfmadd231ps,5,C4 C2 69 B8 EC,MAIN,detour,patched,from_address_log
+0,0x1B4D2B8,0x141B4D2B8,PATCHED,vfmadd231ps,5,C4 C2 59 B8 EE,MAIN,detour,patched,from_address_log
+0,0x1B4D2EA,0x141B4D2EA,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D8,MAIN,detour,patched,from_address_log
+0,0x1B4D2F4,0x141B4D2F4,PATCHED,vfmadd231ps,5,C4 C2 71 B8 DF,MAIN,detour,patched,from_address_log
+0,0x1B4D2F9,0x141B4D2F9,PATCHED,vfmadd231ps,5,C4 C2 69 B8 DC,MAIN,detour,patched,from_address_log
+0,0x1B4D2FE,0x141B4D2FE,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B4D366,0x141B4D366,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DB,MAIN,detour,patched,from_address_log
+0,0x1B4D370,0x141B4D370,PATCHED,vfmadd231ps,5,C4 C2 71 B8 DF,MAIN,detour,patched,from_address_log
+0,0x1B4D375,0x141B4D375,PATCHED,vfmadd231ps,5,C4 C2 69 B8 DC,MAIN,detour,patched,from_address_log
+0,0x1B4D37A,0x141B4D37A,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B4D443,0x141B4D443,PATCHED,vfmadd231ps,9,C4 E2 79 B8 1D 34 6B 62 00,MAIN,detour,patched,from_address_log
+0,0x1B4D4AE,0x141B4D4AE,PATCHED,vfmadd231ps,9,C4 E2 79 B8 1D C9 6A 62 00,MAIN,detour,patched,from_address_log
+0,0x1B4D51A,0x141B4D51A,PATCHED,vfmadd231ps,9,C4 E2 79 B8 1D 5D 6A 62 00,MAIN,detour,patched,from_address_log
+0,0x1B4D582,0x141B4D582,PATCHED,vfmadd231ps,9,C4 E2 79 B8 1D F5 69 62 00,MAIN,detour,patched,from_address_log
+0,0x1B4D628,0x141B4D628,PATCHED,vfmadd231ps,9,C4 E2 79 B8 1D 4F 69 62 00,MAIN,detour,patched,from_address_log
+0,0x1B50414,0x141B50414,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B50419,0x141B50419,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D9,MAIN,detour,patched,from_address_log
+0,0x1B5041E,0x141B5041E,PATCHED,vfmadd231ps,5,C4 E2 69 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B50423,0x141B50423,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DD,MAIN,detour,patched,from_address_log
+0,0x1B50457,0x141B50457,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E6,MAIN,detour,patched,from_address_log
+0,0x1B5045C,0x141B5045C,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E1,MAIN,detour,patched,from_address_log
+0,0x1B50461,0x141B50461,PATCHED,vfmadd231ps,5,C4 E2 69 B8 E6,MAIN,detour,patched,from_address_log
+0,0x1B50466,0x141B50466,PATCHED,vfmadd231ps,5,C4 C2 61 B8 E5,MAIN,detour,patched,from_address_log
+0,0x1B5049B,0x141B5049B,PATCHED,vfmadd231ps,5,C4 C2 79 B8 EE,MAIN,detour,patched,from_address_log
+0,0x1B504A0,0x141B504A0,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E9,MAIN,detour,patched,from_address_log
+0,0x1B504A5,0x141B504A5,PATCHED,vfmadd231ps,5,C4 E2 69 B8 EE,MAIN,detour,patched,from_address_log
+0,0x1B504AA,0x141B504AA,PATCHED,vfmadd231ps,5,C4 C2 59 B8 ED,MAIN,detour,patched,from_address_log
+0,0x1B504DF,0x141B504DF,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B504E4,0x141B504E4,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D9,MAIN,detour,patched,from_address_log
+0,0x1B504E9,0x141B504E9,PATCHED,vfmadd231ps,5,C4 E2 69 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B504EE,0x141B504EE,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DD,MAIN,detour,patched,from_address_log
+0,0x1B50548,0x141B50548,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B5054D,0x141B5054D,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D9,MAIN,detour,patched,from_address_log
+0,0x1B50552,0x141B50552,PATCHED,vfmadd231ps,5,C4 E2 69 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B50557,0x141B50557,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DD,MAIN,detour,patched,from_address_log
+0,0x1B505C4,0x141B505C4,PATCHED,vpand,4,C5 FD DB C6,MAIN,inline,patched,from_address_log
+0,0x1B505C8,0x141B505C8,PATCHED,vpaddd,5,C4 C1 7D FE CF,MAIN,detour,patched,from_address_log
+0,0x1B505EE,0x141B505EE,PATCHED,vpslld,5,C5 ED 72 F6 01,MAIN,detour,patched,from_address_log
+0,0x1B505F3,0x141B505F3,PATCHED,vpsrld,5,C5 FD 72 D2 18,MAIN,detour,patched,from_address_log
+0,0x1B50604,0x141B50604,PATCHED,vfmadd231ps,9,C4 E2 65 B8 2D 13 45 62 00,MAIN,detour,patched,from_address_log
+0,0x1B50767,0x141B50767,PATCHED,vpand,4,C5 E5 DB EA,MAIN,inline,patched,from_address_log
+0,0x1B5076B,0x141B5076B,PATCHED,vpand,4,C5 FD DB C2,MAIN,inline,patched,from_address_log
+0,0x1B5076F,0x141B5076F,PATCHED,vpaddd,8,C5 FD FE 1D 29 46 62 00,MAIN,detour,patched,from_address_log
+0,0x1B51D83,0x141B51D83,PATCHED,vfmadd231ps,5,C4 E2 79 B8 DF,MAIN,detour,patched,from_address_log
+0,0x1B51D88,0x141B51D88,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D8,MAIN,detour,patched,from_address_log
+0,0x1B51D8D,0x141B51D8D,PATCHED,vfmadd231ps,5,C4 C2 69 B8 DD,MAIN,detour,patched,from_address_log
+0,0x1B51D92,0x141B51D92,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B51DC7,0x141B51DC7,PATCHED,vfmadd231ps,5,C4 E2 79 B8 E7,MAIN,detour,patched,from_address_log
+0,0x1B51DCC,0x141B51DCC,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E0,MAIN,detour,patched,from_address_log
+0,0x1B51DD1,0x141B51DD1,PATCHED,vfmadd231ps,5,C4 C2 69 B8 E5,MAIN,detour,patched,from_address_log
+0,0x1B51DD6,0x141B51DD6,PATCHED,vfmadd231ps,5,C4 C2 61 B8 E6,MAIN,detour,patched,from_address_log
+0,0x1B51E0C,0x141B51E0C,PATCHED,vfmadd231ps,5,C4 E2 79 B8 EF,MAIN,detour,patched,from_address_log
+0,0x1B51E11,0x141B51E11,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E8,MAIN,detour,patched,from_address_log
+0,0x1B51E16,0x141B51E16,PATCHED,vfmadd231ps,5,C4 C2 69 B8 ED,MAIN,detour,patched,from_address_log
+0,0x1B51E1B,0x141B51E1B,PATCHED,vfmadd231ps,5,C4 C2 59 B8 EE,MAIN,detour,patched,from_address_log
+0,0x1B51E4E,0x141B51E4E,PATCHED,vfmadd231ps,5,C4 E2 79 B8 DF,MAIN,detour,patched,from_address_log
+0,0x1B51E58,0x141B51E58,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D8,MAIN,detour,patched,from_address_log
+0,0x1B51E5D,0x141B51E5D,PATCHED,vfmadd231ps,5,C4 C2 69 B8 DD,MAIN,detour,patched,from_address_log
+0,0x1B51E62,0x141B51E62,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B51EDA,0x141B51EDA,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DB,MAIN,detour,patched,from_address_log
+0,0x1B51EE4,0x141B51EE4,PATCHED,vfmadd231ps,5,C4 C2 71 B8 DC,MAIN,detour,patched,from_address_log
+0,0x1B51EE9,0x141B51EE9,PATCHED,vfmadd231ps,5,C4 C2 69 B8 DD,MAIN,detour,patched,from_address_log
+0,0x1B51EEE,0x141B51EEE,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B51FC6,0x141B51FC6,PATCHED,vfmadd231ps,9,C4 E2 79 B8 15 B1 1F 62 00,MAIN,detour,patched,from_address_log
+0,0x1B52037,0x141B52037,PATCHED,vfmadd231ps,9,C4 E2 79 B8 15 40 1F 62 00,MAIN,detour,patched,from_address_log
+0,0x1B520A9,0x141B520A9,PATCHED,vfmadd231ps,9,C4 E2 79 B8 15 CE 1E 62 00,MAIN,detour,patched,from_address_log
+0,0x1B52117,0x141B52117,PATCHED,vfmadd231ps,9,C4 E2 79 B8 15 60 1E 62 00,MAIN,detour,patched,from_address_log
+0,0x1B521BE,0x141B521BE,PATCHED,vfmadd231ps,9,C4 E2 79 B8 15 B9 1D 62 00,MAIN,detour,patched,from_address_log
+0,0x1B55393,0x141B55393,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DF,MAIN,detour,patched,from_address_log
+0,0x1B55398,0x141B55398,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D9,MAIN,detour,patched,from_address_log
+0,0x1B5539D,0x141B5539D,PATCHED,vfmadd231ps,5,C4 E2 69 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B553A2,0x141B553A2,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B553D7,0x141B553D7,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E7,MAIN,detour,patched,from_address_log
+0,0x1B553DC,0x141B553DC,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E1,MAIN,detour,patched,from_address_log
+0,0x1B553E1,0x141B553E1,PATCHED,vfmadd231ps,5,C4 E2 69 B8 E6,MAIN,detour,patched,from_address_log
+0,0x1B553E6,0x141B553E6,PATCHED,vfmadd231ps,5,C4 C2 61 B8 E6,MAIN,detour,patched,from_address_log
+0,0x1B5541C,0x141B5541C,PATCHED,vfmadd231ps,5,C4 C2 79 B8 EF,MAIN,detour,patched,from_address_log
+0,0x1B55421,0x141B55421,PATCHED,vfmadd231ps,5,C4 C2 71 B8 E9,MAIN,detour,patched,from_address_log
+0,0x1B55426,0x141B55426,PATCHED,vfmadd231ps,5,C4 E2 69 B8 EE,MAIN,detour,patched,from_address_log
+0,0x1B5542B,0x141B5542B,PATCHED,vfmadd231ps,5,C4 C2 59 B8 EE,MAIN,detour,patched,from_address_log
+0,0x1B55461,0x141B55461,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DF,MAIN,detour,patched,from_address_log
+0,0x1B5546B,0x141B5546B,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D9,MAIN,detour,patched,from_address_log
+0,0x1B55470,0x141B55470,PATCHED,vfmadd231ps,5,C4 E2 69 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B55475,0x141B55475,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B554CE,0x141B554CE,PATCHED,vfmadd231ps,5,C4 C2 79 B8 DF,MAIN,detour,patched,from_address_log
+0,0x1B554D8,0x141B554D8,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D9,MAIN,detour,patched,from_address_log
+0,0x1B554DD,0x141B554DD,PATCHED,vfmadd231ps,5,C4 E2 69 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B554E2,0x141B554E2,PATCHED,vfmadd231ps,5,C4 C2 51 B8 DE,MAIN,detour,patched,from_address_log
+0,0x1B55554,0x141B55554,PATCHED,vpand,4,C5 FD DB C6,MAIN,detour,patched,from_address_log
+0,0x1B55558,0x141B55558,PATCHED,vpaddd,4,C5 FD FE C9,MAIN,detour,patched,from_address_log
+0,0x1B5557D,0x141B5557D,PATCHED,vpslld,5,C5 ED 72 F6 01,MAIN,detour,patched,from_address_log
+0,0x1B55582,0x141B55582,PATCHED,vpsrld,5,C5 FD 72 D2 18,MAIN,detour,patched,from_address_log
+0,0x1B55593,0x141B55593,PATCHED,vfmadd231ps,9,C4 E2 65 B8 2D 84 F5 61 00,MAIN,detour,patched,from_address_log
+0,0x1B55716,0x141B55716,PATCHED,vpand,4,C5 E5 DB EA,MAIN,inline,patched,from_address_log
+0,0x1B5571A,0x141B5571A,PATCHED,vpand,4,C5 FD DB C2,MAIN,inline,patched,from_address_log
+0,0x1B5571E,0x141B5571E,PATCHED,vpaddd,8,C5 FD FE 1D 7A F6 61 00,MAIN,detour,patched,from_address_log
+0,0x1BF6F07,0x141BF6F07,PATCHED,vfmadd231ps,5,C4 E2 51 B8 DD,MAIN,detour,patched,from_address_log
+0,0x1BF6F55,0x141BF6F55,PATCHED,vfmadd231ps,5,C4 E2 79 B8 E9,MAIN,detour,patched,from_address_log
+0,0x1BF6F5A,0x141BF6F5A,PATCHED,vfmadd231ps,5,C4 E2 41 B8 F7,MAIN,detour,patched,from_address_log
+0,0x1BF7099,0x141BF7099,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF70AA,0x141BF70AA,PATCHED,vfmsub231ps,5,C4 E2 69 BA C8,MAIN,detour,patched,from_address_log
+0,0x1BF70AF,0x141BF70AF,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1BF70F3,0x141BF70F3,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF7104,0x141BF7104,PATCHED,vfmsub231ps,5,C4 E2 69 BA C8,MAIN,detour,patched,from_address_log
+0,0x1BF7109,0x141BF7109,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1BF714E,0x141BF714E,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF715F,0x141BF715F,PATCHED,vfmsub231ps,5,C4 E2 69 BA C8,MAIN,detour,patched,from_address_log
+0,0x1BF7164,0x141BF7164,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1BF71A9,0x141BF71A9,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF71BA,0x141BF71BA,PATCHED,vfmsub231ps,5,C4 E2 69 BA C8,MAIN,detour,patched,from_address_log
+0,0x1BF71BF,0x141BF71BF,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1BF7220,0x141BF7220,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF7231,0x141BF7231,PATCHED,vfmsub231ps,5,C4 E2 69 BA C8,MAIN,detour,patched,from_address_log
+0,0x1BF7236,0x141BF7236,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1BF7DF0,0x141BF7DF0,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF7E60,0x141BF7E60,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF7EE0,0x141BF7EE0,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF80F0,0x141BF80F0,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF84C0,0x141BF84C0,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF8BC0,0x141BF8BC0,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF8D30,0x141BF8D30,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF8EA0,0x141BF8EA0,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BF9010,0x141BF9010,PATCHED,vfmadd231ps,5,C4 E2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BFBCC7,0x141BFBCC7,PATCHED,vfmadd231ps,5,C4 E2 51 B8 DD,MAIN,detour,patched,from_address_log
+0,0x1BFBD15,0x141BFBD15,PATCHED,vfmadd231ps,5,C4 E2 79 B8 E9,MAIN,detour,patched,from_address_log
+0,0x1BFBD1A,0x141BFBD1A,PATCHED,vfmadd231ps,5,C4 E2 41 B8 F7,MAIN,detour,patched,from_address_log
+0,0x1BFBE56,0x141BFBE56,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BFBE67,0x141BFBE67,PATCHED,vfmsub231ps,5,C4 E2 69 BA C8,MAIN,detour,patched,from_address_log
+0,0x1BFBE6C,0x141BFBE6C,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1BFBEAD,0x141BFBEAD,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BFBEBE,0x141BFBEBE,PATCHED,vfmsub231ps,5,C4 E2 69 BA C8,MAIN,detour,patched,from_address_log
+0,0x1BFBEC3,0x141BFBEC3,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1BFBF05,0x141BFBF05,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BFBF16,0x141BFBF16,PATCHED,vfmsub231ps,5,C4 E2 69 BA C8,MAIN,detour,patched,from_address_log
+0,0x1BFBF1B,0x141BFBF1B,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1BFBF5D,0x141BFBF5D,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BFBF6E,0x141BFBF6E,PATCHED,vfmsub231ps,5,C4 E2 69 BA C8,MAIN,detour,patched,from_address_log
+0,0x1BFBF73,0x141BFBF73,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1BFBFD1,0x141BFBFD1,PATCHED,vfmadd231ps,5,C4 C2 79 B8 D1,MAIN,detour,patched,from_address_log
+0,0x1BFBFE2,0x141BFBFE2,PATCHED,vfmsub231ps,5,C4 E2 69 BA C8,MAIN,detour,patched,from_address_log
+0,0x1BFBFE7,0x141BFBFE7,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D2,MAIN,detour,patched,from_address_log
+0,0x1C04CC0,0x141C04CC0,PATCHED,vfmsub231ps,5,C4 42 19 BA CB,MAIN,detour,patched,from_address_log
+0,0x1C04CD3,0x141C04CD3,PATCHED,vfmsub231ps,5,C4 42 19 BA C2,MAIN,detour,patched,from_address_log
+0,0x1C04CF7,0x141C04CF7,PATCHED,vfmadd231ps,5,C4 E2 61 B8 C7,MAIN,detour,patched,from_address_log
+0,0x1C04D18,0x141C04D18,PATCHED,vfmsub231ps,5,C4 E2 51 BA DF,MAIN,detour,patched,from_address_log
+0,0x1C04D34,0x141C04D34,PATCHED,vfmadd231ps,5,C4 E2 59 B8 C7,MAIN,detour,patched,from_address_log
+0,0x1C04D40,0x141C04D40,PATCHED,vfmsub231ps,5,C4 E2 71 BA E7,MAIN,detour,patched,from_address_log
+0,0x1C04EAA,0x141C04EAA,PATCHED,vfmadd231ps,5,C4 42 71 B8 F8,MAIN,detour,patched,from_address_log
+0,0x1C04EC2,0x141C04EC2,PATCHED,vfmsub231ps,5,C4 42 69 BA F0,MAIN,detour,patched,from_address_log
+0,0x1C04ECE,0x141C04ECE,PATCHED,vfmadd231ps,5,C4 C2 21 B8 E9,MAIN,detour,patched,from_address_log
+0,0x1C04EF3,0x141C04EF3,PATCHED,vfmsub231ps,5,C4 42 79 BA D9,MAIN,detour,patched,from_address_log
+0,0x1C05072,0x141C05072,PATCHED,vfmsub231ps,5,C4 62 41 BA C3,MAIN,detour,patched,from_address_log
+0,0x1C05081,0x141C05081,PATCHED,vfmadd231ps,5,C4 E2 71 B8 FB,MAIN,detour,patched,from_address_log
+0,0x1C0508D,0x141C0508D,PATCHED,vfmadd231ps,5,C4 C2 69 B8 E4,MAIN,detour,patched,from_address_log
+0,0x1C050A7,0x141C050A7,PATCHED,vfmsub231ps,5,C4 C2 79 BA DC,MAIN,detour,patched,from_address_log
+0,0x1C05940,0x141C05940,PATCHED,vfmsub231ps,7,C4 62 21 BA 4C 24 10,MAIN,detour,patched,from_address_log
+0,0x1C0594B,0x141C0594B,PATCHED,vfmsub231ps,5,C4 C2 21 BA EC,MAIN,detour,patched,from_address_log
+0,0x1C059B6,0x141C059B6,PATCHED,vfmsub231ps,5,C4 62 21 BA F9,MAIN,detour,patched,from_address_log
+0,0x1C05A17,0x141C05A17,PATCHED,vfmsub231ps,5,C4 62 29 BA E6,MAIN,detour,patched,from_address_log
+0,0x1C05A23,0x141C05A23,PATCHED,vfmsub231ps,5,C4 E2 39 BA C6,MAIN,detour,patched,from_address_log
+0,0x1C05A2C,0x141C05A2C,PATCHED,vfmadd231ps,5,C4 62 41 B8 D6,MAIN,detour,patched,from_address_log
+0,0x1C05A3A,0x141C05A3A,PATCHED,vfmadd231ps,5,C4 62 59 B8 C6,MAIN,detour,patched,from_address_log
+0,0x1C05A54,0x141C05A54,PATCHED,vfmsub231ps,5,C4 62 21 BA F0,MAIN,detour,patched,from_address_log
+0,0x1C05ABB,0x141C05ABB,PATCHED,vfmadd231ps,5,C4 C2 59 B8 D8,MAIN,detour,patched,from_address_log
+0,0x1C05ADE,0x141C05ADE,PATCHED,vfmsub231ps,5,C4 C2 51 BA C8,MAIN,detour,patched,from_address_log
+0,0x1C05AEB,0x141C05AEB,PATCHED,vfmsub231ps,5,C4 E2 11 BA D5,MAIN,detour,patched,from_address_log
+0,0x1C05AF0,0x141C05AF0,PATCHED,vfmadd231ps,5,C4 C2 49 B8 C0,MAIN,detour,patched,from_address_log
+0,0x1C05B11,0x141C05B11,PATCHED,vfmsub231ps,5,C4 42 41 BA C8,MAIN,detour,patched,from_address_log
+0,0x1C05B1C,0x141C05B1C,PATCHED,vfmsub231ps,5,C4 62 11 BA C4,MAIN,detour,patched,from_address_log
+0,0x1C05B93,0x141C05B93,PATCHED,vfmsub231ps,5,C4 E2 39 BA EB,MAIN,detour,patched,from_address_log
+0,0x1C05BA1,0x141C05BA1,PATCHED,vfmadd231ps,5,C4 C2 71 B8 D8,MAIN,detour,patched,from_address_log
+0,0x1C05BC2,0x141C05BC2,PATCHED,vfmsub231ps,5,C4 C2 59 BA F8,MAIN,detour,patched,from_address_log
+0,0x1C05BCA,0x141C05BCA,PATCHED,vfmadd231ps,5,C4 C2 79 B8 E0,MAIN,detour,patched,from_address_log
+0,0x1C05BFC,0x141C05BFC,PATCHED,vfmsub231ps,5,C4 C2 61 BA C0,MAIN,detour,patched,from_address_log
+0,0x1C05C04,0x141C05C04,PATCHED,vfmadd231ps,5,C4 C2 09 B8 D8,MAIN,detour,patched,from_address_log
+0,0x1C05C14,0x141C05C14,PATCHED,vfmsub231ps,5,C4 C2 21 BA D8,MAIN,detour,patched,from_address_log
+0,0x1C05C28,0x141C05C28,PATCHED,vfmadd231ps,5,C4 42 71 B8 D8,MAIN,detour,patched,from_address_log
+0,0x1C05EFE,0x141C05EFE,PATCHED,vfmsub213ps,10,C4 22 31 AA B4 D1 10 9A 11 02,MAIN,detour,patched,from_address_log
+0,0x1C05F12,0x141C05F12,PATCHED,vfmsub213ps,10,C4 22 29 AA BC D1 F0 95 11 02,MAIN,detour,patched,from_address_log
+0,0x1C05FD2,0x141C05FD2,PATCHED,vfmsub231ps,5,C4 C2 61 BA D7,MAIN,detour,patched,from_address_log
+0,0x1C05FDB,0x141C05FDB,PATCHED,vfmsub213ps,5,C4 42 21 AA F1,MAIN,detour,patched,from_address_log
+0,0x1C05FF8,0x141C05FF8,PATCHED,vfmadd231ps,5,C4 C2 71 B8 DF,MAIN,detour,patched,from_address_log
+0,0x1C05FFD,0x141C05FFD,PATCHED,vfmsub213ps,5,C4 42 21 AA FA,MAIN,detour,patched,from_address_log
+0,0x1C06024,0x141C06024,PATCHED,vfmadd231ps,5,C4 C2 51 B8 C0,MAIN,detour,patched,from_address_log
+0,0x1C06030,0x141C06030,PATCHED,vfmsub231ps,5,C4 C2 49 BA E8,MAIN,detour,patched,from_address_log
+0,0x1C061B6,0x141C061B6,PATCHED,vfmadd231ps,5,C4 C2 39 B8 F6,MAIN,detour,patched,from_address_log
+0,0x1C061BF,0x141C061BF,PATCHED,vfmsub231ps,5,C4 C2 31 BA D7,MAIN,detour,patched,from_address_log
+0,0x1C061C8,0x141C061C8,PATCHED,vfmsub231ps,5,C4 42 51 BA C6,MAIN,detour,patched,from_address_log
+0,0x1C061CD,0x141C061CD,PATCHED,vfmsub213ps,7,C4 62 71 AA 74 24 10,MAIN,detour,patched,from_address_log
+0,0x1C061E2,0x141C061E2,PATCHED,vfmadd231ps,5,C4 42 41 B8 CF,MAIN,detour,patched,from_address_log
+0,0x1C061E7,0x141C061E7,PATCHED,vfmsub213ps,7,C4 62 71 AA 7C 24 20,MAIN,detour,patched,from_address_log
+0,0x1C06256,0x141C06256,PATCHED,vfmsub231ps,5,C4 C2 61 BA C4,MAIN,detour,patched,from_address_log
+0,0x1C0625F,0x141C0625F,PATCHED,vfmadd231ps,5,C4 C2 29 B8 CD,MAIN,detour,patched,from_address_log
+0,0x1C0626C,0x141C0626C,PATCHED,vfmadd231ps,5,C4 C2 59 B8 DC,MAIN,detour,patched,from_address_log
+0,0x1C06275,0x141C06275,PATCHED,vfmsub231ps,5,C4 42 21 BA D5,MAIN,detour,patched,from_address_log
+0,0x1C0642D,0x141C0642D,PATCHED,vfmsub231ps,5,C4 E2 21 BA C6,MAIN,detour,patched,from_address_log
+0,0x1C0643A,0x141C0643A,PATCHED,vfmsub231ps,5,C4 62 21 BA FC,MAIN,detour,patched,from_address_log
+0,0x1C064C1,0x141C064C1,PATCHED,vfmadd231ps,5,C4 E2 49 B8 E1,MAIN,detour,patched,from_address_log
+0,0x1C064D2,0x141C064D2,PATCHED,vfmsub231ps,5,C4 E2 79 BA F1,MAIN,detour,patched,from_address_log
+0,0x1C064E1,0x141C064E1,PATCHED,vfmsub231ps,5,C4 E2 19 BA E9,MAIN,detour,patched,from_address_log
+0,0x1C064E6,0x141C064E6,PATCHED,vfmsub231ps,5,C4 E2 19 BA C2,MAIN,detour,patched,from_address_log
+0,0x1C06527,0x141C06527,PATCHED,vfmsub231ps,5,C4 E2 69 BA CD,MAIN,detour,patched,from_address_log
+0,0x1C06533,0x141C06533,PATCHED,vfmadd231ps,5,C4 E2 61 B8 C5,MAIN,detour,patched,from_address_log
+0,0x1C06560,0x141C06560,PATCHED,vfmadd231ps,5,C4 E2 39 B8 C1,MAIN,detour,patched,from_address_log
+0,0x1C0656D,0x141C0656D,PATCHED,vfmsub231ps,5,C4 E2 49 BA E9,MAIN,detour,patched,from_address_log
+0,0x1C06802,0x141C06802,PATCHED,vfmadd231ps,5,C4 C2 71 B8 11,MAIN,detour,patched,from_address_log
+0,0x1C068C6,0x141C068C6,PATCHED,vfmsub231ps,5,C4 E2 79 BA D3,MAIN,detour,patched,from_address_log
+0,0x1C076A6,0x141C076A6,PATCHED,vfmadd231ps,5,C4 E2 51 B8 C6,MAIN,detour,patched,from_address_log
+0,0x1C076B2,0x141C076B2,PATCHED,vfmadd231ps,5,C4 C2 51 B8 CA,MAIN,detour,patched,from_address_log
+0,0x1C076C2,0x141C076C2,PATCHED,vfmadd231ps,5,C4 C2 51 B8 C0,MAIN,detour,patched,from_address_log
+0,0x1C076C7,0x141C076C7,PATCHED,vfmadd231ps,5,C4 C2 61 B8 C6,MAIN,detour,patched,from_address_log
+0,0x1C076CC,0x141C076CC,PATCHED,vfmadd231ps,5,C4 C2 61 B8 CD,MAIN,detour,patched,from_address_log
+0,0x1C0AFAB,0x141C0AFAB,PATCHED,vfmadd231ps,5,C4 E2 5D B8 C5,MAIN,detour,patched,from_address_log
+0,0x1C0AFBB,0x141C0AFBB,PATCHED,vfmadd231ps,5,C4 C2 5D B8 C9,MAIN,detour,patched,from_address_log
+0,0x1C0AFC0,0x141C0AFC0,PATCHED,vfmadd231ps,5,C4 C2 65 B8 CC,MAIN,detour,patched,from_address_log
+0,0x1C0AFCE,0x141C0AFCE,PATCHED,vfmadd231ps,5,C4 E2 5D B8 C7,MAIN,detour,patched,from_address_log
+0,0x1C0AFD3,0x141C0AFD3,PATCHED,vfmadd231ps,5,C4 C2 65 B8 C5,MAIN,detour,patched,from_address_log

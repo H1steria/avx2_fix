@@ -1,0 +1,1091 @@
+{
+ "overrides": [
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x4C5DB77",
+   "va": "0x144C5DB77",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm4, xmm4, xmm4",
+    "vaddss xmm4, xmm4, dword ptr [rip@0x149071BAC]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x150e3e8d]",
+    "vmulss xmm4, xmm4, xmm4",
+    "vaddss xmm4, xmm4, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "e0ec60069ea9e0c767272736656be741eccf1f5bbe0db655c36a4c2933ecb551",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0xB18BED",
+   "va": "0x140B18BED",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm4, xmm4, xmm4",
+    "vaddss xmm4, xmm4, dword ptr [rip@0x149071BAC]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14e5e11d]",
+    "vmulss xmm4, xmm4, xmm4",
+    "vaddss xmm4, xmm4, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "e0ec60069ea9e0c767272736656be741eccf1f5bbe0db655c36a4c2933ecb551",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x1B7FDCE",
+   "va": "0x141B7FDCE",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm4, xmm4, xmm4",
+    "vaddss xmm4, xmm4, dword ptr [rip@0x149071BAC]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14ee156d]",
+    "vmulss xmm4, xmm4, xmm4",
+    "vaddss xmm4, xmm4, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "e0ec60069ea9e0c767272736656be741eccf1f5bbe0db655c36a4c2933ecb551",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x4F54A26",
+   "va": "0x144F54A26",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm3, xmm3, xmm0",
+    "vaddss xmm3, xmm3, dword ptr [rip@0x1497B8A30]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x149fb4d9]",
+    "vmulss xmm3, xmm3, xmm0",
+    "vaddss xmm3, xmm3, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "06f90ad60547459d68ae080457de727d47949eac250d2db1f99df00600f4d31e",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x4F54A2F",
+   "va": "0x144F54A2F",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm3, xmm3, xmm0",
+    "vaddss xmm3, xmm3, dword ptr [rip@0x1490718D0]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x15142659]",
+    "vmulss xmm3, xmm3, xmm0",
+    "vaddss xmm3, xmm3, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "eb1828169a510d1df9d065173abda006ade695196ce8b9334d8a671e64d2946f",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x466F093",
+   "va": "0x14466F093",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm3, xmm3, xmm1",
+    "vaddss xmm3, xmm3, dword ptr [rip@0x149131E98]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14f8b881]",
+    "vmulss xmm3, xmm3, xmm1",
+    "vaddss xmm3, xmm3, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "939d6fd650b969ff029d79f8000c6f57a0df40b0be2ebbf74bb792879493dad1",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x39739C5",
+   "va": "0x1439739C5",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm2, xmm2, xmm0",
+    "vaddss xmm2, xmm2, dword ptr [rip@0x149071B64]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14fc4b95]",
+    "vmulss xmm2, xmm2, xmm0",
+    "vaddss xmm2, xmm2, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "ee4bb22013369d97f76de8042249d3ce1d6ecb7312a2d9520b6964878b4f6ac9",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x8F32C40",
+   "va": "0x148F32C40",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [rip@0x14904F0FC]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x153bb87d]",
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "03644c91c687009f575eca11d948beba1ebf4068b4298218e6a16eecf5753f7d",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x8F32C70",
+   "va": "0x148F32C70",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [rip@0x14904F0FC]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x153bb8ad]",
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "03644c91c687009f575eca11d948beba1ebf4068b4298218e6a16eecf5753f7d",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x8579FE3",
+   "va": "0x148579FE3",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [rip@0x14904F0FC]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x153297cd]",
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "03644c91c687009f575eca11d948beba1ebf4068b4298218e6a16eecf5753f7d",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x24C89B",
+   "va": "0x14024C89B",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm2, xmm2, xmm1",
+    "vaddss xmm2, xmm2, dword ptr [rip@0x14A05C900]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x13dfebe9]",
+    "vmulss xmm2, xmm2, xmm1",
+    "vaddss xmm2, xmm2, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "1452c90ec07d8b25823b9515984f4ab25bb2b5a89882a482dd119e6e817a311a",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x24C8DB",
+   "va": "0x14024C8DB",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm4, xmm4, xmm1",
+    "vaddss xmm4, xmm4, dword ptr [rip@0x14A05C914]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x13dfec65]",
+    "vmulss xmm4, xmm4, xmm1",
+    "vaddss xmm4, xmm4, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "985594fa6a5a8df6256e3eeb69d7d4bb3fa006815c3f914eaeca9e6346375daa",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x24C913",
+   "va": "0x14024C913",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm4, xmm4, xmm1",
+    "vaddss xmm4, xmm4, dword ptr [rip@0x149036224]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14e253f5]",
+    "vmulss xmm4, xmm4, xmm1",
+    "vaddss xmm4, xmm4, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "f3f1683acf438d044c660c81a2a59b2ab959f75ad5fd96cf40d7f19dc4e868ae",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x24C949",
+   "va": "0x14024C949",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm4, xmm4, xmm3",
+    "vaddss xmm4, xmm4, dword ptr [rip@0x14A05C8F4]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x13dfed75]",
+    "vmulss xmm4, xmm4, xmm3",
+    "vaddss xmm4, xmm4, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "27ec6ce6adc695d342d6ffd3234ddfb4eabaa998d06b85105d7eb14d48042c11",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x24C968",
+   "va": "0x14024C968",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm1, xmm1, xmm3",
+    "vaddss xmm1, xmm1, dword ptr [rip@0x14A05C8E8]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x13dfee01]",
+    "vmulss xmm1, xmm1, xmm3",
+    "vaddss xmm1, xmm1, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "9ccd4d90c81f8260e9f3ce47d13b1a2716994ef3660774928e262d23da4a824d",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x24C988",
+   "va": "0x14024C988",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm4, xmm4, xmm3",
+    "vaddss xmm4, xmm4, dword ptr [rip@0x14A05C8DC]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x13dfee5d]",
+    "vmulss xmm4, xmm4, xmm3",
+    "vaddss xmm4, xmm4, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "ef8e0cfcb069969ba86e819312472cd2503b3097686a6acc7a6f84c11c5968f7",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x431CC2B",
+   "va": "0x14431CC2B",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [rip@0x149071B4C]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14ff0b3d]",
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "742f15790a2ac3b6f5ec6a0a7dd39688d3a48e3cf371204e81c23d41f7d4b865",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x29B1F4",
+   "va": "0x14029B1F4",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [rip@0x149071B4C]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14dedead]",
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "742f15790a2ac3b6f5ec6a0a7dd39688d3a48e3cf371204e81c23d41f7d4b865",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x7FFCC69",
+   "va": "0x147FFCC69",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [rip@0x149036220]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x153020b9]",
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "abfd295ff063d8a727491cb012d424dddf61099f77e421702264acef908411b8",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x3145CE",
+   "va": "0x1403145CE",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm5, xmm5, xmm5",
+    "vaddss xmm5, xmm5, dword ptr [rip@0x149071BAC]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14df0cdd]",
+    "vmulss xmm5, xmm5, xmm5",
+    "vaddss xmm5, xmm5, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "1f051a4aee8cedb1cf646fdf718b4fac88f57cec6e46d0092f8a7683eb18d440",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x32C4EF8",
+   "va": "0x1432C4EF8",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm0, xmm0, xmm1",
+    "vaddss xmm0, xmm0, dword ptr [rip@0x1490718D0]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14f91f49]",
+    "vmulss xmm0, xmm0, xmm1",
+    "vaddss xmm0, xmm0, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "b00cef75073155242a9afc3f44f16ddc3571290013b316a8c048edd87df843b9",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "aegir_f.dll",
+   "rva": "0x28728E",
+   "va": "0x18028728E",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [rip@0x1832D6FC8]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x7aa681]",
+    "vmulss xmm1, xmm1, xmm0",
+    "vaddss xmm1, xmm1, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "07780152e8765d64c3289a5d27d26110f7cb92b8b4ba187bad124ef07aab14ad",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x4D74327",
+   "va": "0x144D74327",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm3, xmm3, xmm1",
+    "vaddss xmm3, xmm3, dword ptr [rip@0x1497B8A30]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x149b38c9]",
+    "vmulss xmm3, xmm3, xmm1",
+    "vaddss xmm3, xmm3, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "9b979255448eb6c5e9a32fed546699b6b2ecacca91f9a254349d8a53802edf24",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x4D74330",
+   "va": "0x144D74330",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm3, xmm3, xmm1",
+    "vaddss xmm3, xmm3, dword ptr [rip@0x1490718D0]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x150faa49]",
+    "vmulss xmm3, xmm3, xmm1",
+    "vaddss xmm3, xmm3, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "6fe98b82fc8447f280760ea1f820e301d12a524da0e13a7a5cb01b65d6c2a16a",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x7AB73A",
+   "va": "0x1407AB73A",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm2, xmm2, xmm1",
+    "vaddss xmm2, xmm2, dword ptr [rip@0x1497C04BC]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x146e63fd]",
+    "vmulss xmm2, xmm2, xmm1",
+    "vaddss xmm2, xmm2, dword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "5c887e3cac4d6f75d865be7df8175bb7e0d656c0379c29f34056841e42be9124",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x223EF35",
+   "va": "0x14223EF35",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulps xmm1, xmm1, xmm0",
+    "vaddps xmm1, xmm1, xmmword ptr [rip@0x1497D7600]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x147a3a59]",
+    "vmulps xmm1, xmm0, xmm1",
+    "vaddps xmm1, xmm1, xmmword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "c3c10d96da53d9a28e1a84f135ad8eeffe5b67019bcf547213f62e5e74cd4bf7",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": false,
+    "oracle": "baseline",
+    "tests": 5,
+    "reason": "ymm1 distinto (oraculo ffffff7fffffffffffffffffffffffff00000000000000000000000000000000, candidato ffffffffffffffffffffffffffffffff00000000000000000000000000000000) [variante start, prueba 5]"
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x3526391",
+   "va": "0x143526391",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulps xmm1, xmm1, xmm0",
+    "vaddps xmm1, xmm1, xmmword ptr [rip@0x1497B6A40]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14854b39]",
+    "vmulps xmm1, xmm0, xmm1",
+    "vaddps xmm1, xmm1, xmmword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "e33a72c664416d24755f3341dd46bbf0e7a9af29acd43d48137f873c7213a9c8",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": false,
+    "oracle": "baseline",
+    "tests": 29,
+    "reason": "ymm1 distinto (oraculo ffffffff0000c0ffffffffffffffffff00000000000000000000000000000000, candidato ffffffffffffffffffffffffffffffff00000000000000000000000000000000) [variante start, prueba 29]"
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x8398E31",
+   "va": "0x148398E31",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulps xmm1, xmm1, xmm0",
+    "vaddps xmm1, xmm1, xmmword ptr [rip@0x1497B6A40]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14ba1839]",
+    "vmulps xmm1, xmm0, xmm1",
+    "vaddps xmm1, xmm1, xmmword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "e33a72c664416d24755f3341dd46bbf0e7a9af29acd43d48137f873c7213a9c8",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": false,
+    "oracle": "baseline",
+    "tests": 101,
+    "reason": "ymm1 distinto (oraculo ffffffffffffffff0000c0ffffffffff00000000000000000000000000000000, candidato ffffffffffffffffffffffffffffffff00000000000000000000000000000000) [variante start, prueba 101]"
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x8391F01",
+   "va": "0x148391F01",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulps xmm1, xmm1, xmm0",
+    "vaddps xmm1, xmm1, xmmword ptr [rip@0x1497B6A40]"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14ba1259]",
+    "vmulps xmm1, xmm0, xmm1",
+    "vaddps xmm1, xmm1, xmmword ptr [r11]",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "e33a72c664416d24755f3341dd46bbf0e7a9af29acd43d48137f873c7213a9c8",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": false,
+    "oracle": "baseline",
+    "tests": 4,
+    "reason": "ymm1 distinto (oraculo ffffffffffffff7fffffffffffffffff00000000000000000000000000000000, candidato ffffffffffffffffffffffffffffffff00000000000000000000000000000000) [variante start, prueba 4]"
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x9F1B44",
+   "va": "0x1409F1B44",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulps xmm2, xmm2, xmmword ptr [rip@0x1497B6A40]",
+    "vaddps xmm2, xmm2, xmm4"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x147072f9]",
+    "vmulps xmm2, xmm2, xmmword ptr [r11]",
+    "vaddps xmm2, xmm2, xmm4",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "6c6fd95c9ca66c7e1be578dbcde3d2b544042aff39ab1994d0033e1b850d84fc",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x9F1EB4",
+   "va": "0x1409F1EB4",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulps xmm2, xmm2, xmmword ptr [rip@0x1497B6A40]",
+    "vaddps xmm2, xmm2, xmm4"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14707369]",
+    "vmulps xmm2, xmm2, xmmword ptr [r11]",
+    "vaddps xmm2, xmm2, xmm4",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "6c6fd95c9ca66c7e1be578dbcde3d2b544042aff39ab1994d0033e1b850d84fc",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x9F98B0",
+   "va": "0x1409F98B0",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulps xmm1, xmm1, xmmword ptr [rip@0x1497B6A40]",
+    "vaddps xmm1, xmm1, xmm0"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x14708de9]",
+    "vmulps xmm1, xmm1, xmmword ptr [r11]",
+    "vaddps xmm1, xmm1, xmm0",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "9c17cdf80f6b8547d18dcb8c22a4ccdcfc327669e93c7fe01edb4a1788aa65f7",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x1B7C849F",
+   "va": "0x15B7C849F",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm1, xmm1, dword ptr [rip@0x14A0478A8]",
+    "vaddss xmm1, xmm1, xmm0"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x143d7241]",
+    "vmulss xmm1, xmm1, dword ptr [r11]",
+    "vaddss xmm1, xmm1, xmm0",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "122e1190c332bc1c31bdd07da2359a7374b69bc8754feadd5490d9dd79b2f0f3",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x24C8ED",
+   "va": "0x14024C8ED",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm1, xmm1, dword ptr [rip@0x14A05C91C]",
+    "vaddss xmm1, xmm1, xmm0"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x13dfecad]",
+    "vmulss xmm1, xmm1, dword ptr [r11]",
+    "vaddss xmm1, xmm1, xmm0",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "e79503c1f745fd44b3d68b670a5b09c7fc259328b7c71eb7aafecea938de34e0",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x544D0A9",
+   "va": "0x14544D0A9",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vmulss xmm0, xmm0, dword ptr [rip@0x149036224]",
+    "vaddss xmm0, xmm0, xmm1"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x151a7c75]",
+    "vmulss xmm0, xmm0, dword ptr [r11]",
+    "vaddss xmm0, xmm0, xmm1",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "505afa33aa2c522a48e8c2a64e81fd1bc90791fecb21c26a74488dcad7730fa6",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0xFC0C23",
+   "va": "0x140FC0C23",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vpxor xmm0, xmm0, xmm0",
+    "vpinsrb xmm0, xmm0, byte ptr [rip@0x1499BD470], 0",
+    "vpunpcklbw xmm0, xmm0, xmm0",
+    "vpshuflw xmm0, xmm0, 0",
+    "vpshufd xmm0, xmm0, 0",
+    "vinsertf128 ymm0, ymm0, xmm0, 1"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x1453ec69]",
+    "vpxor xmm0, xmm0, xmm0",
+    "vpinsrb xmm0, xmm0, byte ptr [r11], 0",
+    "vpunpcklbw xmm0, xmm0, xmm0",
+    "vpshuflw xmm0, xmm0, 0",
+    "vpshufd xmm0, xmm0, 0",
+    "vinsertf128 ymm0, ymm0, xmm0, 1",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "f5241541f014c9d7b7f4a3c765d6522d73c042249e63391c7447ab698092abed",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  },
+  {
+   "module": "acblackflag.exe",
+   "rva": "0x8DCE9A2",
+   "va": "0x148DCE9A2",
+   "status": "ok",
+   "kind": "non_optimal",
+   "stub_asm": [
+    "vpxor xmm0, xmm0, xmm0",
+    "vpinsrb xmm0, xmm0, byte ptr [rip@0x14A0BFD20], 0",
+    "vpunpcklbw xmm0, xmm0, xmm0",
+    "vpshuflw xmm0, xmm0, 0",
+    "vpshufd xmm0, xmm0, 0"
+   ],
+   "old_stub_asm": [
+    "push r11",
+    "lea r11, [rip - 0x143269e9]",
+    "vpxor xmm0, xmm0, xmm0",
+    "vpinsrb xmm0, xmm0, byte ptr [r11], 0",
+    "vpunpcklbw xmm0, xmm0, xmm0",
+    "vpshuflw xmm0, xmm0, 0",
+    "vpshufd xmm0, xmm0, 0",
+    "pop r11"
+   ],
+   "note": "Direct rip@ operand eliminates GPR spill",
+   "verification": {
+    "stub_sha256": "223d6d7091c54df0dd94510969bc6b03a6c996a3c177b0984d03f79f5e1f969f",
+    "host": "Linux-7.3.1-1-cachyos-x86_64-with-glibc2.44",
+    "cpu": "",
+    "mode": "strict",
+    "passed": true,
+    "oracle": "baseline",
+    "tests": 3001,
+    "reason": ""
+   }
+  }
+ ]
+}
