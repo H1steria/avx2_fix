@@ -3,6 +3,9 @@
 | [Assassin's Creed<br>Black Flag Resynced](https://youtu.be/yQWH16lBkLY) | [God of war Ragnarok](https://youtu.be/AYx9KoRxnwc) |
 | :---: | :---: |
 | <a href="https://youtu.be/yQWH16lBkLY"><img src="https://img.youtube.com/vi/yQWH16lBkLY/hqdefault.jpg" alt="Watch the video" width="250"></a> | <a href="https://youtu.be/AYx9KoRxnwc"><img src="https://img.youtube.com/vi/AYx9KoRxnwc/hqdefault.jpg" alt="Watch the video" width="250"></a> |
+|<details><summary>Tested<br>`ACBlackFlag.exe` SHA256</summary><code>19920f34bb2fac814023ee3c27f0ceca1872e80a2aafb37c092c419fff77cc0d</code></details>|<details><summary>Tested<br>`GoWR.exe` SHA256</summary><code>a37185685e5bf43d9e30739d5636dc7d4a07b0e05bc6eac66031d864c667ca93</code></details>|
+
+> **Scope & Compatibility:** In theory, this toolkit can patch **any** 64-bit Windows PE executable (`.exe`) or `.dll`, though it has personally been tested only on the games above. The linked videos walk through those specific games. To patch any other game or application, follow the general workflow below and perform your own reverse-engineering research to locate and bypass its initial CPUID/AVX startup check.
 
 ---
 
@@ -28,31 +31,25 @@ generated stubs and can never apply a change that has not been proven equivalent
                   |                 Target Executable                 |
                   +---------------------------------------------------+
                                             |
-                         Bypass startup check (CPUID / JZ)
-                                            |
-                  +-------------------------v-------------------------+
-                  |            avx2_fix.dll (Injected via IAT)         |
-                  |  - Silent-Alias Trapping (LZCNT/TZCNT -> UD2)     |
-                  |  - Vectored Exception Handler (VEH) Emulation     |
-                  |  - Instruction Profiler & CSV Logger              |
-                  +---------------------------------------------------+
-                                            |
-                                 avx2_hotspots.csv
+                  1. Bypass startup CPUID/AVX check (user research)
+                  2. Permanently inject avx2_fix.dll via IAT
                                             |
                   +-------------------------v-------------------------+
                   |            hotpatcher.py (Static Engine)          |
-                  |  - In-place opcode rewriting (inline AVX1)        |
-                  |  - rel32 Detours & Code Caves into .avx2fx        |
-                  |  - Head / Tail Stealing & Block Coalescing        |
+                  |  - Automatic .pdata scan (no gameplay needed)     |
+                  |  - Optional avx2_hotspots.csv + address-log.csv   |
+                  |  - In-place AVX1 / .avx2fx detours & code caves   |
                   +---------------------------------------------------+
                                             |
                   +-------------------------v-------------------------+
-                  |         Patched Binary (Near-Zero Overhead)        |
+                  |     Patched Binary + avx2_fix.dll (Always Active) |
+                  |  - Native-speed static patches for hot/known code |
+                  |  - VEH safety fallback + profiler for rare paths  |
                   +---------------------------------------------------+
 ```
 
-1. **Dynamic Tier (`avx2_fix.dll`):** A Vectored Exception Handler (VEH) catches `#UD` faults, dynamically decodes and emulates missing vector and bitwise operations in software, traps silent aliases, and profiles hot execution paths into CSV reports.
-2. **Static Tier (`hotpatcher.py`):** An offline binary patcher that consumes execution profiles and PE function data (`.pdata`), replacing emulated instructions with optimized inline AVX1/x86-64 equivalents or fast trampoline detours located in a newly appended `.avx2fx` section.
+1. **Dynamic Tier (`avx2_fix.dll` — Always Injected):** A Vectored Exception Handler (VEH) catches `#UD` faults, dynamically decodes and emulates missing vector and bitwise operations in software, traps silent aliases (`LZCNT`/`TZCNT`), and logs any remaining runtime faults to `avx2_hotspots.csv`. **Keep `avx2_fix.dll` injected permanently**: it acts as a safety fallback so any remaining unpatched instruction never crashes the program.
+2. **Static Tier (`hotpatcher.py`):** An offline binary patcher that **automatically scans PE function metadata (`.pdata`)** even without a profiler CSV, and optionally merges `avx2_hotspots.csv` plus a persistent `--address-log` (`address-log.csv`). It replaces unsupported instructions with inline AVX1 equivalents or trampoline detours in a newly appended `.avx2fx` section.
 3. **Refinement Tier (optional, a single file: `llm_patch_pack.py`):** Takes the sites the static tier could not patch optimally (*non-optimal*) or at all (*manual*), lets an LLM **propose** better stubs, and then **executes every proposal against an oracle** on thousands of random and edge-case CPU states. Only proposals that match bit-for-bit are fed back to `hotpatcher.py` through `--overrides`. A wrong LLM answer is discarded; the worst case is "no improvement", never a broken binary.
 
 ```
@@ -108,7 +105,7 @@ A thread-safe profiling subsystem embedded inside `avx2_fix.dll`:
 
 #### `hotpatcher.py`
 The primary offline patching engine:
-- Consumes `avx2_hotspots.csv` (or scans `.pdata` proactively) and rewrites target binary instructions to remove software emulation overhead entirely.
+- Automatically scans `.pdata` functions by default (`--no-scan` disables this) and optionally consumes `avx2_hotspots.csv` and `--address-log`, rewriting target binary instructions to remove software emulation overhead.
 - **Inline Translation:** Translates 256-bit instructions that have identical AVX1 encodings and sizes directly in-place (e.g., `VPXOR` $\rightarrow$ `VXORPS`, `VPOR` $\rightarrow$ `VORPS`, `VPAND` $\rightarrow$ `VANDPS`, `VPBLENDD` $\rightarrow$ `VBLENDPS`, `VINSERTI128` $\rightarrow$ `VINSERTF128`).
 - **Trampoline Detours (`.avx2fx`):** For instructions requiring larger replacements than the original byte length:
   - Appends a new PE code section named `.avx2fx` (or extends an existing one).
@@ -123,10 +120,12 @@ The primary offline patching engine:
   | Suffix | Content |
   |---|---|
   | `.patch_report.json` | Everything patched/skipped, plus `llm_overrides_applied` (with the previous stub, for auditing/undo) and `llm_overrides_unused` |
-  | `.patched_addresses.csv` | Address log of patched sites |
+  | `.patched_addresses.csv` | Address log of all patched, skipped, manual, and external sites for this output |
   | `.manual_patches.txt` / `.json` | Sites that could not be patched safely (human guide / machine-readable) |
   | `.non_optimal_patches.txt` / `.csv` / `.json` | Patched sites whose stub still costs something (spills, internal branches, ...) |
 
+- **Persistent Address Registry (`--address-log address-log.csv`):** A shared CSV registry that saves every address found in an executable (discovered via `.pdata`, profiled at runtime in `avx2_hotspots.csv`, already patched, external DLL, or needing manual patching). Passing `--address-log` loads all previously recorded addresses and updates the file with newly discovered ones—so you accumulate every known address in one place and can re-patch a clean original binary in a single pass without having to re-discover or re-profile those addresses each time.
+- **Hit Threshold (`--min-hits`):** Filters rows loaded from `--csv`. Note that sites discovered automatically via `.pdata` (which start with `HitCount = 0`) and entries loaded from `--address-log` are always processed regardless of `--min-hits`.
 - **Data recorded for the refinement tier** (read-only, it never changes the generated stubs): for every non-optimal entry `after_site` (the 14 instructions that run after the stub returns), `rip_target_vas` (absolute VAs of the original `[rip+disp]` operands), `stub_bytes_hex` (the exact current stub, used as the verification oracle) and `dead_after_scan` (informational only, see warning below); for every manual entry `rip_target_vas` and `dead_after_scan`.
 - **`--overrides verified.json`** (repeatable): replaces the stub of the listed sites by the verified one. Overrides are keyed by *module name + VA*, so one file can carry entries for the main executable and for external DLLs. Entries without `verification.passed`, or whose stub text no longer matches the SHA-256 recorded at verification time, are skipped (there is no flag to bypass this). Works for single sites, coalesced blocks and tail-stolen plans, and for mnemonics the patcher does not implement (manual patches).
 - **Unsafe flags - do not use them in a production run:** `--liveness`, `--lahf` and `--unsafe-merge` are experimental and can clobber registers or break the executable. The refinement tier does **not** need them. Note that `dead_after_scan` is just a report of the same straight-line analysis; the verifier ignores it unless you explicitly pass `--trust-liveness` (not recommended).
@@ -164,12 +163,14 @@ A PE integrity verification tool:
 
 #### `avx2_fix.dll_to_PE_Imports.py`
 A deployment script that uses `LIEF` to inject `avx2_fix.dll` into the PE Import Table:
+- Run with `python avx2_fix.dll_to_PE_Imports.py <Target.exe>`.
 - Adds `avx2_fix.dll` with entry point `InitAvxFix` to the import directory of the target binary.
 - Rebuilds and relocates the PE Import Directory table, ensuring the DLL is loaded automatically by the Windows OS loader at process initialization.
 
-#### `skip_first_avx2_check.py`
-A patch utility designed to bypass hardcoded CPUID/feature checks in target executables:
-- Uses `LIEF` to overwrite conditional jump instructions (e.g., changing `JZ` to `NOP`s or `JMP`) at verified validation sites, preventing early process termination prior to VEH initialization.
+#### `skip_first_avx2_check/`
+Reference scripts for bypassing hardcoded startup CPUID/feature checks in the tested games:
+- Uses `LIEF` to verify surrounding bytes and overwrite conditional jump instructions (e.g., changing `JZ` to `NOP`s or `JMP`) at the initial validation site, preventing early process termination before VEH initialization.
+- Every executable has its own startup check location; use these scripts as templates after locating the check in your target binary.
 
 #### `mingw-w64-x86_64.cmake`
 A CMake toolchain file configured for cross-compiling `avx2_fix.dll` from Linux or POSIX environments targeting 64-bit Windows (`x86_64-w64-mingw32`).
@@ -178,7 +179,10 @@ A CMake toolchain file configured for cross-compiling `avx2_fix.dll` from Linux 
 #### `llm_patch_pack.py`
 Pure-JSON tool (no regex, no text scraping) with two sub-commands:
 - **`pack`** reads `*.non_optimal_patches.json` / `*.manual_patches.json` (any number of files, any number of modules) and writes ready-to-paste prompts `packs/batch_NNNN.txt`, plus `index.json` and `overview.json`. Each entry is reduced to what the LLM needs (instruction, original bytes, current stub, `after_site`, `rip_target_vas`, reason/branch constraints for manual sites). Entries are grouped by class and ordered by hits so the hot sites go first.
-  Useful options: `--min-hits N`, `--min-weight N`, `--skip-tags COALESCED_OR_STOLEN`, `--module Physics.dll`, `--limit N`, `--max-items`, `--max-chars`, `--mode class` (full stub only for the first entry of each class; saves tokens on large runs).
+  Useful options:
+  - `--min-hits N` (default `0`): `--min-hits 0` (omitting the flag) packs **all** sites, including unexecuted ones discovered automatically by `.pdata` scanning (`hits = 0`). Passing `--min-hits 1` focuses only on sites actually executed at runtime to save LLM tokens.
+  - `--skip-tags ...` (optional, default none): skips `non_optimal` entries whose tags are already cheap/minor (e.g. `COALESCED_OR_STOLEN,BRANCHES`) purely to save tokens. **Omitting `--skip-tags` cannot break the executable**: every LLM proposal must pass strict execution verification in `check`, and anything wrong is discarded while the working automatic stub remains.
+  - `--min-weight N`, `--module <name.dll>`, `--limit N`, `--max-items`, `--max-chars`, `--mode class` (full stub only for the first entry of each class; saves tokens on large runs).
 - **`check`** validates the LLM answer **and verifies it by execution in the same run** (no intermediate file), writing `verified.json`. Validation: known `module`+`rva`, `action` is `replace`/`skip`, the stub assembles (Keystone), no `ret`, no raw `[rip +- n]`, every `rip@` target lies inside the original operand. Verification (see below) runs on every surviving `replace`. Anything rejected by validation **or** failing verification goes to `verified.rejected.json` (with the reason), so only those can be re-sent to the LLM.
 
 **Token-saving answers.** The prompt asks the LLM not to repeat shared fields: entries with the same `module`, `action` and `note` (and, for `replace`, the identical `stub_asm`) are written once with an `rvas` list. Entries the LLM does not mention are treated as `skip`, so they cost no tokens at all.
@@ -201,7 +205,7 @@ LLM answer format (JSON only):
 The safety gate. It never trusts the LLM:
 - Runs **native machine code** (no hand-written emulator) for an *oracle* and for the *candidate* on the same inputs: 3000 states per entry by default (`--tests`), mixing random values with edge cases (0, all-ones, sign boundaries, powers of two, NaN, infinities, denormals, signed zeros) for GPRs, flags, all 16 YMM and memory.
 - Compares **everything**: `rsp`, the 15 GPRs, arithmetic flags, the 16 YMM registers in full, the whole data page and the stack above `rsp`. **Strict mode (default): no register or flag is exempt.** The candidate must leave all state identical to the oracle.
-- Oracles: `baseline` = the stub the hotpatcher produces today (non-optimal entries; needs only AVX1, so the override cannot introduce any difference from what already ships); `hardware` = the original instruction executed on the CPU (manual patches; needs a CPU that supports that instruction).
+- Oracles: `baseline` = the stub the hotpatcher produces today (used for `non_optimal` entries; needs only AVX1, so it runs on the legacy CPU and guarantees no regression from what already ships); `hardware` = the original unpatched instruction executed directly on the CPU (used for `manual` patches; requires running `check` on a CPU whose **ISA** [*Instruction Set Architecture* — e.g., AVX2, FMA3, BMI1, BMI2] natively supports that original instruction).
 - Memory operands sit next to guard pages (start/end/middle placements): an over-read, misaligned access or stray write crashes the child process and rejects the candidate. Every entry runs in its own process.
 - Anything it cannot model (jumps leaving the stub, call/ret, `fs:`/`gs:` operands, ...) is **unverifiable** and not applied; the automatic stub stays.
 - Output: `verified.json` = the overrides plus a `verification` block (`passed`, `oracle`, `tests`, `mode`, `reason`, `stub_sha256`).
@@ -209,9 +213,6 @@ The safety gate. It never trusts the LLM:
 Options of `check`: `--tests N`, `--jobs N`, `--oracle auto|baseline|hardware`, `--timeout S`, `--seed N`. `--trust-liveness` exists but is **unsafe** and should not be used for binaries you care about.
 
 Honest limits: it is exhaustive-by-sampling, not a formal proof; MXCSR sticky exception flags and behaviour under exceptions are not compared. In strict mode a candidate may not use an unsaved scratch register/flag/YMM; it must save and restore it or avoid it (the biggest, safest win is the direct `rip@` addressing shown above).
-
-#### `build_changes.py` / `hotpatcher_changes.md` (development helpers)
-Document the exact source changes made to `hotpatcher.py` for this tier (`--overrides`, the extra report fields, DLL-aware override lookup) in find/replace form.
 
 ---
 
@@ -254,188 +255,211 @@ The resulting `build/avx2_fix.dll` is used in Phase 1 below.
 
 ---
 
-### Phase 1: Injection & Profiling
+### Phase 1: Research, Startup Bypass & DLL Injection
 
-1. **Bypass Startup Checks (if applicable):**
-   Modify the target VA in `skip_first_avx2_check_AC4R.py` to match your executable's startup CPU validation and run:
+> Always keep untouched backups of your original `<Target.exe>` and any `.dll` files you plan to patch.
+
+1. **Locate & Bypass the First AVX / CPUID Startup Check (Target-Specific Research):**
+   Most modern executables check `CPUID` / `XGETBV` early at startup and immediately exit or show an error if AVX2, FMA3, or BMI is missing. Because every binary implements this check differently, you need to locate it yourself for any new target:
+   - Open `<Target.exe>` in a disassembler or debugger (e.g., **Ghidra**, **IDA**, or **x64dbg**).
+   - Run it under a debugger (or search for `cpuid`, `xgetbv`, or error strings such as `"AVX2"`, `"FMA"`, or `"CPU"`), find the conditional branch (`JZ` / `JNZ` / `JB`, etc.) that triggers the abort path, and inspect the surrounding bytes.
+   - Patch that conditional branch so execution continues past the check (for example, overwriting a 2-byte `JZ` with `90 90` [`NOP; NOP`] or changing `74` [`JZ`] to `EB` [`JMP`]). You can use a script modeled on the examples in `skip_first_avx2_check/` (which use `LIEF` and verify nearby instruction bytes before patching) or apply the edit directly.
+   *(If you are patching one of the pre-tested games, see the corresponding video and ready-made script in `skip_first_avx2_check/`.)*
+
+2. **Permanently Inject `avx2_fix.dll` into the Executable:**
+   Run the import injector against `<Target.exe>` and copy `avx2_fix.dll` into the target's directory:
    ```bash
-   python skip_first_avx2_check.py
+   python avx2_fix.dll_to_PE_Imports.py Target.exe
    ```
-
-2. **Inject the DLL into the Executable:**
-   Update `EXE_NAME` in `avx2_fix.dll_to_PE_Imports.py` and run:
-   ```bash
-   python avx2_fix.dll_to_PE_Imports.py
-   ```
-
-3. **Run the Binary:**
-   Place `avx2_fix.dll` in the game directory alongside the executable. Launch the game and play through representative areas. The dynamic emulator handles missing instructions, logging all unique sites and their execution frequencies to `avx2_hotspots.csv`.
+   > **Important:** `avx2_fix.dll` **must remain injected permanently** (and present alongside the executable). Even after static patching, it acts as the essential runtime safety fallback for any unpatched instructions (such as complex sites flagged for manual patching, unprofiled external DLLs, or rarely executed code paths), preventing crashes.
 
 ---
 
-### Phase 2: Static Hotpatching
+### Phase 2: Static Hotpatching & Runtime Catch-Up
 
-#### Step 4: Patching the Executable & External Modules
-> **Safe run:** use only the flags shown below. Do **not** add `--liveness`, `--lahf` or `--unsafe-merge` (experimental, can clobber registers and break the executable). Keep the original binaries untouched and always write to a new `--out`.
+> **Safe run:** use only the flags shown below. Do **not** add `--liveness`, `--lahf`, or `--unsafe-merge` (experimental flags that can clobber registers and break the executable). Always keep your originals backed up and write to a new `--out`.
 
-Run `hotpatcher.py` using the CSV profile generated by the runtime profiler:
+#### Step 3: Initial Static Patch Pass (No Gameplay Required First)
+You do **not** need to play the game first to collect addresses. By default, `hotpatcher.py` automatically disassembles `.pdata` functions in the PE binary and statically patches all supported AVX2/FMA/BMI instructions it finds right away:
 ```bash
-python hotpatcher.py --exe ACBlackFlag.exe --out ACBlackFlag_patched.exe --address-log address-log_AC4R.csv --csv avx2_hotspots.csv -f
+python hotpatcher.py --exe Target.exe --address-log address-log.csv --out Target_patched.exe -f
 ```
+- **Why this is much faster:** The very first time you launch `Target_patched.exe`, the bulk of the heavy instructions are already statically patched at near-native speed instead of faulting into the VEH emulator.
+- **What `--address-log address-log.csv` does:** It acts as a persistent registry/log of every address discovered in the binary (from `.pdata`, runtime profiling, manual sites, and external DLLs). Each run merges existing entries from `address-log.csv` and saves any new ones, so all known addresses accumulate in one file and can be re-patched in a single pass against a clean `<Target.exe>` without re-searching every time.
 
-- **Iterative Profiling Loop:** Run the patched game with `avx2_fix.dll` active to catch and profile any previously unreached code paths. Newly encountered sites will be appended to `avx2_hotspots.csv`. Repeat patching and testing until no additional hotspots fault into the DLL.
-- **External Module Patching:** If `avx2_hotspots.csv` contains rows marked with `Status: need_external_patch` (originating from loaded DLLs outside the main binary), either pass `--patch-external` and `--external-dir "path"` or patch the targeted DLL directly:
+#### Step 4: Test, Profile Missing/External Paths & Patch External DLLs
+Place `Target_patched.exe` (renamed as needed, keeping a backup of the original) and `avx2_fix.dll` in the application folder and run it:
+- Any instruction not covered by `.pdata` (for example, code inside `.pdata` gaps, dynamically unpacked code, or external `.dll` modules) is caught safely at runtime by `avx2_fix.dll` and written to `avx2_hotspots.csv`.
+- If `avx2_hotspots.csv` logs new entries or rows marked `Status: need_external_patch` (from external DLLs), re-run `hotpatcher.py` passing both `--csv avx2_hotspots.csv` and `--address-log address-log.csv`, plus `--patch-external`:
   ```bash
-  python hotpatcher.py --exe "TargetModule.dll" --csv avx2_hotspots.csv --out "TargetModule.patched.dll" -f
+  python hotpatcher.py --exe Target.exe --csv avx2_hotspots.csv --address-log address-log.csv --out Target_patched.exe --patch-external --external-dir "/path/to/app/folder/" -f
   ```
+- You can also patch a specific DLL directly if needed:
+  ```bash
+  python hotpatcher.py --exe TargetModule.dll --csv avx2_hotspots.csv --address-log address-log.csv --out TargetModule_patched.dll -f
+  ```
+- Repeat testing and re-running `hotpatcher.py` until `avx2_hotspots.csv` stops growing with new patchable sites.
 
-#### Step 5: Handling Remaining Complex Sites
-Certain dense code patterns (e.g., micro-instructions shorter than 5 bytes enclosed by tight inbound branch targets) cannot be safely detoured automatically.
-- Check `<output_binary>.manual_patches.txt` / `.json` and `<output_binary>.patch_report.json` for detailed disassemblies and jump constraints.
-- Unpatched complex sites continue to be handled transparently at runtime by `avx2_fix.dll`, which is why the DLL stays injected until you have finished testing. They can also be refined with Phase 3 below or patched by hand with custom inline trampolines.
+#### Step 5: Inspecting Remaining Complex Sites
+Certain dense code patterns (e.g., instructions shorter than 5 bytes surrounded by tight inbound branch targets) or unimplemented mnemonics cannot be detoured automatically.
+- Inspect `<output_binary>.manual_patches.txt` / `.json` and `<output_binary>.patch_report.json` for full disassemblies and branch constraints.
+- Because `avx2_fix.dll` stays permanently injected, these sites continue to run safely via runtime emulation. If any hot site shows up there, you can optimize/patch it via Phase 3 below or write a custom manual patch script (see `manual_patches/` for an example).
 
 ---
 
 ### Phase 3: LLM-Assisted Refinement (Optional, Safe by Construction)
 
-Skip this phase if the Phase 2 result is good enough. It only improves performance or covers sites that were left to the runtime emulator; correctness never depends on it. Every command below uses **strict verification** and none of the unsafe flags.
+Skip this phase if Phase 2 already gives you smooth performance and stability. It only optimizes already-working stubs or creates verified patches for sites that were left to `avx2_fix.dll`; correctness never depends on it. Every command below uses **strict verification** and none of the unsafe flags.
 
 Which sites enter this phase:
 
 | Site situation | Where it shows up | What Phase 3 does | If no verified stub is found |
 |---|---|---|---|
-| Patched, but the stub costs extra (scratch GPR push/pop, internal branches, ...) | `*.non_optimal_patches.json` | LLM proposes a cheaper stub; verified against the current stub (`baseline` oracle) | Current stub stays (it already works) |
-| Not patched: instruction not implemented / complex layout | `*.manual_patches.json` | LLM proposes a full stub; verified against the real instruction (`hardware` oracle, needs a CPU with that ISA) | Site stays handled by `avx2_fix.dll` at runtime |
+| Patched, but the stub costs extra (scratch GPR push/pop, internal branches, ...) | `*.non_optimal_patches.json` | LLM proposes a cheaper stub; verified against the current stub (`baseline` oracle, runs on AVX1 CPUs) | Current stub stays (it already works) |
+| Not patched: instruction not implemented / complex layout | `*.manual_patches.json` | LLM proposes a full stub; verified against the original instruction (`hardware` oracle — requires a CPU whose **ISA** natively supports that instruction, e.g., native AVX2/FMA3/BMI2) | Site stays safely handled by `avx2_fix.dll` at runtime |
 | External DLL site (`need_external_patch`) | The DLL's own `<dll>_patched.dll.*.json` files | Same as above; entries carry `module`, so one `verified.json` can mix exe and DLL entries | Same fallbacks |
-| Site never executed during profiling | Not in the reports | Not applicable: profile more (Phase 2 loop) | Runtime DLL |
+| Site outside `.pdata` never executed yet | Not in the reports | Caught at runtime by `avx2_fix.dll` and logged to `avx2_hotspots.csv` for Phase 2 | Runtime DLL (`avx2_fix.dll`) |
 
 #### Step 6: Generate the LLM batches
+You can pack the main executable and any external `.dll` reports **together in a single command** (simply omit any file that does not exist, e.g. if there are no manual sites or no external DLLs):
 ```bash
-python llm_patch_pack.py pack  Game_patched.exe.non_optimal_patches.json  Game_patched.exe.manual_patches.json Physics_patched.dll.non_optimal_patches.json Physics_patched.dll.manual_patches.json --out packs --min-hits 1 --skip-tags COALESCED_OR_STOLEN
+python llm_patch_pack.py pack Target_patched.exe.non_optimal_patches.json Target_patched.exe.manual_patches.json Module_patched.dll.non_optimal_patches.json Module_patched.dll.manual_patches.json --out packs
 ```
-Start with hot sites (`--min-hits 1`) and widen later. For very large runs use `--mode class`, `--limit` and `--module`. Files that do not exist (e.g. a run without manual sites) are simply omitted.
+- **What about `--skip-tags`?** You can optionally pass `--skip-tags COALESCED_OR_STOLEN,BRANCHES` to skip minor-overhead stubs and save tokens, **or omit it completely**. Omitting `--skip-tags` **cannot break the executable**: `non_optimal` sites already have working stubs, and `llm_patch_pack.py check` strictly verifies every LLM proposal before it can ever be applied.
+  *(Example focusing only on runtime-hit sites while skipping coalesced/stolen stubs: `python llm_patch_pack.py pack Target_patched.exe.non_optimal_patches.json Target_patched.exe.manual_patches.json Module_patched.dll.non_optimal_patches.json Module_patched.dll.manual_patches.json --out packs --min-hits 1 --skip-tags COALESCED_OR_STOLEN`)*
+- For very large runs, use `--mode class`, `--limit N`, or `--module <Module.dll>`.
 
 #### Step 7: Ask the LLM, one batch at a time
-Paste `packs/batch_0001.txt` (rules + entries) into the LLM and save its reply, unmodified, as `resp_0001.json`. Repeat for every batch. The prompt tells the model that its answer will be executed against the original, that `skip` is always acceptable, and to group entries that share `module`/`action`/`note` under one `rvas` list to save tokens.
+Paste `packs/batch_0001.txt` (rules + entries) into the LLM and save its reply, unmodified, as `resp_0001.json`. Repeat for every batch. The prompt informs the model that its answer will be executed against the original, that `skip` is always acceptable, and to group entries sharing `module`/`action`/`note` under one `rvas` list to save tokens.
 
 #### Step 8: Validate and verify by execution (one command, mandatory)
+Pass the **same** report JSON files used in Step 6 to `--reports`:
 ```bash
-python llm_patch_pack.py check resp_0001.json --reports <the same four JSON files> --out verified_0001.json --jobs 8
+python llm_patch_pack.py check resp_0001.json --reports Target_patched.exe.non_optimal_patches.json Target_patched.exe.manual_patches.json Module_patched.dll.non_optimal_patches.json Module_patched.dll.manual_patches.json --out verified_0001.json --jobs 8
 ```
 `check` validates the answer (schema, assembly, `rip@` sanity) and immediately verifies every `replace` by native execution in strict mode. Rejected or failed items are written to `verified_0001.rejected.json` (with the reason); send only those back to the LLM.
 
-Reference run (real output, ACBlackFlag, abridged; `...` = more `PASS` lines):
+Reference run (real output, abridged; `...` = more `PASS` lines):
 ```text
-$ python llm_patch_pack.py pack ACBlackFlag_patched.exe.non_optimal_patches.json ACBlackFlag_patched.exe.manual_patches.json --out packs --min-hits 1
-332/43198 entradas -> 1 lotes en packs/
-$ python llm_patch_pack.py check resp_0001.json --reports ACBlackFlag_patched.exe.non_optimal_patches.json ACBlackFlag_patched.exe.manual_patches.json --out verified_0001.json --jobs 8
-ok=52 skip=280 rechazados=0
-PASS acblackflag.exe 0x4C5DB77 [baseline]
-PASS acblackflag.exe 0x4F54A26 [baseline]
+$ python llm_patch_pack.py pack Target_patched.exe.non_optimal_patches.json Target_patched.exe.manual_patches.json --out packs --min-hits 1
+332/43198 entries -> 1 batches in packs/
+$ python llm_patch_pack.py check resp_0001.json --reports Target_patched.exe.non_optimal_patches.json Target_patched.exe.manual_patches.json --out verified_0001.json --jobs 8
+ok=52 skip=280 rejected=0
+PASS target.exe 0x4C5DB77 [baseline]
+PASS target.exe 0x4F54A26 [baseline]
 ...
-FAIL acblackflag.exe 0x223EF35 [baseline] ymm1 distinto (oraculo ffffff7fff..., candidato ffffffffff...) [variante start, prueba 5]
-FAIL acblackflag.exe 0x3526391 [baseline] ymm1 distinto (...) [variante start, prueba 29]
+FAIL target.exe 0x223EF35 [baseline] ymm1 differs (oracle ffffff7fff..., candidate ffffffffff...) [variant start, test 5]
+FAIL target.exe 0x3526391 [baseline] ymm1 differs (...) [variant start, test 29]
 ...
-verificados=48 no_verificados=4 -> verified_0001.json
+verified=48 unverified=4 -> verified_0001.json
 ```
 Here 332 hot sites were packed into a single batch; the LLM replaced 52 and skipped 280. 48 replacements passed verification and 4 were rejected because they differed in `ymm1`. The 4 failures are in `verified_0001.rejected.json`, ready to resend. The 280 skips cost nothing: they simply produce no override.
 
-#### Step 9: Reading the result / manual entries on another machine
-- Non-optimal entries verify on the machine you are using (AVX1 is enough).
-- Manual entries need the original instruction on the CPU. On a legacy CPU they report `unverifiable: the oracle could not be executed`. Copy the report JSONs and `resp_0001.json` (not the game) to any modern PC/VM, run the same `check` command there, and copy `verified_0001.json` back.
+#### Step 9: Reading the result & verifying `manual` entries (`hardware` oracle / ISA)
+- **`non_optimal` entries (`baseline` oracle)** verify directly on your older AVX1 machine because the oracle is the already-patched AVX1 stub.
+- **`manual` entries (`hardware` oracle)** verify by running the *original unpatched instruction* directly on the CPU—meaning the CPU must support that instruction's **ISA** (i.e., a modern CPU with native **AVX2 / FMA3 / BMI1 / BMI2** support). On a legacy CPU, `manual` entries will report `unverifiable: the oracle could not be executed on this CPU/environment`. To verify them, copy the report JSONs and `resp_0001.json` (not the game binaries) to any modern PC/VM with native AVX2, run the exact same `check` command there, and copy `verified_0001.json` back.
 - A `FAIL` line tells you which register/flag/lane/test differed. A crash (`rc=-11`, `0xC0000005`) means an illegal instruction or an access outside the original operand.
 
 #### Step 10: Re-run the hotpatcher with the verified overrides
-Use the **same `--exe` and the same flags** as the run that produced the reports (the stub addresses change, so never patch on top of the output), and add `--overrides`:
+Use the **same clean `--exe` and the same flags** as the run that produced the reports (stub addresses change, so never patch on top of an already-patched `--out`), and add `--overrides`:
 ```bash
-python hotpatcher.py --exe Game.exe --csv avx2_hotspots.csv --address-log address-log.csv --out Game_patched.exe --patch-external --overrides verified_0001.json -f
+python hotpatcher.py --exe Target.exe --address-log address-log.csv --out Target_patched.exe --patch-external --overrides verified_0001.json -f
 ```
-The console prints `Loaded N verified stub overrides (M skipped: not verified or modified after verification)`. In `Game_patched.exe.patch_report.json` check `llm_overrides_applied` (each entry keeps `old_stub_asm`) and `llm_overrides_unused` (sites that never reached stub generation: they stay as before). Keep the reports of each round in their own folder (`round1/`, `round2/`) because the next run overwrites them; a second round uses the *new* reports, which only list what is still non-optimal/manual.
+*(Include `--csv avx2_hotspots.csv` too if you used one, or rely on `address-log.csv` which already stores all discovered and profiled addresses.)*
+The console prints `Loaded N verified stub overrides (M skipped: not verified or modified after verification)`. In `Target_patched.exe.patch_report.json`, check `llm_overrides_applied` (each entry keeps `old_stub_asm`) and `llm_overrides_unused` (sites that never reached stub generation: they stay as before). Keep the reports of each round in their own folder (`round1/`, `round2/`) because the next run overwrites them; a second round uses the *new* reports, which only list what is still non-optimal/manual.
 
 ---
 
-### Phase 4: Validation & Release
-1. Run `verify_pe.py` on every patched binary (`Game_patched.exe`, `Physics_patched.dll`).
-2. Launch with `avx2_fix.dll` still injected, play the representative areas and check that `avx2_crash.txt` is not produced and that `avx2_hotspots.csv` gains no new unhandled rows.
-3. Only when the log is quiet, decide whether to keep the DLL (safety net, recommended) or remove the injection.
-4. To undo a refinement round, re-run Step 10 without `--overrides`; the baseline patch is regenerated.
+### Phase 4: Validation & Permanent Setup
+1. Run `verify_pe.py` on every patched binary (`Target_patched.exe`, `Module_patched.dll`).
+2. Deploy the patched binaries to the application folder **with `avx2_fix.dll` still injected and present**.
+3. Launch and test representative areas; confirm `avx2_crash.txt` is not generated. If `avx2_hotspots.csv` logs new sites (e.g., from a newly loaded DLL or `.pdata` gap), repeat Step 4 with `--csv avx2_hotspots.csv --address-log address-log.csv`.
+4. **Keep `avx2_fix.dll` injected permanently** as a safety net against rare unpatched code paths.
+5. To undo a refinement round, simply re-run Step 10 without `--overrides`; the baseline patch is regenerated.
 
 ---
 
-## Complete Worked Example (start to finish)
+## Complete Worked Example
 
-Scenario: `Game.exe` (main binary) loads `Physics.dll`, both compiled with AVX2/FMA3/BMI. Machine **A** has a legacy CPU (AVX1 only) and runs the game; machine **B** is any modern PC used only to verify manual patches. All commands run in one working folder.
+Scenario: `Target.exe` (main binary) loads `Module.dll`, both compiled with AVX2/FMA3/BMI. Machine **A** has a legacy CPU (AVX1 only) and runs the app; machine **B** is any modern PC with native AVX2/FMA3/BMI2 used only if you want to verify `manual` patches in Phase 3. All commands run in one working folder.
 
 ```bash
 # 0. Safety: keep untouched copies of everything you will modify
-mkdir -p backup && cp Game.exe Physics.dll backup/
+mkdir -p backup && cp Target.exe Module.dll backup/
 
-# 1. Bypass the startup CPU check and inject the runtime emulator (Phase 1, steps 1-2)
-python skip_first_avx2_check.py
-python avx2_fix.dll_to_PE_Imports.py          # Game.exe now loads avx2_fix.dll
+# 1. User research & Phase 1 setup:
+#    - Find and patch Target.exe's initial CPUID/AVX startup check (via Ghidra/IDA/x64dbg + custom script or hex edit)
+#    - Inject avx2_fix.dll permanently into Target.exe's import table:
+python avx2_fix.dll_to_PE_Imports.py Target.exe
 
-# 2. Play on machine A. avx2_hotspots.csv fills up.
-#    Rows with Status=need_external_patch and Module=Physics.dll are the external sites.
+# 2. First static patch pass (NO gameplay or avx2_hotspots.csv required yet!)
+#    hotpatcher.py automatically scans .pdata and saves all found addresses into address-log.csv.
+python hotpatcher.py --exe Target.exe --address-log address-log.csv --out Target_patched.exe -f
 
-# 3. Real run (NO --liveness / --lahf / --unsafe-merge)
-python hotpatcher.py --exe Game.exe --csv avx2_hotspots.csv --address-log address-log.csv --out Game_patched.exe --patch-external --external-dir "/game/folder/" -f
-#    Produces: Game_patched.exe, Physics_patched.dll (external) and, next to each, the
+# 3. Deploy Target_patched.exe (renamed to Target.exe) + avx2_fix.dll and run on Machine A.
+#    If avx2_hotspots.csv logs any extra runtime sites (e.g., .pdata gaps or Module.dll with Status=need_external_patch),
+#    re-run hotpatcher.py against your clean Target.exe (from step 1) with --csv and --patch-external:
+python hotpatcher.py --exe Target.exe --csv avx2_hotspots.csv --address-log address-log.csv --out Target_patched.exe --patch-external --external-dir "/path/to/app/folder/" -f
+#    Produces: Target_patched.exe, Module_patched.dll (external) and, next to each:
 #    *.patch_report.json, *.patched_addresses.csv, *.manual_patches.{txt,json}, *.non_optimal_patches.{txt,csv,json}
-#    (the manual/non-optimal files exist only when there is something to report)
-mkdir -p round1 && cp Game_patched.exe.*.json Physics_patched.dll.*.json round1/
+#    (manual/non-optimal files are written only when there is something to report)
+mkdir -p round1 && cp Target_patched.exe.*.json Module_patched.dll.*.json round1/
 
-# 4. Test the result (avx2_fix.dll still injected). Play, check avx2_crash.txt, re-profile, repeat steps 3-4
-#    until avx2_hotspots.csv stops growing. Any site left unpatched is emulated at runtime: nothing is broken.
+# 4. Test the updated binaries on Machine A (with avx2_fix.dll still injected).
+#    Repeat step 3 until avx2_hotspots.csv stops growing. Any remaining unpatched site is emulated safely at runtime.
 
-# 6. Refinement (optional): batches from all four report types, hot sites first
-python llm_patch_pack.py pack round1/Game_patched.exe.non_optimal_patches.json round1/Game_patched.exe.manual_patches.json round1/Physics_patched.dll.non_optimal_patches.json round1/Physics_patched.dll.manual_patches.json --out packs --min-hits 1 --skip-tags COALESCED_OR_STOLEN
+# 5. Refinement (optional): pack non-optimal and manual entries.
+#    Omit --min-hits 1 to include automatically discovered (hits=0) sites too, or add --min-hits 1 to pack only runtime-hit sites.
+#    Omitting --skip-tags is completely safe; add --skip-tags COALESCED_OR_STOLEN,BRANCHES only if you want fewer tokens.
+python llm_patch_pack.py pack round1/Target_patched.exe.non_optimal_patches.json round1/Target_patched.exe.manual_patches.json round1/Module_patched.dll.non_optimal_patches.json round1/Module_patched.dll.manual_patches.json --out packs
 
-# 7. For each packs/batch_NNNN.txt: paste into the LLM, save the reply as resp_NNNN.json
+# 6. For each packs/batch_NNNN.txt: paste into the LLM, save the reply as resp_NNNN.json
 
-# 8-9. Validate AND verify by execution in one command (strict, same --reports every time).
-#      Non-optimal entries pass/fail here on machine A.
-python llm_patch_pack.py check resp_0001.json --out verified_0001.json --jobs 8 --reports round1/Game_patched.exe.non_optimal_patches.json round1/Game_patched.exe.manual_patches.json round1/Physics_patched.dll.non_optimal_patches.json round1/Physics_patched.dll.manual_patches.json
-#    Manual entries print "unverifiable ... oracle could not be executed" on machine A.
-#    -> On machine B: copy round1/*.json + resp_0001.json, run the same command (use a different --out),
+# 7-8. Validate AND verify by execution in one command (strict, same --reports every time).
+#      Non-optimal entries pass/fail here on Machine A.
+python llm_patch_pack.py check resp_0001.json --out verified_0001.json --jobs 8 --reports round1/Target_patched.exe.non_optimal_patches.json round1/Target_patched.exe.manual_patches.json round1/Module_patched.dll.non_optimal_patches.json round1/Module_patched.dll.manual_patches.json
+#    Manual entries print "unverifiable ... oracle could not be executed" on Machine A (because Machine A lacks AVX2/FMA/BMI ISA).
+#    -> On Machine B (native AVX2 CPU): copy round1/*.json + resp_0001.json, run the same command (use --out verified_hw.json),
 #       then pass both verified files to the hotpatcher (--overrides is repeatable).
 
-# 10. Rebuild from the SAME inputs with the verified overrides
-python hotpatcher.py --exe Game.exe --csv avx2_hotspots.csv --address-log address-log.csv --out Game_patched.exe --patch-external --external-dir "/game/folder/" --overrides verified_0001.json -f 
+# 9. Rebuild from the SAME clean input binary + address-log.csv with the verified overrides
+python hotpatcher.py --exe Target.exe --csv avx2_hotspots.csv --address-log address-log.csv --out Target_patched.exe --patch-external --external-dir "/path/to/app/folder/" --overrides verified_0001.json -f
 #    -> "Loaded N verified stub overrides (M skipped ...)"; check llm_overrides_applied / llm_overrides_unused
-#       in Game_patched.exe.patch_report.json and Physics_patched.dll.patch_report.json
+#       in Target_patched.exe.patch_report.json and Module_patched.dll.patch_report.json
 
-# 11. Validate and test again (Phase 4): verify_pe.py, play with avx2_fix.dll injected, read avx2_crash.txt
+# 10. Validate with verify_pe.py and test with avx2_fix.dll permanently injected
+python verify_pe.py Target_patched.exe
 ```
 
 What happens to each kind of site in this example:
 
 | Site | Step that handles it | Final state |
 |---|---|---|
-| Plain AVX2/BMI instruction, translatable inline or with a cheap stub | 4 | Patched, optimal, nothing to do |
-| Patched with a scratch-register / branchy stub (*non-optimal*) | 6-10 | Replaced by a verified cheaper stub, or the original stub stays |
-| Not patchable automatically (*manual*): short instruction inside tight branch targets, or an unimplemented mnemonic | 6-10 | Patched with a verified LLM stub (verified on machine B), or left to `avx2_fix.dll` |
-| Site inside `Physics.dll` | 4 (`--patch-external`), 6-10 with `module = physics.dll` | `Physics_patched.dll` (rename/replace as needed) with the same fallbacks |
-| Site missed by profiling | 5 loop | Runtime emulation until profiled and patched |
-| `LZCNT`/`TZCNT` (silent aliasing on old CPUs) | Runtime trap + step 4 | Trapped by `avx2_fix.dll`, patched by the hotpatcher |
+| Plain AVX2/BMI/FMA instruction inside `.pdata` | 2 (static `.pdata` scan) | Patched before first launch |
+| Runtime-only / `.pdata`-gap instruction | 3-4 (`avx2_hotspots.csv` + `address-log.csv`) | Caught by `avx2_fix.dll`, logged to `address-log.csv`, and statically patched on next pass |
+| Patched with a scratch-register / branchy stub (*non-optimal*) | 5-9 | Replaced by a verified cheaper stub, or the original stub stays |
+| Not patchable automatically (*manual*): short instruction inside tight branch targets, or an unimplemented mnemonic | 5-9 | Patched with a verified LLM stub (verified on Machine B), or stays safely handled by `avx2_fix.dll` |
+| Site inside `Module.dll` | 3 (`--patch-external`), 5-9 with `module = module.dll` | `Module_patched.dll` (rename/replace backup as needed) with the same fallbacks |
+| `LZCNT`/`TZCNT` (silent aliasing on old CPUs) | Runtime trap + step 2/3 | Trapped by `avx2_fix.dll`, statically patched by `hotpatcher.py` |
 
-If the external DLL cannot be located automatically, pass `--external-dir <folder>`, or patch it directly: `python hotpatcher.py --exe Physics.dll --csv avx2_hotspots.csv --out Physics_patched.dll --no-gap-scan -f`.
+If an external DLL cannot be located automatically, pass `--external-dir <folder>`, or patch it directly: `python hotpatcher.py --exe Module.dll --csv avx2_hotspots.csv --address-log address-log.csv --out Module_patched.dll -f`.
 
 ### Safety checklist
-- Originals are backed up; every run writes to a new `--out`.
-- No `--liveness`, `--lahf` or `--unsafe-merge` anywhere.
-- `avx2_fix.dll` stays injected until the patched binaries have been exercised.
+- Originals are backed up; every `hotpatcher.py` run writes to a new `--out`.
+- No `--liveness`, `--lahf`, or `--unsafe-merge` anywhere.
+- `avx2_fix.dll` stays injected permanently as a runtime safety fallback.
 - Only `verified.json` files go to `--overrides`; the hotpatcher ignores unverified or edited entries.
 - `llm_patch_pack.py check` runs in strict mode (no `--trust-liveness`).
-- Step 10 reuses the same `--exe`, `--csv` and flags as the run that produced the reports.
+- Step 9 reuses the same clean `--exe`, `--address-log`/`--csv`, and flags as the run that produced the reports.
 - Run `--dry-run` before the first real run of any new combination of flags.
 
 ### Troubleshooting
 | Symptom | Cause / action |
 |---|---|
-| `unverifiable: the oracle could not be executed in this CPU` | Machine lacks the original instruction's ISA. Run `check` on a modern PC/VM (only the JSON files are needed). |
+| `unverifiable: the oracle (hardware) could not be executed on this CPU/environment` | Your CPU lacks the original instruction's ISA (e.g., native AVX2/FMA3/BMI2). Run `check` on a modern PC/VM (only the JSON files are needed). |
 | `unverifiable: the report has no stub_bytes_hex` | Reports were produced by an older `hotpatcher.py`; regenerate them. |
-| `FAIL ... r11/rax/flags distinto` (a register or flag differs) | The stub clobbers live state. Strict mode is working as intended; ask for a version that saves/restores it or skip. |
+| `FAIL ... r11/rax/flags differs` | The stub clobbers live state. Strict mode is working as intended; ask for a version that saves/restores it or skip. |
 | `FAIL ... the candidate crashed` | Illegal instruction, read past the original operand, or misaligned/invalid access. |
-| `Loaded N ... (M skipped)` with M > 0 | Entries missing `verification.passed`, or edited after verification. Re-run `verify`. |
+| `Loaded N ... (M skipped)` with M > 0 | Entries missing `verification.passed`, or edited after verification. Re-run `check`. |
 | `llm_overrides_unused` is not empty | The site never reached stub generation (skipped earlier). It remains as before. |
-| `rip@ ... outside the original operand` | The stub reads memory the original instruction did not read; rewrite it or `skip`. |
+| `rip@ ... is not near any rip_target_vas` / `outside the original operand` | The stub reads memory the original instruction did not read; rewrite it or `skip`. |

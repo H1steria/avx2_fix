@@ -73,14 +73,14 @@ _SAFE_MERGE = {"on": True}  # safe by default; --unsafe-merge disables it
 _NO_INLINE_MERGE = {"on": False}  # --no-inline-merge: disables the safe-mode fold into an inline site
 _LIVENESS = {"on": False, "info": {}}  # disabled by default: straight-line liveness without CFG is unsafe
 _USE_LAHF = {"on": False}  # disabled by default: pushfq/popfq preserves all flags without clobbering RAX
-# --overrides: stubs escritos por un LLM y validados por llm_patch_pack.py check.
-#   by_module[nombre_binario_en_minusculas][VA_del_sitio] = item ; active = los del binario que se esta parcheando
+# --overrides: stubs written by an LLM and validated by llm_patch_pack.py check.
+#   by_module[lowercase_binary_name][site_VA] = item ; active = overrides for the binary currently being patched
 _OVERRIDES = {"by_module": {}, "active": {}, "module": "", "used": {}, "rejected": 0}
 
 
 def load_overrides(paths) -> int:
-    """Carga overrides*.json (clave "overrides"). Solo entradas con status "ok" que hayan PASADO verify_overrides.py
-    (verification.passed) y cuyo stub no haya cambiado desde entonces (sha256). Devuelve cuantas cargo."""
+    """Load verified*.json ("overrides" key). Only entries with status "ok" that PASSED llm_patch_pack.py check
+    (verification.passed) and whose stub has not changed since then (sha256) are loaded. Returns loaded count."""
     n = 0
     for path in paths:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -106,13 +106,13 @@ def _hex_prefix_len(s: str) -> int:
 
 
 def _assemble_override(ks, lines: list[str], stub_va: int) -> bytes:
-    """Ensambla un stub de override. `rip@0xVA` dentro de un operando de memoria = referencia RIP-relativa al VA
-    absoluto: aqui se calcula el desplazamiento (Keystone codifica [rip + n] como disp32 crudo relativo al final
-    de la instruccion). Con rip@ el stub debe ser lineal (sin etiquetas): se ensambla instruccion por instruccion."""
+    """Assemble an override stub. `rip@0xVA` inside a memory operand = RIP-relative reference to the absolute
+    VA: the displacement is computed here (Keystone encodes [rip + n] as a raw disp32 relative to the end of
+    the instruction). With rip@, the stub must be straight-line (no labels): assembled instruction by instruction."""
     if not any("rip@" in ln for ln in lines):
         return assemble(ks, "\n".join(lines), stub_va)
     if any(ln.strip().endswith(":") for ln in lines):
-        raise PatchError("override: rip@ no se puede combinar con etiquetas")
+        raise PatchError("override: rip@ cannot be combined with labels")
     out = bytearray()
     for ln in lines:
         cur = stub_va + len(out)
@@ -122,26 +122,26 @@ def _assemble_override(ks, lines: list[str], stub_va: int) -> bytes:
         head, rest = ln.split("rip@", 1)
         n = _hex_prefix_len(rest)
         if n <= 2 or "rip@" in rest[n:]:
-            raise PatchError(f"override: rip@ mal formado (un solo rip@0xVA por instruccion): {ln!r}")
+            raise PatchError(f"override: malformed rip@ (only one rip@0xVA per instruction): {ln!r}")
         target, tail = int(rest[:n], 16), rest[n:]
-        size = len(assemble(ks, f"{head}rip + 0{tail}", cur))  # el largo no depende del desplazamiento
+        size = len(assemble(ks, f"{head}rip + 0{tail}", cur))  # length does not depend on displacement
         disp = target - (cur + size)
         enc = assemble(ks, f"{head}rip {'-' if disp < 0 else '+'} 0x{abs(disp):X}{tail}", cur)
         if len(enc) != size:
-            raise PatchError(f"override: el desplazamiento RIP cambio el tamano de {ln!r}")
+            raise PatchError(f"override: RIP displacement changed the size of {ln!r}")
         out += enc
     return bytes(out)
 
 
 def _override_stub(ks, site_va: int, stub_va: int) -> bytes | None:
-    """Bytes del override para el sitio `site_va`, ensamblados en `stub_va`; None si no hay o si falla."""
+    """Assembled override bytes for `site_va` placed at `stub_va`; None if absent or rejected."""
     item = _OVERRIDES["active"].get(site_va)
     if item is None:
         return None
     try:
         body = _assemble_override(ks, item["stub_asm"], stub_va)
     except PatchError as exc:
-        print(f"WARNING: override de 0x{site_va:X} rechazado, se usa el stub automatico: {exc}", file=sys.stderr)
+        print(f"WARNING: override at 0x{site_va:X} rejected, falling back to automatic stub: {exc}", file=sys.stderr)
         _OVERRIDES["active"].pop(site_va, None)
         return None
     _OVERRIDES["used"][(_OVERRIDES["module"], site_va)] = {
@@ -152,7 +152,7 @@ def _override_stub(ks, site_va: int, stub_va: int) -> bytes | None:
 
 
 def disasm_after_site(pe, md, rva: int, count: int = 14) -> list[str]:
-    """Las siguientes `count` instrucciones desde `rva` (lo que ejecuta el codigo al volver del stub)."""
+    """Next `count` instructions starting at `rva` (what executes after the stub returns)."""
     try:
         off, sec = pe.rva_to_offset(rva, 1)
         avail = min(count * 15, sec["raw_ptr"] + sec["raw_size"] - off)
@@ -167,13 +167,13 @@ def disasm_after_site(pe, md, rva: int, count: int = 14) -> list[str]:
 
 
 def dead_after_scan(pe, md, rva: int) -> dict:
-    """Resultado de analyze_liveness (escaneo lineal, se detiene en el primer salto/call) para el reporte."""
+    """Result of analyze_liveness (linear scan, stops at the first branch/call) for the report."""
     flags_dead, gprs, vecs = analyze_liveness(pe, md, rva)
     return {"flags": bool(flags_dead), "gprs": sorted(gprs), "ymm": [int(v) for v in vecs]}
 
 
 def rip_target_vas(md, insns, X86_OP_MEM: int) -> list[str]:
-    """VAs absolutos de los operandos [rip + disp] de las instrucciones capstone dadas."""
+    """Absolute VAs of the [rip + disp] operands in the given Capstone instructions."""
     out: list[str] = []
     for ins in insns:
         for op in ins.operands:
@@ -4198,7 +4198,7 @@ def format_non_optimal_patches(entries: list[dict], total_patched: int) -> str:
         if e.get("dead_after_scan") is not None:
             d = e["dead_after_scan"]
             lines.append(f"dead_after_scan  : flags={d['flags']} gprs={','.join(d['gprs']) or '-'} "
-                         f"ymm={','.join(map(str, d['ymm'])) or '-'}  (escaneo lineal, se detiene en el primer salto/call)")
+                         f"ymm={','.join(map(str, d['ymm'])) or '-'}  (linear scan, stops at the first branch/call)")
         if e.get("rip_target_vas"):
             lines.append(f"rip_target_vas   : {', '.join(e['rip_target_vas'])}")
         if e.get("after_site"):
@@ -5033,7 +5033,7 @@ def patch_image(input_path: Path, csv_path: Path | None, output_path: Path,
         records.append(rec)
         non_opt = analyze_stub_optimality(md, rec, p, stub_body, stub_va, return_va)
         if non_opt is not None:
-            non_opt["stub_bytes_hex"] = rec.stub_bytes  # stub actual completo (con el jmp final): oraculo de verify_overrides.py
+            non_opt["stub_bytes_hex"] = rec.stub_bytes  # full current stub (including final jmp): oracle for llm_patch_pack.py check
             non_opt["after_site"] = disasm_after_site(pe, md, h.rva + h.length)
             non_opt["dead_after_scan"] = dead_after_scan(pe, md, h.rva + h.length)
             non_opt["rip_target_vas"] = rip_target_vas(
@@ -5512,7 +5512,7 @@ def main() -> int:
     parser.add_argument("--out", required=True, type=Path, help="New patched output executable path (must differ from --exe)")
     parser.add_argument("--address-log", type=Path, default=None,
                         help="Optional shared patched-addresses CSV to load/merge on input and update on output")
-    parser.add_argument("--min-hits", type=int, default=1, help="Only patch sites with at least this many hits (default: 1)")
+    parser.add_argument("--min-hits", type=int, default=0, help="Only patch sites with at least this many hits (default: 1)")
     parser.add_argument("--no-tail-steal", action="store_true",
                         help="Refuse tail-stealing for <5B sites without a nearby 0xCC cave (safer diagnostics)")
     parser.add_argument("--scan-matching", action="store_true",
@@ -5550,9 +5550,9 @@ def main() -> int:
     parser.add_argument("--external-dir", action="append", type=Path, default=[],
                         help="Additional directory to search recursively for external DLLs")
     parser.add_argument("--overrides", type=Path, action="append", default=[],
-                        help="verified*.json de verify_overrides.py: reemplaza el stub de esos sitios; solo se cargan "
-                             "los que pasaron la verificacion (repetible; sirve tambien para las DLL externas: cada "
-                             "entrada lleva su modulo)")
+                        help="verified*.json from llm_patch_pack.py check: replaces the stub for those sites; only "
+                             "entries that passed verification are loaded (repeatable; also works for external DLLs, "
+                             "as each entry carries its module name)")
     parser.add_argument("--dry-run", action="store_true", help="Validate and generate report without writing to disk")
     parser.add_argument("-f", "--force", action="store_true", help="Overwrite output executable if it already exists")
     args = parser.parse_args()

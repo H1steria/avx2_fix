@@ -1,24 +1,24 @@
 """
 llm_patch_pack.py
 
-  pack   : lee los JSON del hotpatcher (*.non_optimal_patches.json y *.manual_patches.json, o el
-           *.patch_report.json que trae ambos) y escribe lotes compactos listos para pegarle a un LLM.
-  check  : lee la respuesta JSON del LLM, la valida Y la verifica por ejecucion real (oraculo nativo, modo estricto)
-           en un solo paso, y escribe verified.json para `hotpatcher.py --overrides`.
+  pack   : reads hotpatcher JSON reports (*.non_optimal_patches.json and *.manual_patches.json, or
+           *.patch_report.json which contains both) and writes compact batches ready to paste into an LLM.
+  check  : reads the LLM JSON response, validates it AND verifies it by native execution (hardware/baseline
+           oracle, strict mode) in one step, and writes verified.json for `hotpatcher.py --overrides`.
 
   python llm_patch_pack.py pack  X.non_optimal_patches.json X.manual_patches.json --out packs/
          [--mode addr|class] [--max-items 6] [--max-chars 12000] [--min-weight 0] [--min-hits 0]
          [--skip-tags COALESCED_OR_STOLEN,BRANCHES] [--limit 0]
-  python llm_patch_pack.py check respuesta.json --reports X.non_optimal_patches.json X.manual_patches.json
+  python llm_patch_pack.py check response.json --reports X.non_optimal_patches.json X.manual_patches.json
          --out verified.json [--tests 3000] [--jobs 4] [--oracle auto|baseline|hardware] [--timeout 120] [--seed 1]
 
-Formato de la respuesta del LLM (JSON):
+LLM response format (JSON):
   {"patches": [
-     {"module": "x.exe", "rva": "0x225226", "action": "replace", "stub_asm": ["...", "..."], "note": "por que"},
-     {"module": "x.exe", "rvas": ["0x1234560", "0x1234588"], "action": "skip", "note": "motivo compartido"}
+     {"module": "x.exe", "rva": "0x225226", "action": "replace", "stub_asm": ["...", "..."], "note": "why"},
+     {"module": "x.exe", "rvas": ["0x1234560", "0x1234588"], "action": "skip", "note": "shared reason"}
   ]}
-  "rvas" agrupa todas las entradas que comparten module+action+note (y el mismo stub_asm si es replace):
-  los campos comunes se escriben una sola vez (menos tokens). Las entradas no mencionadas cuentan como skip.
+  "rvas" groups all entries that share module+action+note (and the same stub_asm when action is replace):
+  common fields are written only once (fewer tokens). Unmentioned entries count as skip.
 
 """
 from __future__ import annotations
@@ -71,12 +71,12 @@ Response:
 """
 
 
-# ----------------------------------------------------------------------------- carga
+# ----------------------------------------------------------------------------- load
 def load_reports(paths):
     entries = []
     for p in paths:
         data = json.loads(Path(p).read_text(encoding="utf-8"))
-        # modulo = nombre del binario de entrada (exe o dll externa); las RVA solo son unicas dentro de un modulo
+        # module = input binary filename (exe or external dll); RVAs are only unique within a module
         module = Path(str(data.get("input", ""))).name.lower()
         for e in data.get("non_optimal_patches", []):
             e["_kind"] = "non_optimal"; e["_module"] = module; entries.append(e)
@@ -96,7 +96,7 @@ def strip_final_jmp(asm, ret):
 
 
 def slim(e):
-    """Version compacta de una entrada (solo lo que el LLM necesita)."""
+    """Compact version of an entry (only what the LLM needs)."""
     if e["_kind"] == "non_optimal":
         out = {"module": e["_module"], "rva": e["rva"], "va": e["va"], "kind": "non_optimal", "hits": e["hits"],
                "instruction": f"{e['mnemonic']} {e.get('operands', '')}".strip(),
@@ -152,7 +152,7 @@ def cmd_pack(a):
         for i, e in enumerate(members):
             item = slim(e)
             if a.mode == "class" and i > 0:
-                item.pop("stub_asm", None)  # misma forma que el primero de la clase: se ahorra el stub
+                item.pop("stub_asm", None)  # same shape as the first entry in this class: omit duplicate stub
                 item["same_stub_shape_as"] = members[0]["rva"]
             line = json.dumps(item, separators=(",", ":"))
             if cur and (len(cur) >= a.max_items or size + len(line) > a.max_chars):
@@ -164,8 +164,8 @@ def cmd_pack(a):
     index = {}
     for i, b in enumerate(batches, 1):
         name = f"batch_{i:04d}.txt"
-        note = ("\nEn modo clase, las entradas con `same_stub_shape_as` tienen el mismo stub que esa RVA con otros "
-                "registros/offsets: da igualmente un parche por RVA, adaptado a su instruction y a su after_site.\n"
+        note = ("\nIn class mode, entries with `same_stub_shape_as` have the same stub shape as that RVA with different "
+                "registers/offsets: still provide one patch per RVA, adapted to its instruction and after_site.\n"
                 if a.mode == "class" else "")
         (out / name).write_text(RULES + note + "\nENTRIES:\n[\n" + ",\n".join(l for _, l in b) + "\n]\n",
                                 encoding="utf-8")
@@ -175,12 +175,12 @@ def cmd_pack(a):
     (out / "overview.json").write_text(json.dumps({"entries": len(sel), "of": len(entries),
                                                    "batches": len(batches), "classes": summary}, indent=1),
                                        encoding="utf-8")
-    print(f"{len(sel)}/{len(entries)} entradas -> {len(batches)} lotes en {out}/")
+    print(f"{len(sel)}/{len(entries)} entries -> {len(batches)} batches in {out}/")
 
 
 # ----------------------------------------------------------------------------- check
 def rip_tokens(line):
-    """Devuelve (targets, raw_rip) sin regex: targets = VAs de los `rip@0x...`; raw_rip = hay [rip +- n] crudo."""
+    """Return (targets, raw_rip) without regex: targets = VAs of `rip@0x...`; raw_rip = raw [rip +- n] present."""
     targets, rest = [], line
     while "rip@" in rest:
         _, rest = rest.split("rip@", 1)
@@ -193,12 +193,12 @@ def rip_tokens(line):
 
 def extract_json(text):
     s, e = text.find("{"), text.rfind("}")
-    if s < 0 or e < s: raise ValueError("la respuesta no contiene un objeto JSON")
-    return json.loads(text[s:e + 1])  # tolera ```json ... ``` alrededor
+    if s < 0 or e < s: raise ValueError("response does not contain a JSON object")
+    return json.loads(text[s:e + 1])  # tolerates surrounding ```json ... ``` fences
 
 
 def expand(resp):
-    """Expande los items agrupados ({"rvas": [...], ...}) a un parche por RVA. Los items con "rva" pasan igual."""
+    """Expand grouped items ({"rvas": [...], ...}) into one patch per RVA. Plain "rva" items pass through."""
     out = []
     for p in resp.get("patches", []):
         rvas = p.get("rvas")
@@ -219,7 +219,7 @@ def cmd_check(a):
         from keystone import Ks, KS_ARCH_X86, KS_MODE_64
         ks = Ks(KS_ARCH_X86, KS_MODE_64)
     except Exception:
-        print("aviso: keystone no disponible, no se valida el ensamblado", file=sys.stderr)
+        print("warning: keystone unavailable, skipping assembly validation", file=sys.stderr)
     resp = extract_json(Path(a.response).read_text(encoding="utf-8"))
     ok, rejected = [], []
     for p in expand(resp):
@@ -228,36 +228,36 @@ def cmd_check(a):
         def rej(why): rejected.append({"module": p.get("module"), "rva": p.get("rva"), "error": why})
         if mod:
             e = ents.get((mod, rva))
-        else:  # sin "module": valido solo si la RVA es unica entre todos los reportes
+        else:  # no "module": valid only if RVA is unique across all reports
             cands = by_rva.get(rva, [])
-            if len(cands) > 1: rej("rva ambigua entre modulos: incluye el campo module"); continue
+            if len(cands) > 1: rej("ambiguous rva across modules: include the module field"); continue
             e = cands[0] if cands else None
-        if e is None: rej("module/rva no estan en los reportes"); continue
+        if e is None: rej("module/rva not found in reports"); continue
         if p.get("action") == "skip":
             ok.append({"module": e["_module"], "rva": e["rva"], "va": e.get("va"), "status": "skip",
                        "note": p.get("note", "")}); continue
-        if p.get("action") != "replace": rej("action debe ser replace o skip"); continue
+        if p.get("action") != "replace": rej("action must be replace or skip"); continue
         asm = p.get("stub_asm")
         if not isinstance(asm, list) or not asm or not all(isinstance(x, str) and x.strip() for x in asm):
-            rej("stub_asm debe ser una lista no vacia de strings"); continue
+            rej("stub_asm must be a non-empty list of strings"); continue
         asm = [x.strip() for x in asm]
         asm = strip_final_jmp(asm, e.get("return_va"))
-        if any(x.lower().split()[0] in ("ret", "retn") for x in asm): rej("no se permite ret en el stub"); continue
+        if any(x.lower().split()[0] in ("ret", "retn") for x in asm): rej("ret is not allowed in stub"); continue
         has_label = any(x.endswith(":") for x in asm)
         bad, used_tok = None, False
         allowed = [int(t, 16) for t in e.get("rip_target_vas", [])]
         for x in asm:
             tg, raw = rip_tokens(x)
-            if raw: bad = f"operando rip crudo o mal formado en `{x}` (usa rip@0xVA)"; break
+            if raw: bad = f"raw or malformed rip operand in `{x}` (use rip@0xVA)"; break
             for t in tg:
                 used_tok = True
                 if allowed and not any(b <= t < b + 0x40 for b in allowed):
-                    bad = f"rip@0x{t:X} no esta cerca de ningun rip_target_vas {e.get('rip_target_vas')}"
+                    bad = f"rip@0x{t:X} is not near any rip_target_vas {e.get('rip_target_vas')}"
         if bad: rej(bad); continue
-        if used_tok and has_label: rej("rip@ no se puede combinar con etiquetas"); continue
+        if used_tok and has_label: rej("rip@ cannot be combined with labels"); continue
         if ks:
             probe = []
-            for x in asm:  # el desplazamiento real lo calcula el hotpatcher; aqui solo se prueba que ensambla
+            for x in asm:  # actual displacement is computed by hotpatcher; here we only verify it assembles
                 s = x
                 while "rip@" in s:
                     h, r = s.split("rip@", 1)
@@ -268,14 +268,14 @@ def cmd_check(a):
             try:
                 ks.asm("\n".join(probe), 0x140000000)
             except Exception as ex:
-                rej(f"no ensambla: {ex}"); continue
+                rej(f"failed to assemble: {ex}"); continue
         old = strip_final_jmp(e.get("stub_asm") or [], e.get("return_va")) if e["_kind"] == "non_optimal" else []
         ok.append({"module": e["_module"], "rva": e["rva"], "va": e["va"], "status": "ok", "kind": e["_kind"],
                    "stub_asm": asm,
                    "old_stub_asm": old, "note": p.get("note", "")})
     todo = [o for o in ok if o["status"] == "ok"]
-    print(f"ok={len(todo)} skip={len(ok) - len(todo)} rechazados={len(rejected)}")
-    for r in rejected: print(f"  RECHAZADO {r['rva']}: {r['error']}")
+    print(f"ok={len(todo)} skip={len(ok) - len(todo)} rejected={len(rejected)}")
+    for r in rejected: print(f"  REJECTED {r['rva']}: {r['error']}")
 
     def job(o):
         return o, verify_one(o, ents[(o["module"], o["rva"].lower())], a)
@@ -288,21 +288,21 @@ def cmd_check(a):
                 rejected.append({"module": o["module"], "rva": o["rva"], "error": v.get("reason", "")})
     Path(a.out).write_text(json.dumps({"overrides": ok}, indent=1), encoding="utf-8")
     n_ver = sum(1 for o in todo if o["verification"]["passed"])
-    print(f"verificados={n_ver} no_verificados={len(todo) - n_ver} -> {a.out}")
-    if rejected:  # para reenviar al LLM solo estos con el error (rechazados por validacion o por verificacion)
+    print(f"verified={n_ver} unverified={len(todo) - n_ver} -> {a.out}")
+    if rejected:  # to resend only failed/rejected items with their error back to the LLM
         rp = Path(a.out).with_suffix(".rejected.json")
         rp.write_text(json.dumps({"rejected": rejected}, indent=1), encoding="utf-8")
         print(f"  -> {rp}")
 
 
-# ============================================================================ VERIFICADOR (ejecucion real, no confia en el LLM)
-# Oraculos: baseline = stub actual del hotpatcher (stub_bytes_hex); hardware = instruccion original en la CPU.
-# Se compara TODO el estado (rsp, GPR, flags, 16 YMM, pagina de datos, pila). Modo estricto: nada queda exento.
+# ============================================================================ VERIFIER (native execution, never trusts the LLM)
+# Oracles: baseline = current hotpatcher stub (stub_bytes_hex); hardware = original instruction executed on CPU.
+# ALL state is compared (rsp, GPRs, flags, all 16 YMMs, data page, stack). Strict mode: nothing is exempt.
 PAGE = 4096
 GPR_ORDER = ["rax", "rcx", "rdx", "rbx", "rbp", "rsi", "rdi", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15"]
 ALLGPR = set(GPR_ORDER) | {"rsp"}
 ARITH = 0x8D5
-OUT = 0x400  # el bloque de salida tiene el mismo layout que el de entrada, +0x400
+OUT = 0x400  # output block has the same layout as the input block, +0x400
 P_DATA, P_STACK, P_CODE_O, P_CODE_C, P_CTX, N_PAGES = 1, 3, 8, 10, 12, 16
 STACK_PAGES = 4
 M64 = (1 << 64) - 1
@@ -334,7 +334,7 @@ class Mem:
             libc = ctypes.CDLL(None, use_errno=True)
             libc.mprotect.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
             def prot(addr, n): libc.mprotect(addr, n, 0)
-        for pg in (0, 2, 7):  # guarda antes y despues de la pagina de datos, y despues de la pila
+        for pg in (0, 2, 7):  # guard pages before and after the data page, and after the stack
             prot(self.base + pg * PAGE, PAGE)
 
     def addr(self, page, off=0): return self.base + page * PAGE + off
@@ -372,7 +372,7 @@ def asm(ks, text, addr):
     try:
         enc, _ = ks.asm(text, addr)
     except Exception as exc:
-        raise Unverifiable(f"no ensambla: {exc}")
+        raise Unverifiable(f"failed to assemble: {exc}")
     return bytes(enc or b"")
 
 
@@ -383,44 +383,44 @@ def hexlen(s):
 
 
 def assemble_candidate(ks, lines, addr, host_of_va):
-    """Igual que el hotpatcher: `rip@0xVA` = referencia RIP-relativa al VA absoluto (aqui, mapeado al host)."""
+    """Same as hotpatcher: `rip@0xVA` = RIP-relative reference to absolute VA (mapped to host memory here)."""
     if not any("rip@" in ln for ln in lines):
         return asm(ks, "\n".join(lines), addr)
-    if any(ln.strip().endswith(":") for ln in lines): raise Unverifiable("rip@ con etiquetas")
+    if any(ln.strip().endswith(":") for ln in lines): raise Unverifiable("rip@ with labels")
     out = bytearray()
     for ln in lines:
         cur = addr + len(out)
         if "rip@" not in ln: out += asm(ks, ln, cur); continue
         head, rest = ln.split("rip@", 1)
         n = hexlen(rest)
-        if n <= 2 or "rip@" in rest[n:]: raise Unverifiable(f"rip@ mal formado: {ln}")
+        if n <= 2 or "rip@" in rest[n:]: raise Unverifiable(f"malformed rip@: {ln}")
         target, tail = host_of_va(int(rest[:n], 16)), rest[n:]
         size = len(asm(ks, f"{head}rip + 0{tail}", cur))
         disp = target - (cur + size)
         enc = asm(ks, f"{head}rip {'-' if disp < 0 else '+'} 0x{abs(disp):X}{tail}", cur)
-        if len(enc) != size: raise Unverifiable("el desplazamiento cambio el tamano")
+        if len(enc) != size: raise Unverifiable("displacement changed instruction size")
         out += enc
     return bytes(out)
 
 
 def check_straight_line(md, code, base, allow_end=True):
-    """Todas las instrucciones decodifican, sin call/ret/salto indirecto ni salto fuera de [base, base+len]."""
+    """All instructions decode cleanly, no call/ret/indirect jump or jump outside [base, base+len]."""
     from capstone import CS_GRP_CALL, CS_GRP_RET, CS_GRP_JUMP, CS_GRP_IRET, CS_GRP_INT
     from capstone.x86_const import X86_OP_IMM
     pos = 0
     for ins in md.disasm(code, base):
         pos += ins.size
         if any(ins.group(g) for g in (CS_GRP_CALL, CS_GRP_RET, CS_GRP_IRET, CS_GRP_INT)):
-            raise Unverifiable(f"call/ret/int en el codigo ({ins.mnemonic})")
+            raise Unverifiable(f"call/ret/int in code ({ins.mnemonic})")
         if ins.group(CS_GRP_JUMP):
             op = ins.operands[0] if ins.operands else None
-            if op is None or op.type != X86_OP_IMM: raise Unverifiable("salto indirecto")
-            if not (base <= op.imm <= base + len(code)): raise Unverifiable("salto fuera del bloque")
-    if pos != len(code): raise Unverifiable("no se pudo decodificar todo el bloque")
+            if op is None or op.type != X86_OP_IMM: raise Unverifiable("indirect jump")
+            if not (base <= op.imm <= base + len(code)): raise Unverifiable("jump outside block")
+    if pos != len(code): raise Unverifiable("failed to decode entire block")
 
 
 def relocate(md, raw, orig_va, slot_addr, host_of_va):
-    """Copia `raw` (que vive en orig_va) a slot_addr corrigiendo los disp32 RIP-relativos hacia el host."""
+    """Copy `raw` (from orig_va) to slot_addr, fixing up RIP-relative disp32 offsets toward host memory."""
     from capstone.x86_const import X86_OP_MEM
     body = bytearray(raw)
     check_straight_line(md, bytes(raw), orig_va)
@@ -429,7 +429,7 @@ def relocate(md, raw, orig_va, slot_addr, host_of_va):
             if op.type == X86_OP_MEM and op.mem.base and md.reg_name(op.mem.base) == "rip":
                 t = ins.address + ins.size + op.mem.disp
                 new = host_of_va(t) - (slot_addr + (ins.address - orig_va) + ins.size)
-                if ins.disp_size != 4: raise Unverifiable("disp RIP no es de 4 bytes")
+                if ins.disp_size != 4: raise Unverifiable("RIP disp is not 4 bytes")
                 struct.pack_into("<i", body, ins.address - orig_va + ins.disp_offset, new)
     return bytes(body)
 
@@ -445,7 +445,7 @@ def build_windows(md, code, site_va, extra_rip):
     for ins in md.disasm(code, site_va):
         for op in ins.operands:
             if op.type != X86_OP_MEM: continue
-            if op.mem.segment: raise Unverifiable("operando con segmento (fs/gs)")
+            if op.mem.segment: raise Unverifiable("segment-overridden operand (fs/gs)")
             b = md.reg_name(op.mem.base) if op.mem.base else None
             i = md.reg_name(op.mem.index) if op.mem.index else None
             size = op.size or 32
@@ -453,13 +453,13 @@ def build_windows(md, code, site_va, extra_rip):
                 t = ins.address + ins.size + op.mem.disp
                 rip.append((t, size))
             elif b == "rsp" and i is None:
-                continue  # operando de pila: la pila se rellena con datos aleatorios
+                continue  # stack operand: the stack is filled with random data
             else:
                 for r in (b, i):
-                    if r and r not in ALLGPR: raise Unverifiable(f"registro de direccion no soportado: {r}")
-                if i == "rsp" or b == "rsp": raise Unverifiable("rsp como base+indice")
-                if b is None: raise Unverifiable("operando sin base")
-                if b == i: raise Unverifiable("base == indice")
+                    if r and r not in ALLGPR: raise Unverifiable(f"unsupported address register: {r}")
+                if i == "rsp" or b == "rsp": raise Unverifiable("rsp as base+index")
+                if b is None: raise Unverifiable("operand without base")
+                if b == i: raise Unverifiable("base == index")
                 k = (b, i, op.mem.scale if i else 0)
                 lo, hi = reg.get(k, (op.mem.disp, op.mem.disp + size))
                 reg[k] = (min(lo, op.mem.disp), max(hi, op.mem.disp + size))
@@ -478,7 +478,7 @@ def build_windows(md, code, site_va, extra_rip):
 
 def place(wins, data_base, variant, rng):
     total = sum(w.size for w in wins)
-    if total > PAGE: raise Unverifiable("ventanas de memoria demasiado grandes")
+    if total > PAGE: raise Unverifiable("memory windows too large")
     off = {"start": 0, "end": PAGE - total}.get(variant, rng.randrange(0, PAGE - total + 1))
     for w in wins:
         w.host = data_base + off; off += w.size
@@ -488,7 +488,7 @@ def make_host_of_va(wins):
     def f(t):
         for w in wins:
             if w.kind == "rip" and w.start <= t < w.start + w.size: return w.host + (t - w.start)
-        raise Unverifiable(f"referencia RIP a 0x{t:X} fuera de los operandos del original (sobrelectura)")
+        raise Unverifiable(f"RIP reference to 0x{t:X} outside the original operand (over-read)")
     return f
 
 
@@ -545,19 +545,19 @@ def parse_out(buf):
 
 
 def compare(o, c, dead, mo, mc, stack_base):
-    if o["rsp"] != c["rsp"]: return f"rsp final distinto (oraculo {o['rsp']:#x}, candidato {c['rsp']:#x})"
+    if o["rsp"] != c["rsp"]: return f"final rsp differs (oracle {o['rsp']:#x}, candidate {c['rsp']:#x})"
     if not dead.get("flags") and (o["flags"] ^ c["flags"]) & ARITH:
-        return f"flags distintos (oraculo {o['flags'] & ARITH:#x}, candidato {c['flags'] & ARITH:#x})"
+        return f"flags differ (oracle {o['flags'] & ARITH:#x}, candidate {c['flags'] & ARITH:#x})"
     for r in GPR_ORDER:
         if r in dead.get("gprs", []): continue
-        if o["gpr"][r] != c["gpr"][r]: return f"{r} distinto (oraculo {o['gpr'][r]:#x}, candidato {c['gpr'][r]:#x})"
+        if o["gpr"][r] != c["gpr"][r]: return f"{r} differs (oracle {o['gpr'][r]:#x}, candidate {c['gpr'][r]:#x})"
     for i in range(16):
         if i in dead.get("ymm", []): continue
-        if o["ymm"][i] != c["ymm"][i]: return f"ymm{i} distinto (oraculo {o['ymm'][i].hex()}, candidato {c['ymm'][i].hex()})"
-    if mo["data"] != mc["data"]: return "pagina de datos distinta (escritura a memoria)"
+        if o["ymm"][i] != c["ymm"][i]: return f"ymm{i} differs (oracle {o['ymm'][i].hex()}, candidate {c['ymm'][i].hex()})"
+    if mo["data"] != mc["data"]: return "data page differs (memory write)"
     cut = o["rsp"] - stack_base
     if 0 <= cut <= STACK_PAGES * PAGE and mo["stack"][cut:] != mc["stack"][cut:]:
-        return "pila distinta por encima de rsp"
+        return "stack differs above rsp"
     return None
 
 
@@ -571,7 +571,7 @@ def run_spec(spec):
     base_code, base_va = (bytes.fromhex(spec["old_stub_hex"]), int(spec["old_stub_va"], 16)) \
         if spec["oracle"] == "baseline" else (orig, site_va)
     if spec["oracle"] == "baseline":
-        if base_code[-5] != 0xE9: raise Unverifiable("el stub actual no termina en jmp rel32")
+        if base_code[-5] != 0xE9: raise Unverifiable("current stub does not end with jmp rel32")
         base_code = base_code[:-5]
     wins = build_windows(md, orig, site_va, [int(x, 16) for x in spec.get("rip_target_vas", [])])
     mem = Mem()
@@ -598,7 +598,7 @@ def run_spec(spec):
             jmp = b"\xE9" + struct.pack("<i", saver_addr - (sn + len(snippet) + 5))
             code = asm(ks, loader_text(ctx), slot) + snippet + jmp
             code += asm(ks, saver_text(ctx), saver_addr)
-            if len(code) > 2 * PAGE: raise Unverifiable("codigo demasiado grande")
+            if len(code) > 2 * PAGE: raise Unverifiable("code too large")
             mem.write(slot, code)
             progs.append(ctypes.CFUNCTYPE(None)(slot))
         for t in range(n_total // 3 + (1 if vi == 0 else 0)):
@@ -616,7 +616,7 @@ def run_spec(spec):
             why = compare(outs[0][0], outs[1][0], dead, outs[0][1], outs[1][1], stack_base)
             results["tests"] += 1
             if why:
-                return {"status": "fail", "reason": f"{why} [variante {variant}, prueba {results['tests']}]",
+                return {"status": "fail", "reason": f"{why} [variant {variant}, test {results['tests']}]",
                         "tests": results["tests"]}
     return {"status": "pass", "tests": results["tests"]}
 
@@ -633,34 +633,34 @@ def worker():
 def verify_one(item, ent, args):
     asm_new = item["stub_asm"]
     base = {"stub_sha256": stub_hash(asm_new), "host": platform.platform(), "cpu": platform.processor(),
-            "mode": "trust_liveness (INSEGURO)" if args.trust_liveness else "strict"}
+            "mode": "trust_liveness (UNSAFE)" if args.trust_liveness else "strict"}
     oracle = args.oracle
     if oracle == "auto": oracle = "baseline" if ent["_kind"] == "non_optimal" and ent.get("stub_bytes_hex") else "hardware"
     if oracle == "baseline" and not (ent.get("stub_bytes_hex") and ent.get("stub_va")):
         return {**base, "passed": False, "oracle": oracle,
-                "reason": "unverifiable: el reporte no trae stub_bytes_hex/stub_va (regenerar con el hotpatcher nuevo)"}
+                "reason": "unverifiable: the report has no stub_bytes_hex/stub_va (regenerate with the new hotpatcher)"}
     spec = {"oracle": oracle, "va": ent["va"], "original_hex": (ent.get("original_bytes") or "").replace(" ", ""),
             "old_stub_hex": (ent.get("stub_bytes_hex") or "").replace(" ", ""), "old_stub_va": ent.get("stub_va"),
             "candidate": asm_new, "dead": (ent.get("dead_after_scan") or {}) if args.trust_liveness else {},
             "rip_target_vas": ent.get("rip_target_vas", []),
             "tests": args.tests, "seed": args.seed ^ int(ent["rva"], 16)}
     if not spec["original_hex"]:
-        return {**base, "passed": False, "oracle": oracle, "reason": "unverifiable: sin original_bytes"}
+        return {**base, "passed": False, "oracle": oracle, "reason": "unverifiable: missing original_bytes"}
     try:
         p = subprocess.run([sys.executable, str(Path(__file__).resolve()), "_worker"], input=json.dumps(spec),
                            capture_output=True, text=True, timeout=args.timeout)
     except subprocess.TimeoutExpired:
-        return {**base, "passed": False, "oracle": oracle, "reason": "fail: timeout (bucle/cuelgue)"}
+        return {**base, "passed": False, "oracle": oracle, "reason": "fail: timeout (infinite loop/hang)"}
     lines = p.stdout.splitlines()
     res = next((json.loads(l[7:]) for l in lines if l.startswith("RESULT ")), None)
     if res is None:
         if "ORACLE_OK" not in lines:
             return {**base, "passed": False, "oracle": oracle,
-                    "reason": f"unverifiable: el oraculo ({oracle}) no se pudo ejecutar en esta CPU/entorno "
-                              f"(rc={p.returncode}); ejecutar `check` en una maquina que soporte la instruccion original"}
+                    "reason": f"unverifiable: the oracle ({oracle}) could not be executed on this CPU/environment "
+                              f"(rc={p.returncode}); run `check` on a machine whose CPU supports the original instruction"}
         return {**base, "passed": False, "oracle": oracle,
-                "reason": f"fail: el candidato se cayo (rc={p.returncode}): instruccion ilegal, lectura fuera del "
-                          f"operando original, acceso desalineado o escritura invalida"}
+                "reason": f"fail: the candidate crashed (rc={p.returncode}): illegal instruction, read outside the "
+                          f"original operand, misaligned access, or invalid write"}
     return {**base, "passed": res["status"] == "pass", "oracle": oracle, "tests": res.get("tests", 0),
             "reason": res.get("reason", "")}
 
@@ -676,16 +676,16 @@ def main():
     p.add_argument("--max-items", type=int, default=10000); p.add_argument("--max-chars", type=int, default=500000)
     p.add_argument("--min-weight", type=int, default=0); p.add_argument("--min-hits", type=int, default=0)
     p.add_argument("--skip-tags", default=""); p.add_argument("--limit", type=int, default=0)
-    p.add_argument("--module", default="", help="solo este modulo (nombre del exe/dll, p.ej. foo.dll)")
+    p.add_argument("--module", default="", help="only this module (exe/dll filename, e.g. foo.dll)")
     p.set_defaults(fn=cmd_pack)
-    c = sp.add_parser("check", help="valida la respuesta del LLM y la verifica por ejecucion -> verified.json")
+    c = sp.add_parser("check", help="validate the LLM response and verify it by execution -> verified.json")
     c.add_argument("response"); c.add_argument("--reports", nargs="+", required=True)
     c.add_argument("--out", default="verified.json"); c.add_argument("--tests", type=int, default=3000)
     c.add_argument("--jobs", type=int, default=4); c.add_argument("--seed", type=int, default=1)
     c.add_argument("--oracle", choices=["auto", "baseline", "hardware"], default="auto")
     c.add_argument("--timeout", type=int, default=120)
     c.add_argument("--trust-liveness", action="store_true",
-                   help="INSEGURO: exentar de la comparacion lo que dead_after_scan marca como muerto")
+                   help="UNSAFE: exempt what dead_after_scan marks as dead from comparison")
     c.set_defaults(fn=cmd_check)
     a = ap.parse_args(); a.fn(a)
 
