@@ -5,6 +5,7 @@
 
 !address-log/
 !address-log/address-log_AC4R.csv
+!address-log/address-log_CRDT.csv
 !address-log/address-log_GOWR.csv
 
 !manual_patches/
@@ -17,6 +18,7 @@
 
 !skip_first_avx2_check/
 !skip_first_avx2_check/skip_first_avx2_check_AC4R.py
+!skip_first_avx2_check/skip_first_avx2_check_CRDT.py
 !skip_first_avx2_check/skip_first_avx2_check_GOWR.py
 
 !.gitignore
@@ -33,3 +35,4 @@
 !diagnose_skips.py
 !README.md
 !llm_patch_pack.py
+!scan_xrefs.py

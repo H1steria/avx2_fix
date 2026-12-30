@@ -1,9 +1,9 @@
 ## Tested games:
 
-| [Assassin's Creed<br>Black Flag Resynced](https://youtu.be/yQWH16lBkLY) | [God of war Ragnarok](https://youtu.be/AYx9KoRxnwc) |
-| :---: | :---: |
-| <a href="https://youtu.be/yQWH16lBkLY"><img src="https://img.youtube.com/vi/yQWH16lBkLY/hqdefault.jpg" alt="Watch the video" width="250"></a> | <a href="https://youtu.be/AYx9KoRxnwc"><img src="https://img.youtube.com/vi/AYx9KoRxnwc/hqdefault.jpg" alt="Watch the video" width="250"></a> |
-|<details><summary>Tested<br>`ACBlackFlag.exe` SHA256</summary><code>19920f34bb2fac814023ee3c27f0ceca1872e80a2aafb37c092c419fff77cc0d</code></details>|<details><summary>Tested<br>`GoWR.exe` SHA256</summary><code>a37185685e5bf43d9e30739d5636dc7d4a07b0e05bc6eac66031d864c667ca93</code></details>|
+| [Assassin's Creed<br>Black Flag Resynced](https://youtu.be/yQWH16lBkLY) | [God of war Ragnarok](https://youtu.be/AYx9KoRxnwc) | [Crimson Desert](https://youtu.be/hgeYa4jEZ8w) |
+| :---: | :---: | :---: |
+| <a href="https://youtu.be/yQWH16lBkLY"><img src="https://img.youtube.com/vi/yQWH16lBkLY/hqdefault.jpg" alt="Watch the video" width="250"></a> | <a href="https://youtu.be/AYx9KoRxnwc"><img src="https://img.youtube.com/vi/AYx9KoRxnwc/hqdefault.jpg" alt="Watch the video" width="250"></a> | <a href="https://youtu.be/hgeYa4jEZ8w"><img src="https://img.youtube.com/vi/hgeYa4jEZ8w/hqdefault.jpg" alt="Watch the video" width="250"></a> |
+|<details><summary>Tested<br>`ACBlackFlag.exe` SHA256</summary><code>19920f34bb2fac814023ee3c27f0ceca1872e80a2aafb37c092c419fff77cc0d</code></details>|<details><summary>Tested<br>`GoWR.exe` SHA256</summary><code>a37185685e5bf43d9e30739d5636dc7d4a07b0e05bc6eac66031d864c667ca93</code></details>|<details><summary>Tested<br>`CrimsonDesert.exe` SHA256</summary><code>010ebdfb6f67326d4e55c18da4f98875f8bf94ded4854896203c946dd31527e8</code></details>|
 
 > **Scope & Compatibility:** In theory, this toolkit can patch **any** 64-bit Windows PE executable (`.exe`) or `.dll`, though it has personally been tested only on the games above. The linked videos walk through those specific games. To patch any other game or application, follow the general workflow below and perform your own reverse-engineering research to locate and bypass its initial CPUID/AVX startup check.
 
@@ -152,6 +152,13 @@ A diagnostic utility used when `hotpatcher.py` cannot safely patch an instructio
 - Scans executable sections for incoming `rel32` calls, relative jumps, and jump tables pointing inside candidate patch spans.
 - Evaluates backwards and forwards instruction boundaries to determine if a safe detour span can be constructed or if manual redirection/VEH fallback is mandatory.
 
+#### `scan_xrefs.py`
+A lightweight 64-bit PE RIP-relative cross-reference scanner built with Capstone:
+- Run with `python scan_xrefs.py <Target.exe> <TARGET_VA>` (accepts hex or decimal `TARGET_VA`).
+- Memory-maps the PE read-only and scans every section marked `IMAGE_SCN_MEM_EXECUTE` (`0x20000000`) in 1 MiB chunks (with a 15-byte overlap to preserve instruction boundaries).
+- Disassembles with `skipdata` enabled and flags every instruction containing a `[rip + disp]` operand whose resolved target matches `TARGET_VA`, printing its VA, raw bytes, disassembly, and total reference count.
+- Used during target research to locate references to a specific address (for example, an error string or data address) in order to find where the startup CPUID/AVX check is performed.
+
 #### `verify_pe.py`
 A PE integrity verification tool:
 - Validates PE headers, section alignments, raw data offsets, `SizeOfImage`, and optional header checksum integrity.
@@ -162,10 +169,11 @@ A PE integrity verification tool:
 ### 4. PE Loader Injection & Tooling
 
 #### `avx2_fix.dll_to_PE_Imports.py`
-A deployment script that uses `LIEF` to inject `avx2_fix.dll` into the PE Import Table:
-- Run with `python avx2_fix.dll_to_PE_Imports.py <Target.exe>`.
-- Adds `avx2_fix.dll` with entry point `InitAvxFix` to the import directory of the target binary.
-- Rebuilds and relocates the PE Import Directory table, ensuring the DLL is loaded automatically by the Windows OS loader at process initialization.
+A deployment script that uses `LIEF` to inject `avx2_fix.dll` (or a custom DLL/export) into the PE Import Table:
+- Run with `python avx2_fix.dll_to_PE_Imports.py <Target.exe>` (supports `-o`/`--output <path>`, `--dll <name>`, `--func <export>`, and `--strip-overlay`; defaults to overwriting the input with `avx2_fix.dll` -> `InitAvxFix`).
+- Clears the Authenticode certificate directory if present (since modifying the PE invalidates its signature).
+- Adds the DLL and entry function to the import directory and rebuilds the PE Import Directory table via `lief.PE.Builder` (use `--strip-overlay` only when the overlay is purely the signature), ensuring the DLL is loaded automatically by the Windows OS loader at process initialization.
+- Recalculates and updates the PE OptionalHeader checksum in place.
 
 #### `skip_first_avx2_check/`
 Reference scripts for bypassing hardcoded startup CPUID/feature checks in the tested games:
@@ -262,7 +270,7 @@ The resulting `build/avx2_fix.dll` is used in Phase 1 below.
 1. **Locate & Bypass the First AVX / CPUID Startup Check (Target-Specific Research):**
    Most modern executables check `CPUID` / `XGETBV` early at startup and immediately exit or show an error if AVX2, FMA3, or BMI is missing. Because every binary implements this check differently, you need to locate it yourself for any new target:
    - Open `<Target.exe>` in a disassembler or debugger (e.g., **Ghidra**, **IDA**, or **x64dbg**).
-   - Run it under a debugger (or search for `cpuid`, `xgetbv`, or error strings such as `"AVX2"`, `"FMA"`, or `"CPU"`), find the conditional branch (`JZ` / `JNZ` / `JB`, etc.) that triggers the abort path, and inspect the surrounding bytes.
+   - Run it under a debugger (or search for `cpuid`, `xgetbv`, or error strings such as `"AVX2"`, `"FMA"`, or `"CPU"`). You can use `python scan_xrefs.py <Target.exe> <TARGET_VA>` to find RIP-relative references to a known string/data address and jump straight to the check. Find the conditional branch (`JZ` / `JNZ` / `JB`, etc.) that triggers the abort path, and inspect the surrounding bytes.
    - Patch that conditional branch so execution continues past the check (for example, overwriting a 2-byte `JZ` with `90 90` [`NOP; NOP`] or changing `74` [`JZ`] to `EB` [`JMP`]). You can use a script modeled on the examples in `skip_first_avx2_check/` (which use `LIEF` and verify nearby instruction bytes before patching) or apply the edit directly.
    *(If you are patching one of the pre-tested games, see the corresponding video and ready-made script in `skip_first_avx2_check/`.)*
 
